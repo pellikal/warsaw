@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Our Approach",
   description:
     "How Warsaw Windows & Preservation works: consultative specification, a small network of manufacturers chosen for the work, and a preference for preserving original windows where practical.",
-  alternates: { canonical: "/our-approach" },
+  alternates: { canonical: "/our-approach/" },
 };
 
 export default function OurApproachPage() {

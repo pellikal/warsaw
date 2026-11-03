@@ -2,19 +2,23 @@ import { expect, test } from "@playwright/test";
 
 const routes = [
   "/",
-  "/modern-windows",
-  "/historic-replicas",
-  "/window-restoration",
-  "/for-professionals",
-  "/our-approach",
-  "/showroom",
-  "/request-a-quote",
-  "/privacy",
+  "/modern-windows/",
+  "/historic-replicas/",
+  "/window-restoration/",
+  "/for-professionals/",
+  "/our-approach/",
+  "/showroom/",
+  "/request-a-quote/",
+  "/request-a-quote/modern-windows/",
+  "/request-a-quote/historic-replicas/",
+  "/request-a-quote/restoration/",
+  "/contact/",
+  "/privacy/",
 ];
 
-test.describe("pages render", () => {
+test.describe("pages render (static export)", () => {
   for (const route of routes) {
-    test(`${route} responds with a single h1 and the logo`, async ({ page }) => {
+    test(`${route} responds with a single h1, the logo and no overflow`, async ({ page }) => {
       const res = await page.goto(route);
       expect(res?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
@@ -24,29 +28,36 @@ test.describe("pages render", () => {
     });
   }
 
+  test("extensionless URLs redirect to the trailing-slash form, as on Cloudflare Pages", async ({ request }) => {
+    const res = await request.get("/modern-windows", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe("/modern-windows/");
+  });
+
   test("404 page renders for unknown routes", async ({ page }) => {
-    const res = await page.goto("/this-page-does-not-exist");
+    const res = await page.goto("/this-page-does-not-exist/");
     expect(res?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("not here");
   });
 
-  test("sitemap and robots exist", async ({ request }) => {
+  test("sitemap, robots and headers file are exported", async ({ request }) => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain("/for-professionals");
+    const xml = await sitemap.text();
+    expect(xml).toContain("/request-a-quote/restoration/");
+    expect(xml).not.toMatch(/<loc>[^<]*[^/]<\/loc>/); // every URL ends with a slash
     const robots = await request.get("/robots.txt");
-    expect(robots.status()).toBe(200);
     expect(await robots.text()).toContain("sitemap.xml");
+    const headers = await request.get("/_headers");
+    expect(await headers.text()).toContain("Content-Security-Policy");
   });
 });
 
 test.describe("navigation", () => {
   test("every internal link on the homepage resolves", async ({ page, request }) => {
     await page.goto("/");
-    const hrefs = await page.locator("a[href^='/']").evaluateAll((as) =>
-      Array.from(new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute("href") || "").filter((h) => !h.startsWith("/#")))),
-    );
-    expect(hrefs.length).toBeGreaterThan(5);
+    const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => Array.from(new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute("href") || "").filter((h) => !h.startsWith("/#")))));
+    expect(hrefs.length).toBeGreaterThan(8);
     for (const href of hrefs) {
       const res = await request.get(href.split("#")[0]);
       expect(res.status(), href).toBe(200);
@@ -64,11 +75,10 @@ test.describe("navigation", () => {
     }
   });
 
-  test("mobile menu opens, traps to links, and closes with Escape", async ({ page, isMobile }) => {
+  test("mobile menu opens, moves focus to links, and closes with Escape", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile only");
     await page.goto("/");
     const button = page.getByRole("button", { name: "Open menu" });
-    await expect(button).toBeVisible();
     await button.click();
     await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
     await expect(page.getByRole("dialog").getByRole("link", { name: "Modern windows" })).toBeFocused();
@@ -79,11 +89,8 @@ test.describe("navigation", () => {
 
   test("desktop navigation marks the current page", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop only");
-    await page.goto("/modern-windows");
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Modern windows" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await page.goto("/modern-windows/");
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Modern windows" })).toHaveAttribute("aria-current", "page");
   });
 
   test("skip link reaches main content", async ({ page, isMobile }) => {
@@ -94,57 +101,11 @@ test.describe("navigation", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#main$/);
   });
-});
 
-test.describe("inquiry form", () => {
-  test("required-field validation returns inline errors from the server", async ({ page }) => {
-    await page.goto("/request-a-quote");
-    // Bypass the minimum-fill-time guard by backdating the timing field.
-    await page.locator("input[name='startedAt']").evaluate((el) => ((el as HTMLInputElement).value = String(Date.now() - 10_000)));
-    await page.getByRole("button", { name: "Submit window schedule" }).click();
-    await expect(page.getByRole("alert").first()).toContainText("Some fields need attention");
-    await expect(page.getByText("Enter your name.")).toBeVisible();
-    await expect(page.getByText("Choose a project type.")).toBeVisible();
-    await expect(page.getByText("Please confirm you have read")).toBeVisible();
-    // Errors are wired to their fields for assistive technology.
-    await expect(page.getByLabel(/^Name/)).toHaveAttribute("aria-invalid", "true");
-  });
-
-  test("rejects disallowed file types", async ({ page }) => {
-    await page.goto("/request-a-quote");
-    await page.locator("input[name='startedAt']").evaluate((el) => ((el as HTMLInputElement).value = String(Date.now() - 10_000)));
-    await fillValidForm(page);
-    await page.locator("input[name='files']").setInputFiles({ name: "schedule.exe", mimeType: "application/octet-stream", buffer: Buffer.from("MZ") });
-    await page.getByRole("button", { name: "Submit window schedule" }).click();
-    await expect(page.getByText(/not an accepted file type/)).toBeVisible();
-  });
-
-  test("accepts a complete submission with a PDF and shows a reference", async ({ page }) => {
-    await page.goto("/request-a-quote");
-    await page.locator("input[name='startedAt']").evaluate((el) => ((el as HTMLInputElement).value = String(Date.now() - 10_000)));
-    await fillValidForm(page);
-    await page.locator("input[name='files']").setInputFiles({ name: "window-schedule.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%test") });
-    await page.getByRole("button", { name: "Submit window schedule" }).click();
-    await expect(page.getByRole("status")).toContainText(/Reference WW-\d{8}-[A-Z0-9]{4}/);
-  });
-
-  test("honeypot submissions are swallowed without validation errors", async ({ page }) => {
-    await page.goto("/request-a-quote");
-    await page.locator("input[name='website']").evaluate((el) => ((el as HTMLInputElement).value = "spam"));
-    await page.getByRole("button", { name: "Submit window schedule" }).click();
-    await expect(page.getByRole("status")).toContainText("Received");
+  test("the quote chooser routes to the three workflows", async ({ page }) => {
+    await page.goto("/request-a-quote/");
+    await page.getByRole("link", { name: "Discuss a replication project" }).click();
+    await expect(page).toHaveURL(/\/request-a-quote\/historic-replicas\/$/);
+    await expect(page.getByTestId("inquiry-form-historic_replica")).toBeVisible();
   });
 });
-
-async function fillValidForm(page: import("@playwright/test").Page) {
-  await page.getByLabel(/^Name/).fill("Test Architect");
-  await page.getByLabel(/^Company or practice/).fill("Test Studio");
-  await page.getByLabel(/^Email/).fill("architect@example.com");
-  await page.getByLabel(/^Phone/).fill("212 555 0100");
-  await page.getByLabel(/^Project address/).fill("100 Example Street, Brooklyn");
-  await page.getByLabel(/^Project type/).selectOption("New multifamily building");
-  await page.getByLabel(/^Estimated number of windows/).fill("240");
-  await page.getByLabel(/^Project stage/).selectOption("Design development");
-  await page.getByLabel(/^Target installation timeframe/).selectOption("6 to 12 months");
-  await page.getByLabel(/^I understand/).check();
-}

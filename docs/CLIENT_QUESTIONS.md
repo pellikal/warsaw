@@ -26,6 +26,15 @@ Compiled 3 November 2026 at the end of Stage 1. Items are grouped by urgency. "B
 17. Email destination for inquiries, and preferred notification workflow (email now; CRM later — which CRM, if any, is in use?).
 18. Analytics: Google Analytics 4 / Search Console property ownership; whether a cookie banner is wanted.
 
+## B2. Platform items (added 3 Nov 2026, afternoon)
+
+- **Staff notification address(es)** for inquiry emails, and the reply-to inbox customers should see. Nothing is set until confirmed.
+- **Domain for email**: `warsawwindows.com` DNS records for Resend (DKIM/SPF/Return-Path) — the client has DNS access; production email stays off until verified.
+- **Supabase plan** before real submissions: Pro ($25/month, no pausing, daily backups) or written acceptance of the free tier's ~7-day idle pause and 1 GB storage ceiling.
+- **Drawing retention**: 365 days after an inquiry is closed is implemented and configurable; please confirm.
+- **Upload safety**: no malware scanning on any free tier; confirm the pilot mitigations are acceptable and whether a scanning step is wanted before launch.
+- **Formspree** notification addresses (up to two on the free plan).
+
 ## C. Brand and design approvals
 
 19. **Favicon.** Two candidates derived from the approved logo are in `public/brand/`: A — the Royal Castle clock tower from the skyline (recommended; distinctive at 32 px and above); B — the "W" letterform (most legible at 16 px). Please choose or request another element. Candidate A is the working default.

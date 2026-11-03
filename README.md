@@ -1,67 +1,77 @@
 # Warsaw Windows & Preservation — website
 
-Architectural window distribution and historic window preservation, New York City. This repository holds the Stage 1–4 deliverables of the redesign: research, creative direction, a Next.js homepage prototype with page shells, a working developer inquiry form, tests and screenshots.
+Architectural window distribution and historic window preservation, New York City. A static Next.js site for Cloudflare Pages with quote workflows on Supabase (Postgres, private Storage, Edge Functions), transactional email through Resend, a Formspree contact form and Cloudflare Turnstile bot protection. Pilot/development implementation; see the conditions in `docs/DEPLOYMENT.md`.
 
 ## Start here
 
 | Document | What it is |
 |---|---|
+| `docs/DEPLOYMENT.md` | **Environment variables, service setup, gated launch checklist, operations** |
+| `docs/ARCHITECTURE_PROPOSAL.md` | The approved architecture, data flow, schema, security model and free-tier limits |
+| `docs/QA_REPORT.md` | What was actually tested, what was found, what has not run yet |
 | `docs/CLIENT_REQUIREMENTS.md` | Everything the brief asks for, restated as checkable requirements |
-| `docs/COMPETITOR_RESEARCH.md` | Synthesis plus full per-site notes on the existing site, 3 manufacturers, 5 design references, 7 restoration competitors |
-| `docs/research-notes/03-lpc-ll97-seo.md` | Verified LPC permit rules, Local Law 97 / NYCECC facts, and the search landscape, with sources |
-| `docs/DESIGN_SYSTEM.md` | Three creative directions, the recommendation, tokens, type scale, logo system |
-| `docs/SITEMAP_AND_FLOWS.md` | Site hierarchy, homepage wireframe, user journeys, conversion flows |
-| `docs/SEO_STRATEGY.md` | Validated keyword targets, editorial plan, technical SEO status |
-| `docs/CLIENT_QUESTIONS.md` | Blocking questions, approvals needed, every unverified claim |
-| `docs/IMPLEMENTATION_PLAN.md` | Stage status, technical approach, Stage 5–7 scope |
-| `docs/QA_REPORT.md` | What was actually tested and what was found |
-| `screenshots/` | Desktop and mobile captures of the prototype |
+| `docs/COMPETITOR_RESEARCH.md` | Synthesis plus full per-site notes on the existing site, manufacturers, references and competitors |
+| `docs/research-notes/03-lpc-ll97-seo.md` | Verified LPC permit rules, Local Law 97 / NYCECC facts, and the search landscape |
+| `docs/DESIGN_SYSTEM.md` | Creative directions, tokens, type scale, logo system |
+| `docs/SITEMAP_AND_FLOWS.md` | Site hierarchy, user journeys, conversion flows |
+| `docs/SEO_STRATEGY.md` | Keyword targets, editorial plan, technical SEO status |
+| `docs/CLIENT_QUESTIONS.md` | Blocking questions, approvals needed, unverified claims |
+| `docs/IMPLEMENTATION_PLAN.md` | Stage status and Stage 5–7 scope |
+| `screenshots/` | Desktop and mobile captures |
 
 ## Run it
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+cp .env.example .env.local        # public values only; forms show "not connected" until set
+npm run dev                       # http://localhost:3000
 ```
 
-Checks:
+Checks (all run locally in CI):
 
 ```bash
-npm run typecheck
+npm run typecheck                 # frontend + shared schema modules
+npm run check:functions           # Deno type-check of the four Edge Functions
 npm run lint
-npm run build && npm run start
-BASE_URL=http://localhost:3000 npm run test:e2e     # Playwright, uses installed Chrome
-BASE_URL=http://localhost:3000 npm run screenshots  # 8 routes × 6 widths → screenshots/
+npm run test:unit                 # Vitest: schemas, file rules, tokens, templates
+npm run build:test                # static export with placeholder public config → out/
+npm run test:e2e                  # Playwright, Supabase/Turnstile/Formspree mocked
+BASE_URL=http://localhost:4173 npm run screenshots
 ```
 
-`npm run test:e2e` and `npm run screenshots` use the system Chrome via Playwright's `chrome` channel. To use Playwright's bundled browser instead: `npx playwright install chromium` then `PW_CHANNEL=chromium`.
+Against a real local Supabase stack (needs Docker): see `.github/workflows/integration.yml` and `npm run test:integration`.
 
-Copy `.env.example` to `.env.local` to set the public site URL. No other configuration is required to run the prototype.
+`npm run build` with real `NEXT_PUBLIC_*` values produces the deployable `out/`; `npm run package:pages` zips it for Cloudflare Pages direct upload.
 
 ## Project layout
 
 ```
-src/app/                 routes (App Router), metadata, sitemap, robots, server action
-src/components/site/     Logo, Header, NavLink, MobileNav, Footer, Container
-src/components/editorial/ Hero, ServiceIndex, Band, PlaceholderImage, PageIntro, HomeSections
-src/components/forms/    InquiryForm (developer / contractor)
-src/content/site.ts      editable content: navigation, services, partners, territories, showroom
-src/lib/                 inquiry schema and upload rules (zod), structured data helpers
-src/fonts/               self-hosted typefaces (OFL)
-public/brand/            the approved logo (black/white, PNG/WebP), OG image, favicon candidates
-scripts/screenshots.mjs  viewport capture with overflow check
-tests/e2e/               Playwright smoke tests
-docs/                    deliverables and research
+src/app/                   routes (App Router, static export), metadata, sitemap, robots
+src/components/site/       Logo, Header, NavLink, MobileNav, Footer, Container
+src/components/editorial/  Hero, ServiceIndex, Band, PlaceholderImage, PageIntro, HomeSections
+src/components/forms/      InquiryForm (3 workflows), ContactForm (Formspree), Turnstile, fields, QuotePage
+src/lib/                   public config, inquiry client (3-step protocol, retries), structured data
+src/content/site.ts        editable content: navigation, services, partners, territories, showroom
+src/fonts/                 self-hosted typefaces (OFL)
+public/brand/              the approved logo, OG image, favicon candidates
+public/_headers            Cloudflare Pages security headers and CSP
+supabase/migrations/       schema, RLS, bucket, rate limiting, cron hook
+supabase/functions/        inquiry-create, inquiry-finalize, inquiry-maintenance, health
+supabase/functions/_shared schemas and rules shared with the browser; server helpers; email templates
+tests/unit, tests/e2e, tests/integration
+.github/workflows/         ci, integration, deploy-supabase (gated), backup-export
+scripts/                   static server, env build, Deno check, screenshots, packaging
+docs/                      deliverables and research
 ```
+
+## Security model in brief
+
+The browser holds only public values (Supabase anon key, Turnstile site key, Formspree id). Every table has RLS enabled with no policies for the public role, so the anon key can read and write nothing; the bucket is private. Only the Edge Functions, running server-side with the service role, write data, issue short-lived signed upload URLs for server-chosen paths, and send email. Secrets live in Supabase function secrets, set with the CLI, never in the repository.
 
 ## Brand asset note
 
-The logo in `public/brand/` is the client-approved mark, used exactly as supplied. Processing was limited to removing JPEG noise from the white background, converting to a transparent PNG, trimming margins and producing a white rendition for dark grounds. Two favicon candidates derived from the mark await client approval; candidate A (clock tower) is the working default in `src/app/layout.tsx`.
-
-## Editing content
-
-Navigation, partners, service descriptions, territories and the showroom notice live in `src/content/site.ts`. Page copy lives in each route file under `src/app/`. Every image position is a `PlaceholderImage` naming the photograph that belongs there; replace with `next/image` once licensed assets arrive.
+The logo in `public/brand/` is the client-approved mark, used exactly as supplied (noise removed, transparent background, white rendition for dark grounds). Two favicon candidates await approval; candidate A (clock tower) is the working default.
 
 ## Status
 
-Stage 4 (homepage prototype) is complete and tested; Stage 5 (full website) waits on the answers in `docs/CLIENT_QUESTIONS.md` section A. Do not deploy to the live domain: see question A.1 about `warsawwindows.com`.
+Stage 4 prototype plus the approved platform are built and tested as far as this environment allows (`docs/QA_REPORT.md`). Stage 5 content waits on `docs/CLIENT_QUESTIONS.md` section A. Do not attach the production domain or enable email delivery until the gates in `docs/DEPLOYMENT.md` are passed.

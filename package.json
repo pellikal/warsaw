@@ -2,17 +2,23 @@
   "name": "warsaw-windows-site",
   "version": "0.1.0",
   "private": true,
-  "description": "Warsaw Windows & Preservation — architectural window distribution and historic preservation website (Next.js)",
+  "description": "Warsaw Windows & Preservation \u2014 architectural window distribution and historic preservation website (Next.js)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "build:test": "node scripts/build-with-env.mjs .env.test",
+    "serve": "node scripts/serve-static.mjs",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test",
-    "screenshots": "node scripts/screenshots.mjs"
+    "check:functions": "node scripts/check-functions.mjs",
+    "test:unit": "vitest run --config vitest.config.mts",
+    "test:e2e": "playwright test --project=desktop --project=mobile",
+    "test:integration": "playwright test --project=integration",
+    "screenshots": "node scripts/screenshots.mjs",
+    "package:pages": "node scripts/package-pages.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
     "next": "15.5.28",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -24,11 +30,13 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "autoprefixer": "^10.4.21",
+    "deno": "^2.9.6",
     "eslint": "^9.28.0",
     "eslint-config-next": "15.5.28",
     "postcss": "^8.5.4",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
   },
   "engines": {
     "node": ">=20.0.0"

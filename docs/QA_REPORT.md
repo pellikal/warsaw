@@ -1,74 +1,64 @@
-# QA Report — Stage 4 prototype
+# QA Report
 
-Date: 3 November 2026. Environment: Linux, Node 22.23, Next.js 15.5.28, Google Chrome (system install) driven by Playwright 1.64 and Lighthouse 12. Everything below was actually executed; nothing is reported as passed that was not run. Items not run are listed in §6.
+Two rounds: the Stage 4 prototype (3 Nov 2026, morning) and the Supabase/Cloudflare implementation (3 Nov 2026, afternoon). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
 
-## 1. Build, types, lint
+## Round 2 — static export, forms, Supabase backend (3 Nov 2026)
+
+Environment: Linux, Node 22.23, Next.js 15.5.28, Deno 2.9.6 (npm package), Google Chrome via Playwright 1.64, Vitest 5.1.
+
+### 1. Build, types, lint
 
 | Check | Command | Result |
 |---|---|---|
-| Production build | `next build` | Pass — 14 routes prerendered as static; no warnings after fix in §4.1 |
-| Type check | `tsc --noEmit` | Pass |
-| Lint | `next lint` (core-web-vitals + typescript) | Pass — no warnings or errors |
+| Static export | `npm run build:test` (`output: "export"`, placeholder public config) | Pass — 16 routes exported to `out/` with `404.html`, `_headers`, `sitemap.xml`, `robots.txt` |
+| Frontend types (incl. shared schema modules) | `tsc --noEmit` | Pass |
+| Edge Function types | `deno check` on all four functions (`npm run check:functions`) | Pass |
+| Lint | `next lint` | Pass, no warnings |
 
-## 2. Functional tests (Playwright, `tests/e2e/smoke.spec.ts`)
+### 2. Unit tests (Vitest) — 18 passed
 
-Run twice (desktop 1440×900 project and mobile 390×844 project): **37 passed, 3 skipped by design** (desktop-only or mobile-only cases), 0 failed. Last run 43.5 s.
+`tests/unit/`: schemas for all three workflows (friendly messages for untouched fields, company required only for modern windows, honeypot rejection, >5 files), file rules (extension→MIME map, bucket allow-list in the migration kept in sync with `files.ts`, size/count limits, filename sanitising, magic bytes), finalize-token sign/verify/expiry/tamper, hashed rate-limit keys (never contain the IP; rotate daily), reference format, email templates (reference, logo, HTML escaping, missing-file wording, download links, caution note).
 
-| Area | What was verified |
+### 3. Mocked end-to-end (Playwright, desktop 1440 + mobile 390) — 71 passed, 3 skipped by design, 0 failed
+
+Supabase, Turnstile and Formspree are intercepted at the network layer; the site under test is the real static export served the way Cloudflare Pages serves it.
+
+| Area | Verified |
 |---|---|
-| Pages | All 9 routes return 200, have exactly one `h1`, render the logo, and have no horizontal overflow |
-| 404 | Unknown route returns 404 with the custom page |
-| SEO files | `/sitemap.xml` lists routes; `/robots.txt` references the sitemap |
-| Internal links | Every internal link on the homepage resolves with 200 |
-| External links | Every manufacturer link uses `target="_blank"` and `rel="noopener noreferrer"` |
-| Mobile menu | Opens from the button, dialog is labelled, focus moves to the first link, Escape closes it and focus returns to the button |
-| Desktop nav | `aria-current="page"` set on the current section |
-| Keyboard | First Tab reaches the skip link; Enter jumps to `#main` |
-| Form — validation | Empty submit returns a server-side error summary (`role="alert"`), per-field messages, and `aria-invalid` on fields |
-| Form — upload rules | `.exe` rejected with a clear message; PDF accepted |
-| Form — success | Complete submission returns a reference number in a `role="status"` region |
-| Form — anti-spam | Honeypot submissions are swallowed with a success response and no record |
+| Pages | 13 routes return 200 with one `h1`, the logo and no horizontal overflow; `/route` → 308 → `/route/`; custom 404; sitemap URLs all end in `/`; `_headers` carries the CSP |
+| Navigation | homepage internal links resolve; manufacturer links `target=_blank rel=noopener`; mobile menu focus/Escape; `aria-current`; skip link; quote chooser routes to each workflow |
+| Modern windows form | empty submit → field errors, no network call; `.exe` rejected; mislabelled PDF rejected by header; happy path uploads two files to the server-chosen signed paths with `application/pdf` and `image/vnd.dwg` part types and finalizes with the token; **partial failure**: one upload fails 3× → success screen lists it "Not received", retry re-issues grants and completes; **retry** on 503 reuses the same idempotency key; 429 shows the rate-limit message and keeps typed values; server field errors map back to inputs; form also embedded on For Professionals |
+| Historic replica form | no-file submission completes in one step (no finalize call); payload carries `landmarkDesignation` |
+| Restoration form | photo upload with `image/png`; attachment kind `photo`; empty required selects reported |
+| Contact form (Formspree) | validation before send; JSON submission with empty `_gotcha`; Formspree 422 errors surfaced |
 
-Not covered yet (Stage 5/6): historic and restoration forms (not built), email delivery (no provider), download links (no documents yet), contact interactions (no phone/email supplied).
+### 4. Screenshots
 
-## 3. Responsive screenshots
+72 full-page captures (12 routes × 375/390/768/1024/1440/1920) plus the open mobile menu, with the overflow check: **0 px horizontal overflow on every page**. A curated set is in `screenshots/`. Inspected: quote chooser (1440), modern-windows form (390), contact (1440) — layout and type match the Stage 4 design; the three quote pages share the "before you send" aside + bordered form composition used for the prototype form.
 
-`scripts/screenshots.mjs` captured all 8 routes at 375, 390, 768, 1024, 1440 and 1920 px (48 full-page screenshots) plus the open mobile menu; the script measures `scrollWidth − clientWidth` on every page: **0 px overflow everywhere**. A curated set is in `screenshots/`; all 48 were inspected as contact sheets. Findings:
+### 5. Defects found and fixed in this round
 
-- 375/390: header 92 px with the logo at 176 px wide; the second line of the wordmark remains readable. Hero sentences stack, plates stack, CTA full-width. No clipping.
-- 768: two-column plates (4:5) under a single-column headline — adjusted during QA (plates were stacking and over-tall).
-- 1024–1440: diptych as designed; the hero headline initially wrapped unevenly (3 lines vs 2) because of a `max-width` in `ch`; removed.
-- 1920: content held at 1440 px with symmetric margins; nothing stretches.
-- Form page: labels that wrap to two lines leave adjacent inputs slightly misaligned at 1024 px; cosmetic, left as is.
+1. `robots.ts`/`sitemap.ts` failed the static export (`force-static` required) — fixed.
+2. Untouched form fields produced zod type messages ("expected string, received undefined") instead of the friendly ones; role "" was an invalid enum — fixed in the shared schema (preprocess) and the form (all string fields default to ""), with a regression unit test.
+3. `uploadToSignedUrl` sends a multipart part whose Content-Type is the browser's `File.type`, which is empty for DWG/DXF — the bucket allow-list would have rejected drawings. Fixed by re-wrapping each file with the extension's expected MIME type before upload; verified by parsing the multipart body in the mock.
+4. Navigation current-page matching broke with trailing-slash URLs — made slash-insensitive.
+5. The Supabase client (~70 kB) was loaded on every quote page — now imported on demand at upload time.
 
-## 4. Accessibility and performance (Lighthouse 12)
+### 6. Not run here (requires Docker or live credentials)
 
-Desktop preset and mobile (simulated slow 4G, 4× CPU) on `/`, `/for-professionals`, `/window-restoration`.
+- **Integration suite** (`tests/integration/inquiry.spec.ts`, workflow `integration.yml`): real local Supabase — RLS denial with the anon key, rogue upload refused, full workflow rows (`inquiries`, `contacts`, `inquiry_attachments` uploaded, `email_outbox` pending with the "delivery disabled" reason), rate limit (4th submission/email/day → 429), idempotent replay (one row), forged finalize token → 403. **Status: written, not executed.** It runs on the first pull request to `main` in GitHub Actions.
+- **Email delivery**: `EMAIL_DELIVERY_ENABLED=false` by condition; the delivery test runs only when `RESEND_API_KEY` is supplied to the integration workflow and sends to Resend's `delivered@resend.dev`; otherwise it is reported as skipped. **Not tested; not claimed.**
+- **Turnstile** against Cloudflare: mocked here; the integration workflow uses Cloudflare's always-pass test keys; a real-key check is part of Gate B in `DEPLOYMENT.md`.
+- **pg_cron / pg_net / Vault** wiring: SQL written in the migration; verified only by reading, not by execution.
+- **Cloudflare Pages `_headers`** (CSP) behaviour: the file is exported and its content asserted; enforcement is checked on the preview deployment (Gate B).
+- Lighthouse 12 on the static export (served with gzip, as Cloudflare Pages does): `/` desktop 100/100/100/100, mobile 99/100/100/100 (LCP 2.0 s, CLS 0); `/request-a-quote/modern-windows/` desktop 100/100/96/100, mobile 95/100/96/100 (LCP 2.7 s, CLS 0, TBT 130 ms). The best-practices 96 is a console error from the Turnstile script, which this sandbox's network blocks (`ERR_TUNNEL_CONNECTION_FAILED`); it will not occur on a deployment. Re-measure on the preview deployment.
+- Cross-browser (Safari, Firefox): Chrome only in this environment.
 
-| Route | Desktop P / A / BP / SEO | Mobile P / A / BP / SEO | Mobile LCP / CLS / TBT |
-|---|---|---|---|
-| `/` | 100 / 100 / 100 / 100 | 96 / 100 / 100 / 100 | 2.6 s / 0 / 90 ms |
-| `/for-professionals` | 100 / 100 / 100 / 100 | 96 / 100 / 100 / 100 | 2.5 s / 0 / 150 ms |
-| `/window-restoration` | 100 / 100 / 100 / 100 | 95 / 100 / 100 / 100 | 2.5 s / 0 / 160 ms |
+## Round 1 — Stage 4 prototype (3 Nov 2026)
 
-### 4.1 Defects found and fixed during QA
-1. **ESLint warning** in `MobileNav` (ref read in effect cleanup) — captured the ref to a local variable. Fixed.
-2. **`aria-allowed-role`**: `role="img"` on a `<figure>` is not permitted — placeholder plate changed to a `<div role="img">` with the caption hidden from AT (the label already describes it). Fixed; accessibility score 99 → 100.
-3. **`label-content-name-mismatch`**: partner links had an `aria-label` that did not contain the visible text — replaced with visible text plus a visually hidden suffix. Fixed.
-4. **Contrast**: computed WCAG ratios showed `mute` grey (#6B6B6B) at 4.3:1 on limestone, below AA — darkened to #616161 (5.0:1 on limestone, 5.1:1 on zinc, 6.2:1 on paper). Footer secondary text raised from 45–50 % to 60 % white on black (≥ 5.3:1). Fixed.
-5. **Mobile LCP 3.3 s**: the header logo is the LCP element; six font files were preloaded ahead of it and the image went through the optimizer. Served a pre-rendered 480 px WebP directly, stopped preloading the Caslon Text family, and dropped the unused Archivo italic. LCP 3.3 s → 2.6 s; mobile performance 91 → 96. The remaining time is simulated network latency; a vector (SVG) logo from the client's original artwork would reduce it further.
-6. **Hero headline wrap** and **tablet plate layout** — see §3.
+Retained for the record; superseded where Round 2 changed behaviour (server action removed, URLs now trailing-slash).
 
-### 4.2 Reduced motion
-`prefers-reduced-motion: reduce` disables the hero entrance and all transitions (verified by inspecting the compiled CSS media rule; no automated test yet).
-
-## 5. Content verification
-
-Every public claim on the prototype was checked against the research notes; results are tabulated in `CLIENT_QUESTIONS.md` §D. Verified against primary sources: the LL97 description, the LPC repair-vs-replace line, the vinyl exclusion on visible landmark façades, the NYCECC/NFRC statement. Unverified and therefore written in qualified language or held back: dealer/partner status for all three manufacturers, countries of manufacture, lead times, every performance figure, team and history, showroom address and date.
-
-## 6. Not run in this stage
-- Lighthouse on the remaining six routes (same templates; run in Stage 6).
-- Screen-reader walkthrough (NVDA/VoiceOver) — manual, Stage 6.
-- Email/CRM delivery — no provider configured, so not tested and not claimed.
-- Cross-browser (Safari, Firefox) — Chrome only in this environment.
-- Load/security testing of the upload path beyond type, size and count limits.
+- Build/types/lint: pass. Playwright 37 passed / 3 skipped. 48 screenshots, 0 px overflow.
+- Lighthouse 12: desktop 100/100/100/100 on `/`, `/for-professionals`, `/window-restoration`; mobile 96/100/100/100, 96/100/100/100, 95/100/100/100 (LCP 2.5–2.6 s, CLS 0).
+- Fixed during Round 1: ESLint ref warning; `role="img"` on `<figure>`; partner-link accessible-name mismatch; `mute` grey below AA on limestone (→ #616161); footer text contrast; header-logo LCP (pre-sized WebP, fewer font preloads); hero wrap and tablet plate layout.
+- Content verification: claims tabulated in `CLIENT_QUESTIONS.md` §D.

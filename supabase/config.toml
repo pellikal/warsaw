@@ -1,0 +1,36 @@
+# Supabase CLI configuration (local development and deploy). Project ref is set with `supabase link`.
+project_id = "warsaw-windows-site"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 100
+
+[db]
+port = 54322
+major_version = 17
+
+[storage]
+enabled = true
+file_size_limit = "15MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+
+[edge_runtime]
+enabled = true
+
+[functions.inquiry-create]
+verify_jwt = true
+
+[functions.inquiry-finalize]
+verify_jwt = true
+
+# Called by pg_cron with a shared-secret header, not a user JWT.
+[functions.inquiry-maintenance]
+verify_jwt = false
+
+[functions.health]
+verify_jwt = false

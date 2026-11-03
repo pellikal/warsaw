@@ -6,8 +6,9 @@ import type { ReactNode } from "react";
 
 /** Desktop navigation link with a current-page indicator (a bronze hairline). */
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {
-  const pathname = usePathname();
-  const current = pathname === href || pathname.startsWith(`${href}/`);
+  const pathname = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
+  const target = href.replace(/\/+$/, "") || "/";
+  const current = pathname === target || pathname.startsWith(`${target}/`);
   return (
     <Link
       href={href}

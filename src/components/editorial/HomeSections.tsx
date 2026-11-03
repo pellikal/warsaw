@@ -24,7 +24,7 @@ export function DeveloperBand() {
               running several projects can work with one point of contact across all of them.
             </p>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Link href="/for-professionals#window-schedule" className="btn-primary">
+              <Link href="/request-a-quote/modern-windows/" className="btn-primary">
                 Submit your window schedule
               </Link>
               <Link href="/for-professionals" className="link-rule text-sm">
@@ -113,7 +113,7 @@ export function PreservationStatement() {
               landmark buildings; approvals are project-specific and we say so plainly.
             </p>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Link href="/window-restoration#assessment" className="btn-secondary">
+              <Link href="/request-a-quote/restoration/" className="btn-secondary">
                 Request a restoration assessment
               </Link>
               <Link href="/historic-replicas" className="link-rule text-sm">

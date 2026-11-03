@@ -45,6 +45,7 @@ export const footerNav: NavItem[] = [
   ...primaryNav,
   { label: "Showroom", href: "/showroom" },
   { label: "Request a quote", href: "/request-a-quote" },
+  { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },
 ];
 
@@ -69,7 +70,7 @@ export const services: Service[] = [
       "European tilt-and-turn, fixed and lift-slide systems from Oknoplast, with a domestic option from Aurora. Double and triple glazing, specified to the project.",
     audience: "Developers, general contractors and architects planning multifamily and commercial projects.",
     tone: "zinc",
-    cta: { label: "Submit your window schedule", href: "/for-professionals#window-schedule" },
+    cta: { label: "Submit your window schedule", href: "/request-a-quote/modern-windows/" },
   },
   {
     slug: "historic-replicas",
@@ -78,7 +79,7 @@ export const services: Service[] = [
       "Custom wood windows made to match original profiles, sightlines and operation, fabricated with Cypress Windows & Doors for landmark and historic buildings.",
     audience: "Preservation architects, landmark building owners and consultants.",
     tone: "limestone",
-    cta: { label: "Discuss a historic replication project", href: "/historic-replicas#inquire" },
+    cta: { label: "Discuss a historic replication project", href: "/request-a-quote/historic-replicas/" },
   },
   {
     slug: "window-restoration",
@@ -87,7 +88,7 @@ export const services: Service[] = [
       "Repair and rehabilitation of original sash and frames: Dutchman repairs, epoxy stabilization, glazing putty, hardware and weatherstripping. Replacement only where repair is no longer practical.",
     audience: "Owners of historic houses and landmark buildings who want to keep original material.",
     tone: "limestone",
-    cta: { label: "Request a restoration assessment", href: "/window-restoration#assessment" },
+    cta: { label: "Request a restoration assessment", href: "/request-a-quote/restoration/" },
   },
 ];
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "For Architects, Developers and Contractors",
   description:
     "Submit window schedules and drawings, request technical documents and specification support, and set up an ongoing procurement relationship with Warsaw Windows & Preservation.",
-  alternates: { canonical: "/for-professionals" },
+  alternates: { canonical: "/for-professionals/" },
 };
 
 const offers: { name: string; what: string }[] = [
@@ -69,12 +70,19 @@ export default function ForProfessionalsPage() {
                 opening sizes and counts will do, and we will ask for the rest.
               </p>
               <p className="mt-4 text-sm text-mute">
-                Historic replication and restoration inquiries are welcome through this form for now; dedicated
-                forms for those projects follow.
+                Historic replication and restoration projects have their own forms:{" "}
+                <Link href="/request-a-quote/historic-replicas/" className="link-rule">
+                  historic replicas
+                </Link>{" "}
+                and{" "}
+                <Link href="/request-a-quote/restoration/" className="link-rule">
+                  restoration
+                </Link>
+                .
               </p>
             </div>
             <div className="bg-paper p-6 sm:p-10 lg:col-span-8">
-              <InquiryForm />
+              <InquiryForm type="modern_windows" />
             </div>
           </div>
         </Container>

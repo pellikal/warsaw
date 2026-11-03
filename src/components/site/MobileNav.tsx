@@ -87,7 +87,7 @@ export function MobileNav({ items, cta }: Props) {
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={item.href}
                   className="block py-5 font-display text-3xl text-ink"
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={(pathname ?? "").replace(/\/+$/, "") === item.href ? "page" : undefined}
                 >
                   {item.label}
                 </Link>

@@ -24,9 +24,11 @@ Stage 3 deliverable (preliminary). Routes marked ● exist in the prototype; ○
     /for-professionals/resources    ○ Technical documents library (manufacturer PDFs, BIM links, spec notes)
 /our-approach                       ● Philosophy, partner network, process
 /showroom                           ● Coming soon — Ridgewood, Queens
-/request-a-quote                    ● General inquiry (same form; routes historic/restoration until dedicated forms ship)
-/request-a-quote/historic           ○ Historic replication inquiry form
-/request-a-quote/restoration        ○ Restoration assessment form (photo upload)
+/request-a-quote                    ● Chooser: three workflows + contact
+/request-a-quote/modern-windows     ● Developer/contractor form (window schedule upload)
+/request-a-quote/historic-replicas  ● Historic replication inquiry form
+/request-a-quote/restoration        ● Restoration assessment form (photo upload)
+/contact                            ● Basic contact form (Formspree)
 /privacy                            ● Draft notice (noindex until approved)
 /guides                             ○ Editorial hub
     /guides/lpc-window-permits      ○ "Do I need an LPC permit for my windows?" (priority article)
@@ -83,16 +85,17 @@ Mobile: the same order, single column; h1 sentences stack, plates stack; develop
 
 ## 4. Conversion flows
 
-All forms: server-side validation with zod; honeypot and minimum-time check; file type/size/count limits; inline errors tied to fields with `aria-describedby`; success state with a reference number; progressive enhancement (works without JavaScript).
+All quote forms: validation with the shared zod schema in the browser and again in the Edge Function; Turnstile; honeypot and minimum-time check; per-IP and per-email rate limits; idempotency key; file type/size/count limits with a magic-byte check; signed direct-to-storage uploads with retry; inline errors tied to fields with `aria-describedby`; success only after the server confirms the saved inquiry, with per-file received/not-received status and a retry for missing files. JavaScript is required (static site; no server to post to).
 
 | Form | Fields | Status |
 |---|---|---|
-| Developer / contractor | name, company, email, phone, project address, project type, est. window quantity, project stage, target timeframe, preferred manufacturer, files, notes, consent | ● working (delivery stubbed; see IMPLEMENTATION_PLAN) |
-| Historic replication | project location, landmark designation (known / unknown / not designated), approx. quantity, architectural contact, existing condition, drawings/photos | ○ Stage 5 |
-| Restoration assessment | property address and type, window condition, number of windows, historic status, photos, preferred contact | ○ Stage 5 |
+| Developer / contractor | name, company, email, phone, role, project address, project type, est. window quantity, project stage, target timeframe, preferred manufacturer, files, notes, consent | ● working against Supabase (email delivery disabled until domain verified) |
+| Historic replication | name, email, phone, company, role, building address, landmark designation, approx. quantity, architect/consultant, existing condition, drawings/photos, notes, consent | ● working |
+| Restoration assessment | name, email, phone, role, property address, property type, number of windows, window condition, historic status, photos, notes, consent | ● working |
+| Contact | name, email, message, consent | ● working (Formspree) |
 | Showroom interest | email, role, interests | ○ Stage 5 |
 
-Notification workflow (to confirm with client): submission → server validation → transactional email to Warsaw with attachments or secure links + confirmation email to the sender → record stored (initially email + a spreadsheet export; later a CRM via a small adapter in `src/app/actions/`).
+Notification workflow: submission → `inquiries`/`contacts`/`inquiry_attachments` rows → `email_outbox` rows (customer confirmation; staff notification once `STAFF_NOTIFY_EMAILS` is confirmed) → sent by Resend from the maintenance function with retries, once delivery is enabled.
 
 ## 5. Future expansion the architecture allows
 - Professional portal (login, document library, project history) — the content model and form actions are already separated from the pages.

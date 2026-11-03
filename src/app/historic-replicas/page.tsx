@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Historic Window Replicas — Custom Wood Windows for Landmark Buildings",
   description:
     "Custom full-frame historic replica wood windows, made with Cypress Windows & Doors to match original profiles, sightlines and operation for landmark and period buildings in New York.",
-  alternates: { canonical: "/historic-replicas" },
+  alternates: { canonical: "/historic-replicas/" },
 };
 
 export default function HistoricReplicasPage() {
@@ -87,7 +87,7 @@ export default function HistoricReplicasPage() {
               </p>
             </div>
             <div className="flex items-start lg:col-span-5 lg:justify-end">
-              <Link href="/request-a-quote" className="btn-primary">
+              <Link href="/request-a-quote/historic-replicas/" className="btn-primary">
                 Discuss a historic replication project
               </Link>
             </div>

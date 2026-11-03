@@ -82,7 +82,7 @@ Measure: body ≤ 38 rem (`max-w-prose`), editorial columns ≤ 44 rem. Headings
 - `editorial/Band` — tone-ground section wrapper.
 - `editorial/PlaceholderImage` — marked plate naming the intended photograph; replace with `next/image`.
 - `editorial/PageIntro`, `DevelopmentNotice` — inner-page opening; discreet stage note.
-- `forms/InquiryForm` — developer/contractor inquiry with upload; server action in `src/app/actions/inquiry.ts`.
+- `forms/InquiryForm` — the three quote workflows (modern windows, historic replica, restoration) with upload, built on `forms/fields` and `forms/Turnstile`; `forms/ContactForm` — Formspree contact form; `forms/QuotePage` — shared quote-page layout.
 - Buttons: `.btn-primary` (solid ink), `.btn-secondary` (hairline outline), `.btn-on-dark`. Links: `.link-rule` (hairline underline that darkens).
 
 ## 4. Photography direction (for the client's photographer or licensing)

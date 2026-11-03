@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Modern Architectural Windows — Oknoplast and Aurora",
   description:
     "European tilt-and-turn, fixed and lift-slide window systems from Oknoplast, and American-made windows from Aurora, supplied to developers, contractors and architects in New York.",
-  alternates: { canonical: "/modern-windows" },
+  alternates: { canonical: "/modern-windows/" },
 };
 
 export default function ModernWindowsPage() {
@@ -46,7 +46,7 @@ export default function ModernWindowsPage() {
                 made on the real project.
               </p>
               <p className="mt-8">
-                <Link href="/for-professionals#window-schedule" className="btn-primary">
+                <Link href="/request-a-quote/modern-windows/" className="btn-primary">
                   Submit your window schedule
                 </Link>
               </p>

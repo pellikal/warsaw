@@ -1,30 +1,23 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static HTML export for Cloudflare Pages.
+ *
+ * - `output: "export"` writes the whole site to `out/` at build time. There is no Node
+ *   server in production, so no server actions, no `headers()`/`redirects()` here
+ *   (those live in `public/_headers`), and no on-demand image optimisation.
+ * - `trailingSlash: true` emits `route/index.html`, which every static host serves at
+ *   `/route/` without special-casing `.html` files.
+ * - All form handling happens in the browser against Supabase Edge Functions and
+ *   Formspree; see docs/ARCHITECTURE_PROPOSAL.md.
+ */
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
-  },
-  experimental: {
-    serverActions: {
-      // Window schedules and drawings: PDF/DWG/XLSX uploads up to 25 MB per request.
-      bodySizeLimit: "25mb",
-    },
-  },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
+    unoptimized: true,
   },
 };
 

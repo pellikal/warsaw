@@ -8,6 +8,7 @@
 | 2 Creative strategy | Done, awaiting approval | `DESIGN_SYSTEM.md` — three directions, A recommended |
 | 3 Sitemap & wireframes | Preliminary, awaiting approval | `SITEMAP_AND_FLOWS.md` |
 | 4 Homepage prototype | Built in Direction A, tested | `src/` — homepage plus page shells and a working developer inquiry form; screenshots in `screenshots/` |
+| 4b Platform (approved 3 Nov) | Built and tested where possible | Static export for Cloudflare Pages; Supabase schema, RLS, bucket and 4 Edge Functions; three quote workflows + Formspree contact; CI workflows; `DEPLOYMENT.md` |
 | 5 Full website | Not started — needs answers to `CLIENT_QUESTIONS.md` A.1–A.8 | |
 | 6 Testing & refinement | Smoke tests in place (`tests/e2e`); full suite in Stage 6 | `QA_REPORT.md` |
 | 7 Launch preparation | Not started | |
@@ -16,10 +17,10 @@ The prototype went one step past the brief's "do not generate the entire website
 
 ## 2. Technical approach
 
-- **Stack:** Next.js 15 (App Router) + TypeScript, React 19, Tailwind CSS 3.4, zod. No UI kit, no animation library, no analytics or fonts loaded from third parties. The dependency list is deliberately short (4 runtime packages).
+- **Stack:** Next.js 15 (App Router, static export) + TypeScript, React 19, Tailwind CSS 3.4, zod, @supabase/supabase-js (loaded on demand for uploads). Hosting on Cloudflare Pages; data, files and functions on Supabase; email via Resend; contact form via Formspree; bot protection via Turnstile. No UI kit, no animation library, no analytics or fonts loaded from third parties.
 - **Why not a CMS yet.** The site has ~10 pages whose copy changes rarely and whose claims need review before publication. Typed content files (`src/content/*.ts`) give Warsaw a single place to edit partners, territories, showroom status and navigation, with type-checking as a safety net, and they become the schema if a headless CMS is adopted later. Recommended trigger for a CMS: when a non-developer needs to publish guides or project case studies more than once a month. At that point: Sanity or Keystatic (git-based) with the same types.
-- **Hosting:** Vercel or any Node host; the build is static except the server action. Environment variables are listed in `.env.example`.
-- **Forms:** server actions with zod; honeypot + minimum-time anti-spam; file restrictions. Delivery is stubbed (logged) because no provider or credentials exist. Stage 5 recommendation: a transactional email service (e.g., Resend or Postmark, both of which support attachments or links) with a thin adapter so a CRM (HubSpot, Pipedrive, or whatever Warsaw uses) can be added without touching the forms. No integration is implemented or implied until the client chooses one.
+- **Hosting:** Cloudflare Pages serving `out/`; no server. Public variables in `.env.example`; secrets only in Supabase function secrets (`supabase/functions/.env.example`).
+- **Forms:** the three quote workflows call Supabase Edge Functions (`inquiry-create` → signed uploads → `inquiry-finalize`), validated with the shared zod schemas, protected by Turnstile, honeypot, timing, rate limits and idempotency keys; emails are queued in `email_outbox` and sent by `inquiry-maintenance` with retries. Delivery is disabled until the sending domain is verified. The contact form posts to Formspree. A CRM can be attached later by reading `inquiries`/`contacts` or by an adapter in the maintenance function; none is implemented or implied.
 - **Accessibility:** skip link, focus-visible outlines, labelled fields with described-by errors, `aria-current` navigation, reduced-motion support, AA contrast (verified by computation; see `DESIGN_SYSTEM.md`).
 
 ## 3. Stage 5 scope (after approvals)
@@ -44,8 +45,8 @@ Stage 6: full Playwright suite across all forms and the six viewport widths; Lig
 ```
 npm install
 npm run dev            # http://localhost:3000
-npm run typecheck && npm run lint
-npm run build && npm run start
-npm run test:e2e       # uses the installed Chrome (channel "chrome"); set PW_CHANNEL=chromium after `npx playwright install chromium`
-BASE_URL=http://localhost:3000 npm run screenshots
+npm run typecheck && npm run lint && npm run check:functions
+npm run test:unit
+npm run build:test && npm run test:e2e      # static export + mocked Playwright suite
+BASE_URL=http://localhost:4173 npm run screenshots
 ```

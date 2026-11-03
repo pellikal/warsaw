@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description: "How Warsaw Windows & Preservation handles the information and files submitted through this website.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy/" },
   robots: { index: false, follow: true },
 };
 
@@ -29,8 +29,16 @@ export default function PrivacyPage() {
           <h2 className="mt-12 text-3xl">Retention and sharing</h2>
           <p className="mt-6 text-body">
             Inquiry records are kept for as long as needed to serve the project and meet our legal and
-            accounting obligations. We share project details with the relevant manufacturer only when needed to
-            price or produce an order, and never sell personal information.
+            accounting obligations. Drawings and photographs are deleted a set period after an inquiry is
+            closed (currently 365 days). We share project details with the relevant manufacturer only when
+            needed to price or produce an order, and never sell personal information.
+          </p>
+          <h2 className="mt-12 text-3xl">Services we use</h2>
+          <p className="mt-6 text-body">
+            Quote requests and attachments are stored with Supabase (database and private file storage, United
+            States). Confirmation and notification emails are sent through Resend. The short contact form is
+            delivered by Formspree. Forms are protected against automated abuse by Cloudflare Turnstile, which
+            may process connection data to tell people from bots. Each provider acts on our instructions.
           </p>
           <h2 className="mt-12 text-3xl">Analytics and cookies</h2>
           <p className="mt-6 text-body">

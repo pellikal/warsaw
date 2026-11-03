@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Showroom — Coming Soon to Ridgewood, Queens",
   description:
     "Warsaw Windows & Preservation is preparing a showroom in Ridgewood, Queens, with full-size modern window units, historic replica sash and restored windows to compare in person. Not yet open.",
-  alternates: { canonical: "/showroom" },
+  alternates: { canonical: "/showroom/" },
 };
 
 export default function ShowroomPage() {

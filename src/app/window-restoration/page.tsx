@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Historic Window Restoration — Repair of Original Wood Windows",
   description:
     "Restoration of original wood windows in New York: Dutchman repairs, epoxy consolidation, historic glazing putty, restoration glass, sash rehabilitation, hardware restoration and weatherstripping.",
-  alternates: { canonical: "/window-restoration" },
+  alternates: { canonical: "/window-restoration/" },
 };
 
 const techniques: { name: string; what: string }[] = [
@@ -121,7 +121,7 @@ export default function WindowRestorationPage() {
               </p>
             </div>
             <div className="flex items-start lg:col-span-5 lg:justify-end">
-              <Link href="/request-a-quote" className="btn-primary">
+              <Link href="/request-a-quote/restoration/" className="btn-primary">
                 Request a restoration assessment
               </Link>
             </div>
