@@ -2,7 +2,7 @@
   "name": "warsaw-windows-site",
   "version": "0.1.0",
   "private": true,
-  "description": "Warsaw Windows & Preservation \u2014 architectural window distribution and historic preservation website (Next.js)",
+  "description": "Warsaw Windows & Preservation — architectural window distribution and historic preservation website (Next.js)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

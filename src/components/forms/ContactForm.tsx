@@ -80,7 +80,7 @@ export function ContactForm() {
 
   if (!contactConfigured) {
     return (
-      <div className="border border-rule p-8" role="status">
+      <div className="border border-limestone p-8" role="status">
         <h3 className="font-serif text-2xl">The contact form is not yet connected on this preview.</h3>
         <p className="mt-4 max-w-prose text-body">Once the Formspree form id is set at build time, messages sent here are delivered to Warsaw.</p>
       </div>
@@ -89,7 +89,7 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="border border-rule p-8" role="status" data-testid="contact-success">
+      <div className="border border-limestone p-8" role="status" data-testid="contact-success">
         <h3 ref={headingRef} tabIndex={-1} className="font-serif text-2xl">
           Message sent.
         </h3>
@@ -109,7 +109,7 @@ export function ContactForm() {
         Contact form
       </h3>
       {status.kind === "error" && (
-        <div role="alert" className="border border-[#9B2C2C] p-4 text-sm text-[#9B2C2C]">
+        <div role="alert" className="border border-[#8C3A2E] p-4 text-sm text-[#8C3A2E]">
           {status.message}
         </div>
       )}
@@ -129,7 +129,7 @@ export function ContactForm() {
         <TextArea id={f("message")} name="message" value={values.message} onChange={set("message")} error={errors.message} rows={6} />
       </Field>
       <div className="flex items-start gap-3">
-        <input id={f("consent")} name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 h-5 w-5 shrink-0 accent-ink" aria-invalid={!!errors.consent} />
+        <input id={f("consent")} name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 h-5 w-5 shrink-0 accent-olive" aria-invalid={!!errors.consent} />
         <label htmlFor={f("consent")} className="text-sm text-body">
           I understand that this message is delivered by Formspree and used only to reply to me, as described in the{" "}
           <Link href="/privacy" className="link-rule">

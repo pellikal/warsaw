@@ -38,24 +38,25 @@ export default function RequestQuotePage() {
   return (
     <>
       <PageIntro
-        title="Request a quote."
-        standfirst="Three ways in, depending on the building. Each form asks only for what we need to respond, and attachments are stored privately. If none fits, send a short message instead."
+        eyebrow="Request a quote"
+        title="Three ways in, depending on the building."
+        standfirst="Each form asks only for what we need to respond, and attachments are stored privately. If none fits, send a short message instead."
       />
-      <section className="pb-band">
+      <section className="pb-band pt-12">
         <Container>
-          <ul className="grid gap-10 hairline-t lg:grid-cols-3 lg:gap-8">
+          <ul className="grid gap-10 border-t border-limestone lg:grid-cols-3 lg:gap-8">
             {routes.map((r) => (
               <li key={r.href} className="pt-6">
                 <h2 className="font-serif text-2xl">
-                  <Link href={r.href} className="transition-colors hover:text-bronze">
+                  <Link href={r.href} className="transition-colors hover:text-bronze-text">
                     {r.name}
                   </Link>
                 </h2>
-                <p className="mt-3 text-sm text-mute">
+                <p className="mt-3 font-sans text-sm text-mute">
                   <span className="text-body">For </span>
                   {r.who}
                 </p>
-                <p className="mt-3 text-sm text-body">{r.what}</p>
+                <p className="mt-3 font-sans text-sm text-body">{r.what}</p>
                 <p className="mt-6">
                   <Link href={r.href} className="btn-secondary">
                     {r.cta}
@@ -64,7 +65,7 @@ export default function RequestQuotePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-14 max-w-prose text-body">
+          <p className="mt-14 max-w-prose font-sans text-body">
             Not sure which applies, or have a question first?{" "}
             <Link href="/contact/" className="link-rule">
               Send a message

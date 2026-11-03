@@ -1,43 +1,59 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/site/Container";
 
 type Props = {
+  eyebrow?: string;
   title: string;
-  /** One or two sentences that set the page's purpose. */
   standfirst: string;
-  /** Short line naming who the page serves. */
   audience?: string;
+  /** Optional full-width plate (ArchImage / ConceptPlate) shown beneath the intro. */
+  plate?: ReactNode;
 };
 
-/** Opening of every inner page: title, standfirst and the audience line, left-aligned on paper. */
-export function PageIntro({ title, standfirst, audience }: Props) {
+/** Opening of every inner page: eyebrow, Playfair title, Inter standfirst, optional plate. */
+export function PageIntro({ eyebrow, title, standfirst, audience, plate }: Props) {
   return (
-    <section className="pb-12 pt-12 lg:pb-16 lg:pt-16">
+    <section className="pt-12 lg:pt-20">
       <Container>
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+          <div className="lg:col-span-9">
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            <h1 className={`${eyebrow ? "mt-5" : ""} text-4xl sm:text-5xl lg:text-6xl`}>{title}</h1>
           </div>
           <div className="lg:col-span-7">
-            <p className="max-w-prose text-lg text-body">{standfirst}</p>
-            {audience && <p className="mt-4 text-sm text-mute">{audience}</p>}
+            <p className="max-w-measure font-sans text-lg text-body">{standfirst}</p>
+            {audience && <p className="mt-4 font-sans text-sm text-mute">{audience}</p>}
           </div>
         </div>
+        {plate && <div className="mt-12 lg:mt-16">{plate}</div>}
       </Container>
     </section>
   );
 }
 
-/**
- * Discreet notice for pages whose full content, photography or forms arrive in a
- * later stage. Delete the usage when the page is complete.
- */
-export function DevelopmentNotice({ children }: { children: React.ReactNode }) {
+/** Discreet notice for content that arrives later. Delete the usage when the page is complete. */
+export function DevelopmentNotice({ children }: { children: ReactNode }) {
   return (
     <Container>
-      <p className="mb-12 border-l-2 border-bronze pl-4 text-sm text-mute">
-        <span className="font-medium text-body">Stage note. </span>
+      <p className="mt-10 border-l-2 border-bronze pl-4 font-sans text-sm text-mute">
+        <span className="font-medium text-charcoal">Awaiting client material. </span>
         {children}
       </p>
     </Container>
+  );
+}
+
+/** Section heading pair used across inner pages: title left, lede right. */
+export function SectionHead({ id, title, lede, eyebrow }: { id: string; title: string; lede?: string; eyebrow?: string }) {
+  return (
+    <div className="grid gap-6 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h2 id={id} className={`${eyebrow ? "mt-5" : ""} text-3xl lg:text-4xl`}>
+          {title}
+        </h2>
+      </div>
+      {lede && <p className="max-w-prose font-sans text-body lg:col-span-6 lg:col-start-7">{lede}</p>}
+    </div>
   );
 }

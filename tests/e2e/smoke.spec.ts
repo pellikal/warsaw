@@ -13,6 +13,7 @@ const routes = [
   "/request-a-quote/historic-replicas/",
   "/request-a-quote/restoration/",
   "/contact/",
+  "/resources/",
   "/privacy/",
 ];
 
@@ -40,16 +41,36 @@ test.describe("pages render (static export)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("not here");
   });
 
-  test("sitemap, robots and headers file are exported", async ({ request }) => {
+  test("sitemap, robots and headers file are exported; previews are not indexable", async ({ request, page }) => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
     const xml = await sitemap.text();
     expect(xml).toContain("/request-a-quote/restoration/");
+    expect(xml).toContain("/resources/");
+    expect(xml).not.toContain("/projects/"); // hidden until approved content exists
     expect(xml).not.toMatch(/<loc>[^<]*[^/]<\/loc>/); // every URL ends with a slash
+    // This build has no NEXT_PUBLIC_INDEXING=true, so it is a preview: disallow all, noindex.
     const robots = await request.get("/robots.txt");
-    expect(await robots.text()).toContain("sitemap.xml");
+    expect(await robots.text()).toMatch(/Disallow: \/$/m);
+    await page.goto("/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const headers = await request.get("/_headers");
     expect(await headers.text()).toContain("Content-Security-Policy");
+  });
+
+  test("the hidden projects page exists, is noindex, and is not linked from navigation", async ({ page }) => {
+    const res = await page.goto("/projects/");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.goto("/");
+    expect(await page.locator("header a[href*='/projects']").count()).toBe(0);
+  });
+
+  test("concept plates are labelled as drawings and never as photographs", async ({ page }) => {
+    await page.goto("/");
+    const plates = page.locator("[role='img'][aria-label^='Concept drawing']");
+    expect(await plates.count()).toBeGreaterThan(3);
+    expect(await page.locator("img[src^='/images/']").count()).toBe(0); // no photographs supplied yet
   });
 });
 
@@ -57,7 +78,7 @@ test.describe("navigation", () => {
   test("every internal link on the homepage resolves", async ({ page, request }) => {
     await page.goto("/");
     const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => Array.from(new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute("href") || "").filter((h) => !h.startsWith("/#")))));
-    expect(hrefs.length).toBeGreaterThan(8);
+    expect(hrefs.length).toBeGreaterThan(12);
     for (const href of hrefs) {
       const res = await request.get(href.split("#")[0]);
       expect(res.status(), href).toBe(200);
@@ -82,6 +103,7 @@ test.describe("navigation", () => {
     await button.click();
     await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
     await expect(page.getByRole("dialog").getByRole("link", { name: "Modern windows" })).toBeFocused();
+    await expect(page.getByRole("dialog").getByRole("link", { name: "Upload window schedule" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
@@ -89,8 +111,40 @@ test.describe("navigation", () => {
 
   test("desktop navigation marks the current page", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop only");
-    await page.goto("/modern-windows/");
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Modern windows" })).toHaveAttribute("aria-current", "page");
+    await page.goto("/our-approach/");
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Our approach" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("the Expertise menu opens with the keyboard, lists the three divisions, and closes on Escape", async ({ page, isMobile }) => {
+    test.skip(isMobile, "desktop only");
+    await page.goto("/");
+    const button = page.getByRole("button", { name: "Expertise" });
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    const menu = page.locator(`#${await button.getAttribute("aria-controls")}`);
+    await expect(menu.getByRole("link", { name: /Modern windows/ })).toBeVisible();
+    await expect(menu.getByRole("link", { name: /Historic replicas/ })).toBeVisible();
+    await expect(menu.getByRole("link", { name: /Window restoration/ })).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(menu.getByRole("link", { name: /Modern windows/ })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(button).toBeFocused();
+    // Hover opens it for pointer users and the links navigate.
+    await button.hover();
+    await menu.getByRole("link", { name: /Historic replicas/ }).click();
+    await expect(page).toHaveURL(/\/historic-replicas\/$/);
+  });
+
+  test("the header compacts after scrolling", async ({ page, isMobile }) => {
+    test.skip(isMobile, "desktop only");
+    await page.goto("/");
+    const header = page.locator("header");
+    await expect(header).toHaveAttribute("data-compact", "false");
+    await page.mouse.wheel(0, 600);
+    await expect(header).toHaveAttribute("data-compact", "true");
   });
 
   test("skip link reaches main content", async ({ page, isMobile }) => {

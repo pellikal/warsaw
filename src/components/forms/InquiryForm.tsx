@@ -150,7 +150,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
 
   if (!inquiryConfigured) {
     return (
-      <div className="border border-rule p-8" role="status">
+      <div className="border border-limestone p-8" role="status">
         <h3 className="font-serif text-2xl">Inquiry submissions are not yet connected on this preview.</h3>
         <p className="mt-4 max-w-prose text-body">
           This build was produced without the inquiry service configured, so the form is shown for review only. Once the
@@ -164,7 +164,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
     const r = status.result;
     const missing = r.files.filter((x) => x.status === "missing");
     return (
-      <div className="border border-rule p-8" role="status" data-testid="inquiry-success">
+      <div className="border border-limestone p-8" role="status" data-testid="inquiry-success">
         <h3 ref={headingRef} tabIndex={-1} className="font-serif text-2xl">
           Received. Reference {r.reference}.
         </h3>
@@ -173,11 +173,11 @@ export function InquiryForm({ type }: { type: InquiryType }) {
           We review every inquiry personally and will come back with questions or next steps.
         </p>
         {r.files.length > 0 && (
-          <ul className="mt-6 divide-y divide-rule border-y border-rule text-sm" aria-label="Files">
+          <ul className="mt-6 divide-y divide-limestone border-y border-limestone text-sm" aria-label="Files">
             {r.files.map((x) => (
               <li key={x.name} className="flex items-center justify-between gap-4 py-2">
                 <span className="min-w-0 truncate text-body">{x.name}</span>
-                <span className={x.status === "uploaded" ? "text-mute" : "text-[#9B2C2C]"}>{x.status === "uploaded" ? "Received" : "Not received"}</span>
+                <span className={x.status === "uploaded" ? "text-mute" : "text-[#8C3A2E]"}>{x.status === "uploaded" ? "Received" : "Not received"}</span>
               </li>
             ))}
           </ul>
@@ -225,7 +225,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
         {INQUIRY_TYPE_LABELS[type]} inquiry form
       </h3>
       {status.kind === "error" && (
-        <div role="alert" className="border border-[#9B2C2C] p-4 text-sm text-[#9B2C2C]">
+        <div role="alert" className="border border-[#8C3A2E] p-4 text-sm text-[#8C3A2E]">
           {status.message}
         </div>
       )}
@@ -346,7 +346,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
 
       <div className="space-y-6">
         <div className="flex items-start gap-3">
-          <input id={f("consent")} name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 h-5 w-5 shrink-0 accent-ink" aria-invalid={!!err("consent")} aria-describedby={err("consent") ? `${f("consent")}-error` : undefined} />
+          <input id={f("consent")} name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 h-5 w-5 shrink-0 accent-olive" aria-invalid={!!err("consent")} aria-describedby={err("consent") ? `${f("consent")}-error` : undefined} />
           <label htmlFor={f("consent")} className="text-sm text-body">
             I understand that Warsaw Windows &amp; Preservation will use these details and files only to respond to this inquiry, as described in the{" "}
             <Link href="/privacy" className="link-rule">

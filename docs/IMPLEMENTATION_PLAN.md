@@ -9,7 +9,8 @@
 | 3 Sitemap & wireframes | Preliminary, awaiting approval | `SITEMAP_AND_FLOWS.md` |
 | 4 Homepage prototype | Built in Direction A, tested | `src/` — homepage plus page shells and a working developer inquiry form; screenshots in `screenshots/` |
 | 4b Platform (approved 3 Nov) | Built and tested where possible | Static export for Cloudflare Pages; Supabase schema, RLS, bucket and 4 Edge Functions; three quote workflows + Formspree contact; CI workflows; `DEPLOYMENT.md` |
-| 5 Full website | Not started — needs answers to `CLIENT_QUESTIONS.md` A.1–A.8 | |
+| 4c Premium redesign (brief of 3 Nov, evening) | Built and tested | Contemporary Heritage + Editorial Portfolio: tokens, Playfair + Inter, slim nav with Expertise menu, all pages restructured, Resources and hidden Projects; `REDESIGN_REPORT.md` |
+| 5 Full website | Content stage — needs answers to `CLIENT_QUESTIONS.md` A.1–A.8 and the photography in `public/images/README.md` | |
 | 6 Testing & refinement | Smoke tests in place (`tests/e2e`); full suite in Stage 6 | `QA_REPORT.md` |
 | 7 Launch preparation | Not started | |
 

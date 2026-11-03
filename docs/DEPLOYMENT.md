@@ -23,6 +23,7 @@ Set in Cloudflare Pages → Settings → Environment variables (Production and P
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon (public) key; inert under RLS | `eyJ…` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile widget site key | `0x4AAAAAAA…` (test: `1x00000000000000000000AA`) |
 | `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Formspree form id for the contact form | `mabcdefg` |
+| `NEXT_PUBLIC_INDEXING` | `true` **only** on the production build; anything else emits `noindex` and a disallow-all robots.txt | `true` |
 | `NODE_VERSION` | Cloudflare Pages build Node version | `22` |
 
 Behaviour when unset: quote forms render in a visible "not yet connected" state; the contact form likewise. Nothing fails silently.
@@ -134,7 +135,7 @@ Alternative for a quick look without GitHub: **Direct Upload**. `npm run build &
 
 1. Confirm domain control and DNS access for `warsawwindows.com` (currently serving an unrelated site — see `CLIENT_QUESTIONS.md` A.1).
 2. Cloudflare Pages → Custom domains → add `www.warsawwindows.com` and `warsawwindows.com` (apex redirect to www).
-3. Set `NEXT_PUBLIC_SITE_URL=https://www.warsawwindows.com` in Pages production variables; redeploy.
+3. Set `NEXT_PUBLIC_SITE_URL=https://www.warsawwindows.com` and `NEXT_PUBLIC_INDEXING=true` in Pages **production** variables only (leave Preview without it); redeploy.
 4. Update `ALLOWED_ORIGINS` and `SITE_URL` secrets; redeploy functions (`supabase functions deploy`).
 5. Smoke test every form on the live domain with a staff email as the customer.
 6. Submit the sitemap in Search Console.

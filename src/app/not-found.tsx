@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="py-band">
       <Container width="prose">
         <h1 className="text-4xl sm:text-5xl">That page is not here.</h1>
-        <p className="mt-6 text-body">
+        <p className="mt-6 font-sans text-body">
           The address may have changed. The homepage lists everything we do, or you can go straight to a quote
           request.
         </p>

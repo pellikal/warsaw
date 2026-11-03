@@ -1,35 +1,46 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 import { NavLink } from "./NavLink";
-import { navCta, primaryNav } from "@/content/site";
+import { ExpertiseMenu } from "./ExpertiseMenu";
+import { expertiseNav, navCta, primaryNav } from "@/content/site";
 
 /**
- * Site header. The mark sits on the paper ground at its natural proportions with
- * clear space on every side; navigation is quiet sentence-case sans so the mark
- * is the only graphic element in the band.
+ * Slim top navigation. Ivory bar with a hairline; the approved mark at its natural
+ * proportions on the left, quiet Inter links, one restrained action. The bar is sticky
+ * and compacts slightly after the first scroll so it never dominates a page.
  */
 export function Header() {
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="relative z-50 bg-paper">
+    <header className="sticky top-0 z-50 bg-ivory" data-compact={compact ? "true" : "false"}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-olive focus:px-4 focus:py-2 focus:text-ivory"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-site items-center justify-between px-gutter">
+      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-site items-center justify-between px-gutter transition-[height] duration-300 ease-editorial">
         <div className="shrink-0">
-          <span className="block lg:hidden">
-            <Logo width={176} priority />
-          </span>
-          <span className="hidden lg:block">
-            <Logo width={220} priority />
-          </span>
+          <Logo priority className={`transition-[width] duration-300 ease-editorial ${compact ? "w-[150px] lg:w-[150px]" : "w-[150px] lg:w-[180px]"}`} />
         </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           <ul className="flex items-center gap-7">
+            <li>
+              <ExpertiseMenu />
+            </li>
             {primaryNav.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href}>{item.label}</NavLink>
@@ -41,7 +52,7 @@ export function Header() {
           </Link>
         </nav>
 
-        <MobileNav items={primaryNav} cta={navCta} />
+        <MobileNav expertise={expertiseNav} items={primaryNav} cta={navCta} />
       </div>
       <div className="hairline-b" />
     </header>

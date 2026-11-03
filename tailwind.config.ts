@@ -1,10 +1,10 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens — see docs/DESIGN_SYSTEM.md for the reasoning.
- * Palette is built around the black-and-white brand mark: white paper, black ink,
- * two material grounds (limestone for historic work, zinc for modern systems)
- * and a single bronze accent referencing restored window hardware.
+ * Design tokens — "Contemporary Heritage + Editorial Portfolio".
+ * The five approved brand colours are used exactly as supplied. Two darker derivatives
+ * exist only so bronze and secondary text pass WCAG AA at text sizes (see
+ * docs/DESIGN_SYSTEM.md for the computed ratios).
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -18,41 +18,40 @@ const config: Config = {
     },
     extend: {
       colors: {
-        paper: "#FFFFFF",
-        ink: "#000000",
-        body: "#2A2A2A",
-        mute: "#616161",
-        rule: "#D9D6D0",
-        limestone: {
-          DEFAULT: "#EBE7E0",
-          deep: "#DED8CE",
-        },
-        zinc: {
-          DEFAULT: "#E8EAED",
-          deep: "#D5D9DE",
-        },
-        bronze: {
-          DEFAULT: "#7D6240",
-          deep: "#5E4A30",
-        },
+        ivory: "#F5F2EB",
+        limestone: { DEFAULT: "#DCD3C4", deep: "#CBC0AD" },
+        olive: { DEFAULT: "#343D30", deep: "#2A3227" },
+        charcoal: "#24231F",
+        bronze: { DEFAULT: "#9C8060", text: "#6A533C" },
+        // Semantic aliases
+        paper: "#F5F2EB",
+        ink: "#24231F",
+        body: "#24231F",
+        mute: "#5C574E",
+        rule: "#DCD3C4",
+        "on-dark": "#F5F2EB",
+        "on-dark-mute": "#CFC6B4",
       },
       fontFamily: {
-        display: ["var(--font-caslon-display)", "Georgia", "serif"],
-        serif: ["var(--font-caslon-text)", "Georgia", "serif"],
-        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        display: ["var(--font-playfair)", "Georgia", "'Times New Roman'", "serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
       fontSize: {
-        // A restrained modular scale (ratio ≈ 1.25) on a 17px base.
         xs: ["0.8125rem", { lineHeight: "1.5" }],
-        sm: ["0.9375rem", { lineHeight: "1.55" }],
-        base: ["1.0625rem", { lineHeight: "1.6" }],
-        lg: ["1.1875rem", { lineHeight: "1.55" }],
-        xl: ["1.375rem", { lineHeight: "1.4" }],
-        "2xl": ["1.75rem", { lineHeight: "1.25" }],
-        "3xl": ["2.25rem", { lineHeight: "1.15" }],
-        "4xl": ["3rem", { lineHeight: "1.08" }],
-        "5xl": ["3.75rem", { lineHeight: "1.04" }],
-        "6xl": ["4.75rem", { lineHeight: "1.0" }],
+        sm: ["0.9375rem", { lineHeight: "1.6" }],
+        base: ["1.0625rem", { lineHeight: "1.65" }],
+        lg: ["1.1875rem", { lineHeight: "1.6" }],
+        xl: ["1.375rem", { lineHeight: "1.45" }],
+        "2xl": ["1.75rem", { lineHeight: "1.3" }],
+        "3xl": ["2.25rem", { lineHeight: "1.2" }],
+        "4xl": ["2.875rem", { lineHeight: "1.12" }],
+        "5xl": ["3.625rem", { lineHeight: "1.06" }],
+        "6xl": ["4.5rem", { lineHeight: "1.02" }],
+        "7xl": ["5.5rem", { lineHeight: "1.0" }],
+      },
+      letterSpacing: {
+        label: "0.14em",
       },
       maxWidth: {
         site: "1440px",
@@ -60,8 +59,9 @@ const config: Config = {
         measure: "44rem",
       },
       spacing: {
-        gutter: "clamp(1.25rem, 4vw, 4rem)",
-        band: "clamp(4rem, 9vw, 9rem)",
+        gutter: "clamp(1.25rem, 4vw, 4.5rem)",
+        band: "clamp(4.5rem, 9vw, 9.5rem)",
+        "band-sm": "clamp(3rem, 6vw, 6rem)",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.2, 0.6, 0.2, 1)",

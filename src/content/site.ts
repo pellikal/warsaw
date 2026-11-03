@@ -14,7 +14,9 @@ export const site = {
   name: "Warsaw Windows & Preservation",
   shortName: "Warsaw Windows",
   tagline: "Architectural windows and historic preservation, New York",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.warsawwindows.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.warsawwindows.com").replace(/\/+$/, ""),
+  /** Indexing is opt-in so preview deployments are never treated as the production site. */
+  indexable: process.env.NEXT_PUBLIC_INDEXING === "true",
   // Contact details: pull from the live site before launch (see docs/CLIENT_QUESTIONS.md).
   contact: {
     phone: "", // verify — not yet confirmed
@@ -29,36 +31,60 @@ export const site = {
   },
 } as const;
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: string; href: string; description?: string };
+
+/** The Expertise menu: the three divisions, in the order the homepage introduces them. */
+export const expertiseNav: NavItem[] = [
+  { label: "Modern windows", href: "/modern-windows/", description: "Oknoplast and Aurora systems for new buildings and large renovations." },
+  { label: "Historic replicas", href: "/historic-replicas/", description: "Full-frame replicas with Cypress for landmark and period buildings." },
+  { label: "Window restoration", href: "/window-restoration/", description: "Repair of original sash: Dutchman, epoxy, glazing, hardware." },
+];
+
+export const expertiseSecondary: NavItem[] = [
+  { label: "Restoration or replica?", href: "/historic-replicas/#decision" },
+  { label: "Resources", href: "/resources/" },
+  { label: "Showroom", href: "/showroom/" },
+];
 
 export const primaryNav: NavItem[] = [
-  { label: "Modern windows", href: "/modern-windows" },
-  { label: "Historic replicas", href: "/historic-replicas" },
-  { label: "Window restoration", href: "/window-restoration" },
-  { label: "For professionals", href: "/for-professionals" },
-  { label: "Our approach", href: "/our-approach" },
+  { label: "Our approach", href: "/our-approach/" },
+  { label: "For professionals", href: "/for-professionals/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
-export const navCta: NavItem = { label: "Request a quote", href: "/request-a-quote" };
+export const navCta: NavItem = { label: "Upload window schedule", href: "/request-a-quote/modern-windows/" };
 
-export const footerNav: NavItem[] = [
-  ...primaryNav,
-  { label: "Showroom", href: "/showroom" },
-  { label: "Request a quote", href: "/request-a-quote" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" },
+export const footerNav: { heading: string; items: NavItem[] }[] = [
+  {
+    heading: "Expertise",
+    items: [...expertiseNav, { label: "Resources", href: "/resources/" }],
+  },
+  {
+    heading: "Company",
+    items: [
+      { label: "Our approach", href: "/our-approach/" },
+      { label: "For professionals", href: "/for-professionals/" },
+      { label: "Showroom", href: "/showroom/" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+  {
+    heading: "Start a project",
+    items: [
+      { label: "Upload a window schedule", href: "/request-a-quote/modern-windows/" },
+      { label: "Discuss a historic replica", href: "/request-a-quote/historic-replicas/" },
+      { label: "Request a restoration assessment", href: "/request-a-quote/restoration/" },
+      { label: "Privacy", href: "/privacy/" },
+    ],
+  },
 ];
 
-/** The three service categories, in the order they are introduced. */
+/** The three service divisions. */
 export type Service = {
   slug: string;
   name: string;
-  /** Short, plain description for the homepage index. */
   summary: string;
-  /** Who the service is for, in the audience's own words. */
   audience: string;
-  /** Section ground: historic work sits on limestone, modern on zinc. */
-  tone: "limestone" | "zinc" | "paper";
   cta: { label: string; href: string };
 };
 
@@ -69,8 +95,7 @@ export const services: Service[] = [
     summary:
       "European tilt-and-turn, fixed and lift-slide systems from Oknoplast, with a domestic option from Aurora. Double and triple glazing, specified to the project.",
     audience: "Developers, general contractors and architects planning multifamily and commercial projects.",
-    tone: "zinc",
-    cta: { label: "Submit your window schedule", href: "/request-a-quote/modern-windows/" },
+    cta: { label: "Upload your window schedule", href: "/request-a-quote/modern-windows/" },
   },
   {
     slug: "historic-replicas",
@@ -78,7 +103,6 @@ export const services: Service[] = [
     summary:
       "Custom wood windows made to match original profiles, sightlines and operation, fabricated with Cypress Windows & Doors for landmark and historic buildings.",
     audience: "Preservation architects, landmark building owners and consultants.",
-    tone: "limestone",
     cta: { label: "Discuss a historic replication project", href: "/request-a-quote/historic-replicas/" },
   },
   {
@@ -87,7 +111,6 @@ export const services: Service[] = [
     summary:
       "Repair and rehabilitation of original sash and frames: Dutchman repairs, epoxy stabilization, glazing putty, hardware and weatherstripping. Replacement only where repair is no longer practical.",
     audience: "Owners of historic houses and landmark buildings who want to keep original material.",
-    tone: "limestone",
     cta: { label: "Request a restoration assessment", href: "/request-a-quote/restoration/" },
   },
 ];
@@ -98,7 +121,6 @@ export type Partner = {
   role: string;
   origin: string;
   url: string;
-  /** Claim still to be confirmed with the client / manufacturer before launch. */
   verify?: string;
 };
 

@@ -5,37 +5,37 @@ import { site } from "@/content/site";
 type Props = {
   /** Black artwork on light grounds (default); white artwork on dark grounds. */
   variant?: "black" | "white";
-  /** Rendered width in CSS pixels. Height follows the mark's locked 2.282:1 ratio. */
-  width?: number;
+  /**
+   * Width classes, e.g. "w-[150px] lg:w-[184px]". The height follows the mark's locked
+   * 2.282:1 ratio automatically because the image carries its intrinsic size.
+   */
   className?: string;
   priority?: boolean;
-  /** When true the mark is not wrapped in a link (e.g. already inside one). */
+  /** Load immediately without a preload hint (footer mark, below the fold). */
+  eager?: boolean;
   plain?: boolean;
 };
 
 // The approved mark is 2467 × 1081 px after trimming the supplied file's margins.
-const RATIO = 2467 / 1081;
+const W = 480;
+const H = 210;
 
 /**
  * The client-approved logo, used exactly as supplied. Only two renditions exist:
  * the original black artwork and a white version for dark grounds. Proportions,
  * artwork and typography are never altered — see docs/DESIGN_SYSTEM.md.
  */
-export function Logo({ variant = "black", width = 208, className = "", priority = false, plain = false }: Props) {
-  const height = Math.round(width / RATIO);
-  // Pre-rendered 480 px WebP (≥2× the largest on-screen width) served directly, so the
-  // header mark — the page's largest contentful paint — needs no image-optimizer round trip.
-  const src = `/brand/warsaw-logo-${variant}-480.webp`;
+export function Logo({ variant = "black", className = "w-[160px]", priority = false, eager = false, plain = false }: Props) {
   const img = (
     <Image
-      src={src}
+      src={`/brand/warsaw-logo-${variant}-480.webp`}
       alt={site.name}
-      width={width}
-      height={height}
+      width={W}
+      height={H}
       priority={priority}
+      loading={eager && !priority ? "eager" : undefined}
       unoptimized
       className={`block h-auto ${className}`}
-      style={{ width, height }}
     />
   );
   if (plain) return img;

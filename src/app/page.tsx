@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/editorial/Hero";
-import { ServiceIndex } from "@/components/editorial/ServiceIndex";
-import {
-  DeveloperBand,
-  PartnersRow,
-  PreservationStatement,
-  ShowroomNotice,
-} from "@/components/editorial/HomeSections";
+import { BidBand, ContactClose, CraftDetails, Introduction, Pathways, ShowroomNotice } from "@/components/editorial/HomeSections";
+import { ProjectShowcase } from "@/components/editorial/ProjectShowcase";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -16,11 +11,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ServiceIndex />
-      <DeveloperBand />
-      <PreservationStatement />
-      <PartnersRow />
+      <Pathways />
+      <Introduction />
+      <ProjectShowcase />
+      <BidBand />
+      <CraftDetails />
       <ShowroomNotice />
+      <ContactClose />
     </>
   );
 }

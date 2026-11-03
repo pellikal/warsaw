@@ -5,11 +5,15 @@
 @layer base {
   :root {
     color-scheme: light;
-    --header-height: 5.75rem;
+    --header-height: 4.5rem;
   }
   @media (min-width: 1024px) {
     :root {
-      --header-height: 7rem;
+      --header-height: 5.25rem;
+    }
+    /* The bar compacts after the first scroll on desktop only; phones keep a fixed height. */
+    header[data-compact="true"] {
+      --header-height: 4rem;
     }
   }
 
@@ -22,17 +26,16 @@
   }
 
   body {
-    @apply bg-paper font-sans text-base text-body;
+    @apply bg-ivory font-sans text-base text-charcoal;
     font-variation-settings: "wght" 400;
   }
 
-  /* Headings carry the Caslon display face; sizes are set per use. */
   h1,
   h2,
   h3 {
-    @apply font-display font-normal text-ink;
+    @apply font-display font-normal text-charcoal;
     text-wrap: balance;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
   }
 
   p {
@@ -40,13 +43,12 @@
   }
 
   ::selection {
-    background: #000;
-    color: #fff;
+    background: #343d30;
+    color: #f5f2eb;
   }
 
-  /* Visible, consistent keyboard focus everywhere. */
   :focus-visible {
-    outline: 2px solid #7d6240;
+    outline: 2px solid #9c8060;
     outline-offset: 3px;
   }
 
@@ -65,51 +67,78 @@
 }
 
 @layer components {
-  /* Editorial link: hairline underline that thickens on hover. */
-  .link-rule {
-    @apply text-ink underline decoration-rule decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-200;
+  /* Small tracked label with a short bronze rule — used once per section opener, not everywhere. */
+  .eyebrow {
+    @apply flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-label text-bronze-text;
   }
-  .link-rule:hover {
-    @apply decoration-ink;
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-bronze;
+  }
+  .eyebrow-on-dark {
+    @apply text-on-dark-mute;
+  }
+  .eyebrow-on-dark::before {
+    @apply bg-bronze;
   }
 
-  /* Primary action: solid ink. Secondary: hairline outline. */
+  .link-rule {
+    @apply text-charcoal underline decoration-limestone-deep decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-200;
+  }
+  .link-rule:hover {
+    @apply decoration-bronze;
+  }
+  .link-on-dark {
+    @apply text-ivory underline decoration-ivory/30 decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-200;
+  }
+  .link-on-dark:hover {
+    @apply decoration-bronze;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 border px-6 py-3 text-sm font-medium tracking-[0.01em] transition-colors duration-200 ease-editorial;
+    @apply inline-flex items-center justify-center gap-2 border px-6 py-3 font-sans text-sm font-medium tracking-[0.01em] transition-colors duration-200 ease-editorial;
     min-height: 3rem;
   }
   .btn-primary {
-    @apply btn border-ink bg-ink text-paper hover:bg-paper hover:text-ink;
+    @apply btn border-olive bg-olive text-ivory hover:bg-olive-deep hover:border-olive-deep;
   }
   .btn-secondary {
-    @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
+    @apply btn border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-ivory;
   }
   .btn-on-dark {
-    @apply btn border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
+    @apply btn border-ivory/70 bg-transparent text-ivory hover:bg-ivory hover:text-olive hover:border-ivory;
+  }
+  .btn-on-dark-solid {
+    @apply btn border-ivory bg-ivory text-olive hover:bg-limestone hover:border-limestone;
   }
 
-  /* Form fields: quiet, underlined, with generous tap targets. */
   .field-label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
+    @apply mb-1.5 block text-sm font-medium text-charcoal;
   }
   .field-input {
-    @apply w-full border border-rule bg-paper px-3.5 py-3 text-base text-ink placeholder:text-mute/70 focus:border-ink focus:outline-none;
+    @apply w-full border border-limestone-deep bg-ivory px-3.5 py-3 text-base text-charcoal placeholder:text-mute/70 focus:border-olive focus:outline-none;
     min-height: 3rem;
   }
   .field-hint {
     @apply mt-1.5 text-xs text-mute;
   }
   .field-error {
-    @apply mt-1.5 text-xs text-[#9B2C2C];
+    @apply mt-1.5 text-xs text-[#8C3A2E];
+  }
+
+  .hairline-t {
+    @apply border-t border-limestone;
+  }
+  .hairline-b {
+    @apply border-b border-limestone;
   }
 }
 
 @layer utilities {
-  /* One orchestrated entrance for the hero only. */
   @keyframes hero-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -117,7 +146,7 @@
     }
   }
   .animate-hero-in {
-    animation: hero-in 700ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    animation: hero-in 800ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
   }
   .delay-150 {
     animation-delay: 150ms;
@@ -125,11 +154,7 @@
   .delay-300 {
     animation-delay: 300ms;
   }
-
-  .hairline-t {
-    @apply border-t border-rule;
-  }
-  .hairline-b {
-    @apply border-b border-rule;
+  .delay-450 {
+    animation-delay: 450ms;
   }
 }

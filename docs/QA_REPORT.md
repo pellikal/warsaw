@@ -1,6 +1,56 @@
 # QA Report
 
-Two rounds: the Stage 4 prototype (3 Nov 2026, morning) and the Supabase/Cloudflare implementation (3 Nov 2026, afternoon). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+Three rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon) and the premium redesign (evening). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+
+## Round 3 — premium redesign (3 Nov 2026, evening)
+
+Environment as Round 2. The redesign changed the design system, navigation, homepage and every page template while keeping the forms, backend and static-export setup.
+
+### 1. Build, types, lint
+
+| Check | Result |
+|---|---|
+| `npm run build:test` (static export, placeholder public config) | Pass — 18 routes exported incl. `/resources/` and the hidden `/projects/` |
+| `npx next build` with `NEXT_PUBLIC_INDEXING=true` | Pass — robots allow + sitemap, `<meta name="robots" content="index, follow">` |
+| `tsc --noEmit` | Pass |
+| `next lint` | Pass, no warnings |
+| `npm run check:functions` (Deno) | Pass (functions unchanged) |
+
+### 2. Unit tests — 18 passed (unchanged suite; the forms' shared schema is untouched)
+
+### 3. Mocked end-to-end (desktop 1440 + mobile 390) — 79 passed, 5 skipped by design, 0 failed
+
+New in this round: 14 routes render with one `h1`, the logo and no overflow (adds `/resources/`); preview builds carry `noindex` and a disallow-all robots.txt; `/projects/` exists, is `noindex` and is not linked from the header; concept plates are exposed as "Concept drawing …" and no `/images/` photograph is referenced; the Expertise menu opens from the keyboard, lists the three divisions, Tab moves into it, Escape closes it and returns focus, hover opens it and its links navigate; the header compacts after scrolling; the mobile panel shows the primary action; the homepage link check now covers 13+ internal links.
+
+### 4. Screenshots
+
+84 full-page captures (14 routes × 375/390/768/1024/1440/1920) plus the open mobile menu: **0 px horizontal overflow everywhere**. Inspected at full size: homepage (all sections, desktop and 390), mobile menu, Historic Replicas (hero and decision matrix), Modern Windows at 768. Curated set in `screenshots/`.
+
+### 5. Lighthouse 12 (static export served with gzip)
+
+Preview build (noindex by design, so SEO reports 69 for `is-crawlable`):
+
+| Route | Desktop P/A/BP | Mobile P/A/BP | Mobile LCP / CLS / TBT |
+|---|---|---|---|
+| `/` | 100 / 99→100 / 100 | 97 / 99→100 / 100 | 2.5 s / 0 / 90 ms |
+| `/historic-replicas/` | 100 / 99→100 / 100 | 94 / 99→100 / 100 | 3.0 s / 0 / 80 ms |
+| `/request-a-quote/modern-windows/` | 100 / 100 / 96 | 94 / 100 / 96 | 3.1 s / 0 / 80 ms |
+
+Production-flagged build of `/` (mobile): accessibility 100, SEO 100, no failing audits. The 99→100 accessibility step is the fix in §6.1. Best-practices 96 on the quote page is the Turnstile script blocked by this sandbox's network (`ERR_TUNNEL_CONNECTION_FAILED`), not a site defect.
+
+### 6. Defects found and fixed in this round
+
+1. `role="img"` on `<figure>` (the new concept plates) failed `aria-allowed-role` — changed to a `div` with an accessible name; accessibility 99 → 100.
+2. The mobile navigation panel rendered beneath the hero: `backdrop-filter` on the sticky header made it the containing block for the `position: fixed` panel. Removed the blur; the header is solid ivory. Verified by screenshot.
+3. The mobile panel started 8 px above the bottom of the 72 px mobile bar (it used the desktop compact height). Header height is now one CSS variable that compacts on desktop only; the panel reads the same variable.
+4. On phones the landscape hero drawing floated in a 4:5 plate; the drawing now gets a 4:3 plate while a supplied photograph keeps the 4:5 crop (`conceptClassName`).
+5. The footer's white mark was lazy-loaded and missing from full-page captures — set to eager (no preload).
+6. Two-column introduction prose lost the paragraph gap at the column break — fixed.
+7. The Aurora plate used the tilt-and-turn drawing under a double-hung caption — swapped to the sash elevation.
+
+### 7. Checks that remain manual or external
+
+Keyboard walkthrough of the Expertise menu and mobile panel is automated; a screen-reader pass (VoiceOver/NVDA), Safari/Firefox rendering, and Lighthouse on the Cloudflare preview with the real Turnstile script are still to be done on the deployment. Reduced motion is honoured by the global media query (verified by reading the compiled CSS, not by an automated test).
 
 ## Round 2 — static export, forms, Supabase backend (3 Nov 2026)
 

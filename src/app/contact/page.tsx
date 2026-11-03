@@ -15,15 +15,16 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro
-        title="Contact."
+        eyebrow="Contact"
+        title="Start a conversation."
         standfirst="A short message for questions, introductions and anything that is not yet a project. For quotations, the quote request forms collect what we need to respond properly."
       />
-      <section className="pb-band">
+      <section className="pb-band pt-12">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
               <h2 className="font-serif text-2xl">Ways to reach us</h2>
-              <ul className="mt-4 space-y-3 text-sm text-body">
+              <ul className="mt-4 space-y-3 font-sans text-sm text-body">
                 {site.contact.email ? <li>{site.contact.email}</li> : null}
                 {site.contact.phone ? <li>{site.contact.phone}</li> : null}
                 <li>
@@ -35,7 +36,7 @@ export default function ContactPage() {
                 <li>{site.showroom.note}</li>
               </ul>
             </div>
-            <div className="border border-rule p-6 sm:p-10 lg:col-span-8">
+            <div className="border border-limestone p-6 sm:p-10 lg:col-span-8">
               <ContactForm />
             </div>
           </div>

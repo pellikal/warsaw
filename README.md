@@ -1,11 +1,13 @@
 # Warsaw Windows & Preservation — website
 
-Architectural window distribution and historic window preservation, New York City. A static Next.js site for Cloudflare Pages with quote workflows on Supabase (Postgres, private Storage, Edge Functions), transactional email through Resend, a Formspree contact form and Cloudflare Turnstile bot protection. Pilot/development implementation; see the conditions in `docs/DEPLOYMENT.md`.
+Architectural window distribution and historic window preservation, New York City. A static Next.js site for Cloudflare Pages in the approved "Contemporary Heritage + Editorial Portfolio" direction (Playfair Display + Inter; ivory, limestone, deep olive, charcoal, bronze), with quote workflows on Supabase (Postgres, private Storage, Edge Functions), transactional email through Resend, a Formspree contact form and Cloudflare Turnstile bot protection. Pilot/development implementation; see the conditions in `docs/DEPLOYMENT.md`.
 
 ## Start here
 
 | Document | What it is |
 |---|---|
+| `docs/REDESIGN_REPORT.md` | **Phase 6 report for the premium redesign: changed files, open questions, image provenance, test results, readiness** |
+| `docs/REQUIREMENTS_MATRIX.md` | Redesign brief audit: complete / incomplete / missing / awaiting client |
 | `docs/DEPLOYMENT.md` | **Environment variables, service setup, gated launch checklist, operations** |
 | `docs/ARCHITECTURE_PROPOSAL.md` | The approved architecture, data flow, schema, security model and free-tier limits |
 | `docs/QA_REPORT.md` | What was actually tested, what was found, what has not run yet |
@@ -47,11 +49,14 @@ Against a real local Supabase stack (needs Docker): see `.github/workflows/integ
 
 ```
 src/app/                   routes (App Router, static export), metadata, sitemap, robots
-src/components/site/       Logo, Header, NavLink, MobileNav, Footer, Container
-src/components/editorial/  Hero, ServiceIndex, Band, PlaceholderImage, PageIntro, HomeSections
+src/components/site/       Logo, Header, ExpertiseMenu, NavLink, MobileNav, Footer, Container
+src/components/art/        ArchImage (photo slot with drawn fallback), ConceptPlate, drawings
+src/components/editorial/  Hero, HomeSections, ProjectShowcase, PageIntro
 src/components/forms/      InquiryForm (3 workflows), ContactForm (Formspree), Turnstile, fields, QuotePage
 src/lib/                   public config, inquiry client (3-step protocol, retries), structured data
 src/content/site.ts        editable content: navigation, services, partners, territories, showroom
+src/content/projects.ts    portfolio content model (empty until verified projects exist)
+public/images/             photograph slots (see its README); empty until the client supplies photography
 src/fonts/                 self-hosted typefaces (OFL)
 public/brand/              the approved logo, OG image, favicon candidates
 public/_headers            Cloudflare Pages security headers and CSP
@@ -67,6 +72,10 @@ docs/                      deliverables and research
 ## Security model in brief
 
 The browser holds only public values (Supabase anon key, Turnstile site key, Formspree id). Every table has RLS enabled with no policies for the public role, so the anon key can read and write nothing; the bucket is private. Only the Edge Functions, running server-side with the service role, write data, issue short-lived signed upload URLs for server-chosen paths, and send email. Secrets live in Supabase function secrets, set with the CLI, never in the repository.
+
+## Photography and indexing
+
+Every image position is a slot named in `public/images/README.md`; until a photograph is placed there, a captioned concept drawing stands in. Previews are never indexed: set `NEXT_PUBLIC_INDEXING=true` only on the production build.
 
 ## Brand asset note
 

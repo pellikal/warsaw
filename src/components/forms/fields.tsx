@@ -144,12 +144,12 @@ export function FileInput({ id, files, onChange, error, label, hint }: FileInput
           onChange(merged);
           e.target.value = "";
         }}
-        className="block w-full text-sm text-body file:mr-4 file:border file:border-ink file:bg-paper file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-ink hover:file:bg-ink hover:file:text-paper"
+        className="block w-full text-sm text-body file:mr-4 file:border file:border-charcoal file:bg-ivory file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-charcoal hover:file:bg-charcoal hover:file:text-ivory"
         aria-invalid={!!error}
         aria-describedby={describedBy(id, error, "hint")}
       />
       {files.length > 0 && (
-        <ul className="mt-3 divide-y divide-rule border-y border-rule text-sm" aria-label="Selected files">
+        <ul className="mt-3 divide-y divide-limestone border-y border-limestone text-sm" aria-label="Selected files">
           {files.map((f) => (
             <li key={`${f.name}-${f.size}`} className="flex items-center justify-between gap-4 py-2">
               <span className="min-w-0 truncate text-body">
