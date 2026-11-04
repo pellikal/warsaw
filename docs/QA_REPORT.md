@@ -1,6 +1,51 @@
 # QA Report
 
-Three rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon) and the premium redesign (evening). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+Four rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening) and the photography pass (late evening). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+
+## Round 4 — photography (3 Nov 2026, late evening)
+
+Thirteen client-supplied photographs placed across six pages (`PHOTO_PLAN.md`). Forms, Supabase configuration, DNS, analytics and business logic untouched.
+
+### 1. Build, types, lint, unit
+
+| Check | Result |
+|---|---|
+| `npm run build:test` | Pass — 18 routes |
+| `tsc --noEmit` | Pass |
+| `next lint` | Pass, no warnings |
+| `npm run test:unit` | 18 passed |
+
+### 2. Mocked end-to-end (desktop 1440 + mobile 390) — 93 passed, 5 skipped by design, 0 failed
+
+New: on `/`, `/modern-windows/`, `/historic-replicas/`, `/window-restoration/`, `/for-professionals/` and `/our-approach/` every photograph loads (`naturalWidth > 0`), has `srcset` and `sizes`, and has alt text of more than 20 characters; every illustrative photograph shows the visible "Illustrative image" tag, says "(illustrative image)" in its alt text, and its alt text never names Warsaw, Oknoplast, Cypress, Aurora, "our" or "project". The hero photograph loads eagerly with `fetchpriority="high"`; all others lazy-load. Concept drawings remain labelled as drawings. (Replaces the Round 3 test that asserted no photographs were referenced.)
+
+### 3. Screenshots
+
+84 full-page captures (14 routes × 375/390/768/1024/1440/1920) plus the open mobile menu at three widths: **0 px horizontal overflow, no failed images**. The curated 15 are in `screenshots/`, saved as WebP (quality 82) to keep the repository small; the script itself writes PNG. Inspected: homepage at 1440 and 390, Our Approach at 1440, Historic Replicas at 1024, and the homepage hero at 1024/1440/1920 in nine repeated captures.
+
+### 4. Lighthouse 12, mobile unless stated (preview build; SEO 69 is `is-crawlable` only, by design)
+
+| Route | P / A / BP | LCP | CLS | TBT |
+|---|---|---|---|---|
+| `/` desktop | 100 / 100 / 100 | 0.7 s | 0 | 0 ms |
+| `/` | 94–97 / 100 / 100 (six runs) | 2.4–2.9 s | 0 | 70 ms |
+| `/modern-windows/` | 98 / 100 / 100 | 2.3 s | 0 | 70 ms |
+| `/historic-replicas/` | 95–98 / 100 / 100 | 2.4–2.7 s | 0 | 130 ms |
+
+Before the fixes in §5 the same pages measured 92–95 with mobile LCP 2.9–3.3 s.
+
+### 5. Defects found and fixed in this round
+
+1. Hero links had an `aria-label` that didn't match their visible text (`label-content-name-mismatch`, accessibility 96). Rebuilt as stretched links whose visible label is the accessible name; accessibility 100.
+2. On phones the hero photos sat below roughly 770 px of text. They now come first below 1024 px.
+3. At 1024 px the hero's primary button wrapped onto two lines. Widened the text column at that breakpoint and set the buttons not to wrap.
+4. Mobile LCP 3.3 s: the hero photo started downloading late. It is now preloaded with its `srcset`; the footer's white logo no longer preloads (it had been set to eager for an earlier screenshot problem that the scrolling capture script now handles); the unused Playfair italic and 500 font files were removed (two font files instead of four).
+5. The homepage hero's left photo was intermittently missing from full-page captures at 1440 px (1 of 3 plain captures, and 3 of 3 when every image was force-decoded first). Cause: `decoding="async"` on the above-the-fold image. Priority images now use the default decoding; 9 of 9 repeat captures painted correctly. A/B on mobile LCP: median 2.75 s (async) vs 2.80 s (default), within run-to-run noise.
+6. The full-page capture script hung when the site's smooth scrolling kept the page from reaching the bottom. It now scrolls instantly in steps and waits at most 5 s for images.
+
+### 6. Not run this round
+
+Deno check of the Edge Functions and the production-flagged build (neither affected by this change; both passed in Round 3); the Docker integration suite; screen-reader, Safari and Firefox passes.
 
 ## Round 3 — premium redesign (3 Nov 2026, evening)
 

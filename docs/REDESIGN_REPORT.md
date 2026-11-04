@@ -4,7 +4,7 @@ Phase 6 report for the premium redesign brief, 3 November 2026. Companion docume
 
 ## 1. Changed files
 
-**Design system and shell** — `tailwind.config.ts`, `src/app/globals.css`, `src/app/layout.tsx` (Playfair Display + Inter, preview-safe robots metadata), `src/fonts/*` (Caslon/Archivo removed; Playfair 400/400i/500 and Inter variable added; `LICENSE.md`), `src/components/site/Logo.tsx`, `Header.tsx` (slim sticky bar, compacts on desktop scroll), `ExpertiseMenu.tsx` (new), `NavLink.tsx`, `MobileNav.tsx` (ivory panel), `Footer.tsx`, `src/content/site.ts` (navigation model, footer groups).
+**Design system and shell** — `tailwind.config.ts`, `src/app/globals.css`, `src/app/layout.tsx` (Playfair Display + Inter, preview-safe robots metadata), `src/fonts/*` (Caslon/Archivo removed; Playfair 400 and Inter variable added — Playfair italic and 500 were removed in the photography pass as unused; `LICENSE.md`), `src/components/site/Logo.tsx`, `Header.tsx` (slim sticky bar, compacts on desktop scroll), `ExpertiseMenu.tsx` (new), `NavLink.tsx`, `MobileNav.tsx` (ivory panel), `Footer.tsx`, `src/content/site.ts` (navigation model, footer groups).
 
 **Imagery** — `src/components/art/ArchImage.tsx` (new: photo slot with build-time detection and captioned drawing fallback), `src/components/art/drawings.tsx` (new: seven line drawings), `public/images/README.md` (new: the ten planned photograph slots). Removed: `PlaceholderImage.tsx`, `Band.tsx`, `ServiceIndex.tsx`.
 
@@ -22,7 +22,7 @@ See `REQUIREMENTS_MATRIX.md` for the line-by-line status. In summary: the approv
 
 ## 3. Outstanding client questions
 
-1. **Photography** for the ten slots in `public/images/README.md` — or authorisation to license stock for the conceptual ones. Until supplied, every slot shows a captioned concept drawing.
+1. **Photography** — authentic photographs to replace the illustrative ones, clean showroom originals, and manufacturer permissions; the prioritised list is `PHOTO_PLAN.md` §4.
 2. **A verified project** (photographs, facts, owner permission, photographer credit) to open the Projects section and the homepage showcase. Nothing is published until then.
 3. **Company history, people and credentials** for Our Approach — nothing is invented; the page carries a visible "awaiting client material" note.
 4. **Manufacturer-authorised documents and NFRC data** for Resources and Modern Windows — no figures are shown anywhere.
@@ -37,11 +37,11 @@ See `REQUIREMENTS_MATRIX.md` for the line-by-line status. In summary: the approv
 |---|---|
 | Approved logo (`public/brand/*`) | Client-supplied file, processed for web only; unchanged this round |
 | Hero composition, sash elevation, tilt-and-turn elevation, brownstone bay, meeting-rail section, glazing section, Dutchman detail | Original line drawings authored in this repository (`src/components/art/drawings.tsx`); generic, depict no real building, product or project; always captioned "Concept drawing" |
-| Photographs | **None.** No photograph of any kind is on the site. The generated images on the mockup boards were not used. |
+| Photographs | Updated 3 Nov (evening): 13 client-supplied illustrative photographs now placed across the site, each tagged "Illustrative image". Inventory, placements and held-back images in `PHOTO_PLAN.md`. |
 
 ## 5. Missing authentic photographs
 
-`home-hero.webp` (+ `-mobile`), `modern-architecture.webp`, `historic-brownstone.webp`, `restoration-detail.webp`, `window-joinery.webp`, `professional-drawings.webp`, `modern-glazing-detail.webp` (manufacturer-authorised), `project-01.webp` (genuine project), `showroom.webp` (real or labelled concept). Each switches its slot over automatically when placed in `public/images/` and the site is rebuilt.
+The slot names are in `PHOTO_PLAN.md` §3; each switches over automatically when a real photograph is placed in `public/images/` under that name and the site is rebuilt. What to ask the client and manufacturers for is in `PHOTO_PLAN.md` §4.
 
 ## 6. Test results
 

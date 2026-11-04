@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { DutchmanDetail, FacadeBay, GlazingSection, MeetingRailSection, SashElevation, TiltTurnElevation } from "@/components/art/drawings";
+import { DutchmanDetail, SashElevation } from "@/components/art/drawings";
 import { Container } from "@/components/site/Container";
 import { site, territories } from "@/content/site";
 
@@ -24,19 +24,9 @@ export function Pathways() {
         </div>
 
         {/* Pathway A — modern */}
-        <article className="mt-16 grid gap-10 border-t border-limestone pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="pathway-modern">
+        <article id="pathway-one" className="mt-16 grid scroll-mt-24 gap-10 border-t border-limestone pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="pathway-modern">
           <div className="lg:col-span-7">
-            <ArchImage
-              name="modern-architecture"
-              alt="Contemporary multifamily façade with large glazed openings"
-              conceptCaption="three-light European window with tilt-and-turn sashes, elevation"
-              concept={<TiltTurnElevation />}
-              tone="limestone"
-              className="aspect-[4/3]"
-              width={1600}
-              height={1200}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-            />
+            <ArchImage name="modern-architecture" photo="loft-windows" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
           </div>
           <div className="lg:col-span-5 lg:pl-6">
             <p className="eyebrow">Pathway one</p>
@@ -69,7 +59,7 @@ export function Pathways() {
         </article>
 
         {/* Pathway B — historic */}
-        <article className="mt-16 grid gap-10 border-t border-limestone pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="pathway-historic">
+        <article id="pathway-two" className="mt-16 grid scroll-mt-24 gap-10 border-t border-limestone pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="pathway-historic">
           <div className="order-2 lg:order-1 lg:col-span-5 lg:pr-6">
             <p className="eyebrow">Pathway two</p>
             <h3 id="pathway-historic" className="mt-5 text-3xl">
@@ -99,17 +89,7 @@ export function Pathways() {
             </div>
           </div>
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <ArchImage
-              name="historic-brownstone"
-              alt="Brownstone façade with original arched windows"
-              conceptCaption="brownstone bay with three round-arched openings, elevation"
-              concept={<FacadeBay />}
-              tone="olive"
-              className="aspect-[4/3]"
-              width={1600}
-              height={1200}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-            />
+            <ArchImage name="historic-brownstone" photo="wood-sash-detail" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
           </div>
         </article>
       </Container>
@@ -192,39 +172,19 @@ export function CraftDetails() {
             The details that decide whether a window lasts.
           </h2>
           <p className="max-w-prose font-sans text-body lg:col-span-6 lg:col-start-7">
-            A meeting rail that seals without changing its profile. A glazing unit whose spacer does not sweat. A rotted corner cut out and
-            let in with matching timber rather than filled and painted. These are the places we look first.
+            A joint glued and clamped square. Hardware that pulls a sash tight to its seals. A rotted corner cut out and let in with
+            matching timber rather than filled and painted. These are the places we look first.
           </p>
         </div>
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <figure className="lg:col-span-7">
-            <ArchImage
-              name="restoration-detail"
-              alt="Hands bedding a pane of glass in linseed putty on a restored sash"
-              conceptCaption="section through the meeting rails of a double-hung sash"
-              concept={<MeetingRailSection />}
-              tone="limestone"
-              className="aspect-[4/3]"
-              width={1600}
-              height={1200}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-            />
-            <figcaption className="mt-3 font-sans text-sm text-mute">Meeting rail, parting bead and putty bevel. The weatherstrip sits in a channel the eye never sees.</figcaption>
+            <ArchImage name="restoration-detail" photo="joinery-clamp" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
+            <figcaption className="mt-3 font-sans text-sm text-mute">Mortise-and-tenon joinery, glued and clamped square. A sash is only as true as its corners.</figcaption>
           </figure>
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <figure>
-              <ArchImage
-                name="modern-glazing-detail"
-                alt="Corner section of a triple-glazed window unit"
-                conceptCaption="section through a triple-glazed unit in a thermally broken frame"
-                concept={<GlazingSection />}
-                tone="olive"
-                className="aspect-[4/3]"
-                width={1200}
-                height={900}
-                sizes="(min-width: 1024px) 36vw, 100vw"
-              />
-              <figcaption className="mt-3 font-sans text-sm text-mute">Three panes, two cavities, a thermal break in the frame: where the performance figures come from.</figcaption>
+              <ArchImage name="modern-glazing-detail" photo="multipoint-hardware" className="aspect-[4/3]" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw" />
+              <figcaption className="mt-3 font-sans text-sm text-mute">Concealed multipoint locking: the hardware that pulls a tilt-and-turn sash tight against its seals.</figcaption>
             </figure>
             <figure>
               <ConceptPlate caption="sash corner with a Dutchman repair let into the rail" tone="limestone" className="aspect-[4/3]">

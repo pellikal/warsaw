@@ -7,12 +7,10 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 // Self-hosted typefaces (see src/fonts/LICENSE.md). No third-party font requests.
+// Headings use the regular weight only; italic and 500 were removed as unused.
 const playfair = localFont({
-  src: [
-    { path: "../fonts/playfair-display-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/playfair-display-latin-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "../fonts/playfair-display-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
+  src: "../fonts/playfair-display-latin-400-normal.woff2",
+  weight: "400",
   variable: "--font-playfair",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],

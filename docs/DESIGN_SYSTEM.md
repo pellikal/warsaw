@@ -6,7 +6,7 @@ Version 2, 3 November 2026. Replaces the Stage 2 "Architectural Folio" direction
 
 One company, two temperaments. Modern systems are about precision, geometry, light and performance data; historic work is about timber, hand skills, patience and permanence. The brief asks for a site that reads like a high-end architectural publication and a respected preservation specialist, built around a locked black-and-white logo.
 
-The logo sets the terms: a fine black line illustration of a skyline above a heavy geometric wordmark. The redesign leans into that line-drawn quality: where photography has not yet been supplied, the stand-in imagery is architectural drawing — elevations and sections in the same stroke language as the mark — never a stock photograph pretending to be a project.
+The logo sets the terms: a fine black line illustration of a skyline above a heavy geometric wordmark. The redesign leans into that line-drawn quality: where no suitable photograph exists, the imagery is architectural drawing — elevations and sections in the same stroke language as the mark. No image is presented as a Warsaw project, workshop or person unless it is one.
 
 ## 2. Tokens
 
@@ -29,9 +29,9 @@ Computed contrast (WCAG): charcoal/ivory 14.1 · charcoal/limestone 10.6 · mute
 
 ### Typography
 
-- **Playfair Display** 400 (and 400 italic, 500) for all headings and the large editorial statements. Self-hosted woff2 via `next/font/local`, `display: swap`, fallback Georgia / Times New Roman with metric adjustment.
+- **Playfair Display** 400 for all headings and the large editorial statements. Self-hosted woff2 via `next/font/local`, `display: swap`, fallback Georgia / Times New Roman with metric adjustment.
 - **Inter** variable (upright, weight axis) for body, navigation, labels, forms and tables. Fallback system-ui / Arial with metric adjustment.
-- No third-party font requests; 4 files, ≈115 kB total.
+- No third-party font requests; 2 files, ≈70 kB total.
 
 Scale (17 px base): 7xl 88 · 6xl 72 (hero at ≥1280) · 5xl 58 · 4xl 46 (page titles mobile, h2 desktop) · 3xl 36 (h2) · 2xl 28 (h3, table heads) · xl 22 (dl terms, menu items) · lg 19 (standfirsts) · base 17 · sm 15 · xs 13 (labels, 0.14 em tracking).
 
@@ -49,9 +49,15 @@ Mobile: 72 px fixed bar, mark at 150 px, a 48 px menu button; a full-height ivor
 
 ## 4. Imagery
 
-Every image position is an `ArchImage` slot with a planned file name (`public/images/README.md`). At build time the slot renders the photograph if the file exists (responsive `<picture>`, width/height for CLS, lazy except the hero) and otherwise a `ConceptPlate`: a line drawing on olive or limestone with a visible caption "Concept drawing · …" and an accessible name that says the same. Six drawings exist (`src/components/art/drawings.tsx`): six-over-six sash elevation, three-light tilt-and-turn elevation, meeting-rail section, brownstone bay elevation, triple-glazing section, Dutchman corner detail, plus the hero composition. None depicts a real building, product or project.
+Every image position is an `ArchImage` slot that resolves in this order at build time:
 
-Photography direction for the client: historic plates warm and raking; modern plates cool and geometric; one subject per frame; captions name what is shown and, with permission, the project; manufacturer imagery only where authorised. The mockup boards' generated images are not used on the site.
+1. **A real photograph** saved in `public/images/` under the slot's planned name (`PHOTO_PLAN.md` §3).
+2. **A manifest photograph** from `src/content/images.ts`: responsive WebP at 480/800/native width with `srcset`/`sizes`, width/height for CLS, cropped with `object-fit` around a stored focal point, lazy except the hero (preloaded, high priority). Each entry records its provenance: `illustrative`, `manufacturer` (with permission) or `project`. Illustrative photographs carry a small visible "Illustrative image" tag and say so in their alt text.
+3. **A `ConceptPlate`**: a line drawing on olive or limestone with a visible caption "Concept drawing · …" and an accessible name that says the same. Drawings (`src/components/art/drawings.tsx`): six-over-six sash elevation, three-light tilt-and-turn elevation, meeting-rail section, brownstone bay elevation, triple-glazing section, Dutchman corner detail, plus the hero composition. None depicts a real building, product or project.
+
+Layout: the client-supplied photographs are about 1,100–1,300 px wide, so they are used in diptychs and half-width plates (near 1:1 on a 1440 screen) rather than full-bleed. No photograph appears twice on one page.
+
+Photography direction for the client: historic plates warm and raking; modern plates cool and geometric; one subject per frame; captions name what is shown and, with permission, the project; manufacturer imagery only where authorised.
 
 ## 5. Motion
 
@@ -61,7 +67,7 @@ One orchestrated hero entrance (eyebrow, headline, standfirst, actions at 0/150/
 
 - `site/Logo` — the locked mark; black on ivory/limestone, white on charcoal; width by class, ratio fixed.
 - `site/Header`, `site/ExpertiseMenu`, `site/NavLink`, `site/MobileNav`, `site/Footer`, `site/Container`.
-- `art/ArchImage`, `art/ConceptPlate`, `art/drawings`.
+- `art/ArchImage` (+ `Photo`), `art/Diptych`, `art/ConceptPlate`, `art/drawings`; photo manifest `content/images.ts`.
 - `editorial/Hero`, `editorial/HomeSections` (Pathways, Introduction, BidBand, CraftDetails, ShowroomNotice, ContactClose), `editorial/ProjectShowcase` (renders only with verified content), `editorial/PageIntro` (+ `SectionHead`, `DevelopmentNotice`).
 - `forms/InquiryForm` (three workflows), `forms/ContactForm`, `forms/QuotePage`, `forms/fields`, `forms/Turnstile`.
 - Buttons: `.btn-primary` (olive), `.btn-secondary` (charcoal outline), `.btn-on-dark`, `.btn-on-dark-solid`. Links: `.link-rule`, `.link-on-dark`. Label: `.eyebrow` (used once per section opener).

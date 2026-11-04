@@ -11,7 +11,7 @@ Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs chan
 | Contemporary Heritage + Editorial Portfolio direction | "Architectural Folio": white/black with limestone/zinc grounds, Libre Caslon + Archivo | **Complete** — rebuilt on ivory/limestone/olive/charcoal/bronze, Playfair Display + Inter, editorial asymmetric grids |
 | Colours Ivory #F5F2EB, Limestone #DCD3C4, Deep olive #343D30, Charcoal #24231F, Muted bronze #9C8060 | different palette | **Complete** — exact values as tokens; darker derivatives added only where AA contrast requires text-size use |
 | Playfair Display headings, Inter body, efficient loading with fallbacks | Caslon/Archivo | **Complete** — self-hosted woff2 via `next/font/local`, `display: swap`, Georgia/system-ui fallbacks |
-| Large architectural photography, warm backgrounds, thin dividers, whitespace, subtle transitions | partially | **Complete** for structure; **Awaiting client** for photography (see Image handling) |
+| Large architectural photography, warm backgrounds, thin dividers, whitespace, subtle transitions | partially | **Complete** — illustrative photography on six pages; authentic photography **Awaiting client** (see Image handling) |
 | No gradient cards, glowing borders, icon grids, pills, repetitive three-card sections | compliant | **Complete** |
 | Preserve the approved skyline logo exactly | compliant | **Complete** — unchanged files in `public/brand/`; the mockup's "WARSAW WINDOWS" wordmark is not used |
 
@@ -28,13 +28,13 @@ Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs chan
 
 | Requirement | Before | Status |
 |---|---|---|
-| 1. Large architectural hero, meaningful headline, original copy, strong photography | diptych of placeholder plates | **Complete** for structure/copy; hero photograph **Awaiting client** (`home-hero.webp`, `home-hero-mobile.webp`); a drawn concept plate stands in and is labelled |
+| 1. Large architectural hero, meaningful headline, original copy, strong photography | diptych of placeholder plates | **Complete** — historic/modern photo diptych (illustrative, tagged) linking to the two pathways; authentic hero photographs **Awaiting client** (`home-hero-historic.webp`, `home-hero-modern.webp`) |
 | 2. Two audience pathways (Modern Commercial & European Systems; Historic Preservation & Landmark Replicas) | three-column service index | **Complete** |
 | 3. All three divisions exposed within the pathways | yes | **Complete** |
 | 4. Editorial brand and craftsmanship introduction | preservation statement | **Complete** — rewritten |
 | 5. Real project showcase only with verified photos | none | **Awaiting client** — section omitted; portfolio architecture built and hidden |
 | 6. Professional window-schedule and bid CTA | yes | **Complete** |
-| 7. Detail photography of materials and craftsmanship | placeholders | **Complete** as labelled concept drawings; photographs **Awaiting client** |
+| 7. Detail photography of materials and craftsmanship | placeholders | **Complete** — joinery and hardware photographs (illustrative) plus the Dutchman drawing; real process photographs **Awaiting client** |
 | 8. "New York Showroom Coming Soon — Ridgewood, Queens" | yes | **Complete** |
 | 9. Refined final contact section | footer only | **Complete** |
 
@@ -44,7 +44,7 @@ Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs chan
 |---|---|---|
 | Modern Windows | Separate Oknoplast and Aurora; commercial vs domestic fit; accurate categories; verified specs; technical document request; commercial bid CTA | **Complete** for structure, fit and manufacturer-published categories; performance specifications **Awaiting client/manufacturer** (none published — no figures are shown) |
 | Historic Replicas | Cypress offering; compatibility and profiles; restoration-vs-replica decision matrix; cautious LPC language; consultation CTA | **Complete** (LPC language verified against LPC's own documents in `research-notes/03`) |
-| Restoration | Sash repair, Dutchman, epoxy, glazing/restoration glass, process documentation, assessment CTA | **Complete** for text and process; photographic process documentation **Awaiting client** |
+| Restoration | Sash repair, Dutchman, epoxy, glazing/restoration glass, process documentation, assessment CTA | **Complete** for text and process (hero: illustrative bench photograph + Dutchman drawing); photographic process documentation of Warsaw jobs **Awaiting client** |
 | For Professionals | Architects/developers/builders; schedules and resources; stage and timeline; drawing upload prepared for backend | **Complete** — upload form exists and is disabled until the backend is configured |
 | Our Approach | Actual process, verified experience, philosophy; no invented bios/awards/testimonials | **Complete** for process/philosophy; company history and credentials **Awaiting client** (nothing invented) |
 | Projects | Editorial portfolio architecture; no fabricated projects; hidden until approved | **Complete** — content model and page built; route `noindex`, unlinked, absent from sitemap while empty |
@@ -54,19 +54,23 @@ Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs chan
 
 ## Image handling
 
-| Asset (planned name) | Use | Status |
+Updated after the photography pass (full inventory in `PHOTO_PLAN.md`). "Illustrative" = a client-supplied, apparently AI-generated photograph, tagged on the site.
+
+| Slot (planned real-photo name) | Use | Status |
 |---|---|---|
-| `home-hero.webp` 16:9 / `home-hero-mobile.webp` 4:5 | homepage hero | **Awaiting client** — slot wired; drawn concept shown until supplied |
-| `modern-architecture.webp` | Modern Windows hero | **Awaiting client** |
-| `historic-brownstone.webp` | Historic Replicas hero | **Awaiting client** |
-| `restoration-detail.webp` | Restoration page (genuine process photo) | **Awaiting client** |
-| `window-joinery.webp` | Our Approach detail | **Awaiting client** |
-| `professional-drawings.webp` | For Professionals intro | **Awaiting client** |
-| `modern-glazing-detail.webp` | authorised manufacturer detail | **Awaiting manufacturer** |
+| `home-hero-historic.webp`, `home-hero-modern.webp` | homepage hero halves | **Illustrative** in place; authentic **Awaiting client** |
+| `modern-architecture.webp` | homepage pathway one | **Illustrative** in place |
+| `historic-brownstone.webp` | homepage pathway two; Historic Replicas hero | **Illustrative** in place |
+| `modern-architecture-wide.webp`, `modern-tilt-turn.webp` | Modern Windows hero pair | **Illustrative** in place |
+| `restoration-detail.webp`, `restoration-bench.webp` | homepage craft; Restoration hero | **Illustrative** in place; genuine process photos **Awaiting client** |
+| `window-profile-detail.webp` | Historic Replicas compatibility | **Illustrative** in place |
+| `window-joinery.webp` | Our Approach opener | Drawing; photograph **Awaiting client** |
+| `professional-drawings.webp` | For Professionals hero | **Illustrative** in place |
+| `modern-glazing-detail.webp` | homepage craft; Oknoplast section | **Illustrative** in place; authorised manufacturer photo **Awaiting manufacturer** |
 | `project-01.webp` | genuine project only | **Awaiting client** |
-| `showroom.webp` | real showroom or labelled concept | **Awaiting client** |
-| Generated imagery never presented as real work | — | **Complete** — every stand-in is a line drawing captioned "Concept drawing", never a photograph |
-| Optimised sizes, alt text, srcset, lazy loading, contrast | — | **Complete** — `ArchImage` renders `<picture>` with mobile variant, width/height for CLS, lazy except hero |
+| `showroom.webp` | real showroom or labelled concept | Drawing; client's showroom images **held** (text burned in) — clean originals requested |
+| Generated imagery never presented as real work | — | **Complete** — drawings captioned "Concept drawing"; client-supplied (apparently AI-generated) photographs tagged "Illustrative image" and never captioned as projects, products or staff (`PHOTO_PLAN.md`) |
+| Optimised sizes, alt text, srcset, lazy loading, contrast | — | **Complete** — WebP at 480/800/native with `srcset`/`sizes`, width/height for CLS, focal-point cropping, lazy except the preloaded hero; e2e-tested (`QA_REPORT.md` round 4) |
 
 ## Technical constraints
 
@@ -82,7 +86,7 @@ Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs chan
 
 ## Awaiting client (consolidated)
 
-1. Photography for the nine planned slots, or authorisation to license stock for the conceptual-atmosphere ones.
+1. Authentic photography to replace the illustrative images, clean originals of the two showroom images, and written permission for any Oknoplast or Cypress photographs (`PHOTO_PLAN.md` §4).
 2. Any completed, photographable project with client permission (enables the Projects section and homepage showcase).
 3. Company history, people and credentials for Our Approach.
 4. Manufacturer-authorised specification sheets, CAD details and NFRC performance data for Resources and Modern Windows.

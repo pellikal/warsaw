@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArchImage } from "@/components/art/ArchImage";
+import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
+import { Diptych } from "@/components/art/Diptych";
 import { TiltTurnElevation } from "@/components/art/drawings";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
@@ -52,15 +53,12 @@ export default function ForProfessionalsPage() {
         title="For architects, developers and builders."
         standfirst="One place to send a window schedule, request technical documents and talk through a specification. Submissions are reviewed personally and answered with questions or a quotation, not an automated price."
         plate={
-          <ArchImage
-            name="professional-drawings"
-            alt="Architectural drawings and a window schedule on a desk"
-            conceptCaption="three-light European window with tilt-and-turn sashes, elevation"
-            concept={<TiltTurnElevation />}
-            tone="limestone"
-            className="aspect-[16/9]"
-            priority
-          />
+          <Diptych>
+            <ArchImage name="professional-drawings" photo="specification-samples" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+            <ConceptPlate caption="three-light European window with tilt-and-turn sashes, elevation" tone="limestone" className="aspect-[4/3]">
+              <TiltTurnElevation />
+            </ConceptPlate>
+          </Diptych>
         }
       />
 

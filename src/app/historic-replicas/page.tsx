@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { FacadeBay, MeetingRailSection, SashElevation } from "@/components/art/drawings";
+import { MeetingRailSection } from "@/components/art/drawings";
 import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 
@@ -54,21 +54,11 @@ export default function HistoricReplicasPage() {
         title="Made to the building, not to a catalogue."
         standfirst="When an original window is beyond repair, a replica made to the building's own profiles, sightlines and operation keeps the façade whole. We fabricate custom wood windows with Cypress Windows & Doors and work alongside preservation architects on landmark submissions."
         audience="For preservation architects, landmark and historic building owners, and preservation consultants."
-        plate={
-          <ArchImage
-            name="historic-brownstone"
-            alt="Brownstone façade with original arched windows"
-            conceptCaption="brownstone bay with three round-arched openings, elevation"
-            concept={<FacadeBay />}
-            tone="olive"
-            className="aspect-[16/9]"
-            priority
-          />
-        }
+        plate={<ArchImage name="historic-brownstone" photo="brownstone-facade" className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" sizes="100vw" priority focal="60% 45%" />}
       />
       <DevelopmentNotice>
-        Cypress fabrication details, wood species, glazing options and photographs are published once partnership wording and photography
-        rights are confirmed.
+        Images on this page are illustrative, not Cypress products or Warsaw projects. Cypress fabrication details, wood species, glazing
+        options and product photographs are published once partnership wording and photography rights are confirmed.
       </DevelopmentNotice>
 
       {/* Compatibility */}
@@ -100,9 +90,8 @@ export default function HistoricReplicasPage() {
               </ul>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
-              <ConceptPlate caption="six-over-six double-hung sash in a masonry opening, elevation" tone="limestone" className="aspect-[4/5]">
-                <SashElevation />
-              </ConceptPlate>
+              <ArchImage name="window-profile-detail" photo="wood-corner-sample" className="aspect-[4/5]" sizes="(min-width: 1024px) 36vw, 100vw" />
+              <p className="mt-3 font-sans text-sm text-mute">A corner sample: frame and sash profile, glazing rebate and hinge, the record a replica is built from.</p>
             </div>
           </div>
         </Container>

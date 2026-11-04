@@ -28,8 +28,6 @@ export default function ShowroomPage() {
                 concept={<TiltTurnElevation />}
                 tone="limestone"
                 className="aspect-[4/3]"
-                width={1600}
-                height={1200}
                 sizes="(min-width: 1024px) 56vw, 100vw"
               />
             </div>

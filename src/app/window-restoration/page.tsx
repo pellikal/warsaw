@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
+import { Diptych } from "@/components/art/Diptych";
 import { DutchmanDetail, MeetingRailSection } from "@/components/art/drawings";
 import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
@@ -57,20 +58,17 @@ export default function WindowRestorationPage() {
         standfirst="Original wood windows are made of old-growth timber and often hand-blown glass, and they can usually be returned to service. We repair and rehabilitate existing sash and frames and recommend replacement only where repair is no longer practical."
         audience="For owners of historic houses and landmark buildings, preservation architects and stewards of significant properties."
         plate={
-          <ArchImage
-            name="restoration-detail"
-            alt="Restoration in progress: a sash being repaired on the bench"
-            conceptCaption="sash corner with a Dutchman repair let into the rail"
-            concept={<DutchmanDetail />}
-            tone="olive"
-            className="aspect-[16/9]"
-            priority
-          />
+          <Diptych>
+            <ArchImage name="restoration-bench" photo="workshop-chisel" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+            <ConceptPlate caption="sash corner with a Dutchman repair let into the rail" tone="olive" className="aspect-[4/3]">
+              <DutchmanDetail />
+            </ConceptPlate>
+          </Diptych>
         }
       />
       <DevelopmentNotice>
-        Photographs documenting actual restoration work, and before-and-after examples, are added only from Warsaw&rsquo;s own projects with the
-        owner&rsquo;s permission. The drawings on this page are illustrations of the techniques, not records of work done.
+        The photographs and drawings on this page illustrate the techniques; they are not records of Warsaw&rsquo;s work. Photographs of actual
+        restoration, including before-and-after examples, are added only from Warsaw&rsquo;s own projects with the owner&rsquo;s permission.
       </DevelopmentNotice>
 
       {/* Why */}

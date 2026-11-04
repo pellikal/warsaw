@@ -1,40 +1,46 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import { photos, photoSrc, photoSrcSet, type PhotoId } from "@/content/images";
 
 /**
- * Photograph slot with an honest fallback.
+ * Image slot with an honest fallback, in priority order:
  *
- * Each slot has a planned file name (docs/REQUIREMENTS_MATRIX.md → Image handling).
- * At build time this component looks for `public/images/<name>.webp` (and
- * `<name>-mobile.webp` for a portrait variant). When the file exists it is rendered as a
- * responsive <picture>; when it does not, the supplied concept drawing is rendered in a
- * captioned plate so nothing drawn is ever mistaken for a photograph. Dropping a
- * licensed photograph into public/images with the planned name switches the slot over
- * on the next build — no code change.
+ * 1. A real photograph dropped into public/images/ with the slot's planned file name
+ *    (`<name>.webp`, optional `<name>-mobile.webp`). Real project or manufacturer-authorised
+ *    photography always wins, with no code change.
+ * 2. A photograph from the manifest (src/content/images.ts), rendered responsively and,
+ *    when its provenance is "illustrative", tagged as such on the image.
+ * 3. A captioned concept drawing, so nothing drawn is ever mistaken for a photograph.
  *
  * Static export only: the file check runs at build time in a server component.
  */
 type Props = {
-  /** Planned asset name without extension, e.g. "home-hero". */
-  name: string;
-  /** Alt text for the photograph when present. */
-  alt: string;
-  /** What the drawing shows (used in the plate caption). */
-  conceptCaption: string;
-  concept: ReactNode;
+  /** Planned asset name for a future real photograph, e.g. "home-hero". */
+  name?: string;
+  /** Manifest photograph to use until a real one exists. */
+  photo?: PhotoId;
+  /** Alt text for a planned real photograph (manifest photos carry their own). */
+  alt?: string;
+  /** Drawing used when neither photograph is available. */
+  concept?: ReactNode;
+  conceptCaption?: string;
   tone?: "olive" | "limestone" | "charcoal";
   /** Tailwind aspect classes, e.g. "aspect-[16/9]". */
   className?: string;
-  /** Aspect classes for the drawing when no photograph exists (defaults to className). */
+  /** Aspect classes for the drawing (defaults to className). */
   conceptClassName?: string;
   priority?: boolean;
-  /** Intrinsic size of the photograph, for CLS. Defaults to 1600×900. */
-  width?: number;
-  height?: number;
-  /** `sizes` attribute for the photograph. */
+  /** `sizes` attribute, e.g. "(min-width: 1024px) 56vw, 100vw". */
   sizes?: string;
+  /** Override the manifest focal point for this placement. */
+  focal?: string;
+  /** Where the "Illustrative image" tag sits (default bottom-right). */
+  tag?: TagPosition;
 };
+
+type TagPosition = "bottom-right" | "top-right";
 
 const IMAGE_DIR = join(process.cwd(), "public", "images");
 
@@ -42,33 +48,76 @@ export function hasImage(name: string): boolean {
   return existsSync(join(IMAGE_DIR, `${name}.webp`));
 }
 
-export function ArchImage({ name, alt, conceptCaption, concept, tone = "olive", className = "", conceptClassName, priority = false, width = 1600, height = 900, sizes = "100vw" }: Props) {
-  const photo = hasImage(name);
-  const mobile = existsSync(join(IMAGE_DIR, `${name}-mobile.webp`));
-
-  if (photo) {
+export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "", tone = "olive", className = "", conceptClassName, priority = false, sizes = "100vw", focal, tag }: Props) {
+  // 1. A real, planned photograph.
+  if (name && hasImage(name)) {
+    const mobile = existsSync(join(IMAGE_DIR, `${name}-mobile.webp`));
     return (
-      <figure className={`relative overflow-hidden ${className}`}>
+      <figure className={`relative overflow-hidden bg-limestone ${className}`}>
         <picture>
           {mobile && <source media="(max-width: 767px)" srcSet={`/images/${name}-mobile.webp`} />}
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; files are pre-optimised WebP */}
           <img
             src={`/images/${name}.webp`}
             alt={alt}
-            width={width}
-            height={height}
+            width={1600}
+            height={900}
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
-            decoding={priority ? "sync" : "async"}
-            className="h-full w-full object-cover"
+            decoding={priority ? "auto" : "async"}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={focal ? { objectPosition: focal } : undefined}
           />
         </picture>
       </figure>
     );
   }
 
-  return <ConceptPlate caption={conceptCaption} tone={tone} className={conceptClassName ?? className}>{concept}</ConceptPlate>;
+  // 2. A manifest photograph.
+  if (photo) return <Photo id={photo} className={className} priority={priority} sizes={sizes} focal={focal} tag={tag} />;
+
+  // 3. A concept drawing.
+  return (
+    <ConceptPlate caption={conceptCaption} tone={tone} className={conceptClassName ?? className}>
+      {concept}
+    </ConceptPlate>
+  );
+}
+
+/** A manifest photograph, cropped to its container with object-fit and a focal point. */
+export function Photo({ id, className = "", priority = false, sizes = "100vw", focal, tag = "bottom-right" }: { id: PhotoId; className?: string; priority?: boolean; sizes?: string; focal?: string; tag?: TagPosition }) {
+  const p = photos[id];
+  const illustrative = p.provenance === "illustrative";
+  // Above-the-fold photographs are announced in <head> so they start downloading before layout.
+  if (priority) preload(photoSrc(p, 800), { as: "image", imageSrcSet: photoSrcSet(p), imageSizes: sizes, fetchPriority: "high" });
+  return (
+    <figure className={`relative overflow-hidden bg-limestone ${className}`} data-photo={p.id} data-provenance={p.provenance}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export; files are pre-optimised WebP */}
+      <img
+        src={photoSrc(p, 800)}
+        srcSet={photoSrcSet(p)}
+        sizes={sizes}
+        alt={illustrative ? `${p.alt} (illustrative image)` : p.alt}
+        width={p.width}
+        height={p.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        // The hero (LCP) image paints as soon as it arrives; everything else may decode off the main thread.
+        decoding={priority ? "auto" : "async"}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: focal ?? p.focal }}
+      />
+      {illustrative && (
+        <span
+          className={`pointer-events-none absolute right-3 bg-charcoal/60 px-2 py-0.5 font-sans text-[11px] leading-snug text-ivory/90 ${tag === "top-right" ? "top-3" : "bottom-3"}`}
+          aria-hidden="true"
+        >
+          Illustrative image
+        </span>
+      )}
+    </figure>
+  );
 }
 
 const TONES = {

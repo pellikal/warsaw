@@ -66,11 +66,54 @@ test.describe("pages render (static export)", () => {
     expect(await page.locator("header a[href*='/projects']").count()).toBe(0);
   });
 
-  test("concept plates are labelled as drawings and never as photographs", async ({ page }) => {
+  test("concept drawings stay labelled as drawings", async ({ page }) => {
     await page.goto("/");
     const plates = page.locator("[role='img'][aria-label^='Concept drawing']");
-    expect(await plates.count()).toBeGreaterThan(3);
-    expect(await page.locator("img[src^='/images/']").count()).toBe(0); // no photographs supplied yet
+    expect(await plates.count()).toBeGreaterThan(0);
+    for (const label of await plates.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""))) {
+      expect(label).toMatch(/^Concept drawing: \S/);
+    }
+  });
+
+  for (const route of ["/", "/modern-windows/", "/historic-replicas/", "/window-restoration/", "/for-professionals/", "/our-approach/"]) {
+    test(`${route} photographs load, are responsive, and illustrative ones say so`, async ({ page }) => {
+      await page.goto(route);
+      // Bring every lazy image into view so it loads.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
+          window.scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 60));
+        }
+      });
+      const photos = page.locator("figure[data-photo]");
+      const count = await photos.count();
+      expect(count, "page has photographs").toBeGreaterThan(0);
+      for (let i = 0; i < count; i++) {
+        const fig = photos.nth(i);
+        const img = fig.locator("img");
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { timeout: 10_000 }).toBe(true);
+        await expect(img).toHaveAttribute("srcset", /\/images\/.+\.webp \d+w/);
+        await expect(img).toHaveAttribute("sizes", /\S/);
+        const alt = (await img.getAttribute("alt")) ?? "";
+        expect(alt.length, "alt text").toBeGreaterThan(20);
+        if ((await fig.getAttribute("data-provenance")) === "illustrative") {
+          await expect(fig.getByText("Illustrative image", { exact: true })).toBeVisible();
+          expect(alt).toContain("(illustrative image)");
+          // Illustrative images must never be presented as projects, products or staff.
+          expect(alt).not.toMatch(/\b(our|warsaw|oknoplast|cypress|aurora|project)\b/i);
+        }
+      }
+    });
+  }
+
+  test("the hero photograph is fetched eagerly with high priority; others lazily", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("#main section").first().locator("figure[data-photo] img").first();
+    await expect(hero).toHaveAttribute("loading", "eager");
+    await expect(hero).toHaveAttribute("fetchpriority", "high");
+    const lazy = await page.locator("figure[data-photo] img[loading='lazy']").count();
+    expect(lazy).toBeGreaterThan(3);
   });
 });
 

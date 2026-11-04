@@ -7,6 +7,7 @@ Architectural window distribution and historic window preservation, New York Cit
 | Document | What it is |
 |---|---|
 | `docs/REDESIGN_REPORT.md` | **Phase 6 report for the premium redesign: changed files, open questions, image provenance, test results, readiness** |
+| `docs/PHOTO_PLAN.md` | **Photography: what was supplied, where it's used, what's held back, what's still needed, prompts** |
 | `docs/REQUIREMENTS_MATRIX.md` | Redesign brief audit: complete / incomplete / missing / awaiting client |
 | `docs/DEPLOYMENT.md` | **Environment variables, service setup, gated launch checklist, operations** |
 | `docs/ARCHITECTURE_PROPOSAL.md` | The approved architecture, data flow, schema, security model and free-tier limits |
@@ -56,7 +57,8 @@ src/components/forms/      InquiryForm (3 workflows), ContactForm (Formspree), T
 src/lib/                   public config, inquiry client (3-step protocol, retries), structured data
 src/content/site.ts        editable content: navigation, services, partners, territories, showroom
 src/content/projects.ts    portfolio content model (empty until verified projects exist)
-public/images/             photograph slots (see its README); empty until the client supplies photography
+public/images/             responsive WebP photographs (generated; see its README)
+assets/client-supplied/    the client's original files, untouched
 src/fonts/                 self-hosted typefaces (OFL)
 public/brand/              the approved logo, OG image, favicon candidates
 public/_headers            Cloudflare Pages security headers and CSP
@@ -75,7 +77,7 @@ The browser holds only public values (Supabase anon key, Turnstile site key, For
 
 ## Photography and indexing
 
-Every image position is a slot named in `public/images/README.md`; until a photograph is placed there, a captioned concept drawing stands in. Previews are never indexed: set `NEXT_PUBLIC_INDEXING=true` only on the production build.
+Photographs are listed in `src/content/images.ts` with their provenance; the client-supplied ones are tagged "Illustrative image" on the site. A real photograph saved in `public/images/` under a slot's planned name replaces the illustrative one automatically. See `docs/PHOTO_PLAN.md` for the inventory and the photographs still needed. Previews are never indexed: set `NEXT_PUBLIC_INDEXING=true` only on the production build.
 
 ## Brand asset note
 

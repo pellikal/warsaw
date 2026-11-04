@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage } from "@/components/art/ArchImage";
-import { MeetingRailSection } from "@/components/art/drawings";
+import { HeroComposition } from "@/components/art/drawings";
+import { Photo } from "@/components/art/ArchImage";
 import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { partners } from "@/content/site";
@@ -33,10 +34,10 @@ export default function OurApproachPage() {
           <ArchImage
             name="window-joinery"
             alt="Detail of wood window joinery"
-            conceptCaption="section through the meeting rails of a double-hung sash"
-            concept={<MeetingRailSection />}
+            conceptCaption="a historic six-over-six sash and a modern three-light system on one sheet"
+            concept={<HeroComposition />}
             tone="olive"
-            className="aspect-[16/9]"
+            className="aspect-[16/9] lg:aspect-[21/9]"
             priority
           />
         }
@@ -73,6 +74,16 @@ export default function OurApproachPage() {
               <h2 id="philosophy-heading" className="mt-5 text-3xl lg:text-4xl">
                 Two practices, one standard.
               </h2>
+              <div className="mt-10 grid grid-cols-2 gap-4">
+                <figure>
+                  <Photo id="wood-corner-sample" className="aspect-square" sizes="(min-width: 1024px) 20vw, 50vw" />
+                  <figcaption className="mt-2 font-sans text-xs text-mute">Timber: profile, rebate, hinge.</figcaption>
+                </figure>
+                <figure>
+                  <Photo id="profile-section" className="aspect-square" sizes="(min-width: 1024px) 20vw, 50vw" />
+                  <figcaption className="mt-2 font-sans text-xs text-mute">Modern frame: chambers, seals, insulated glass.</figcaption>
+                </figure>
+              </div>
             </div>
             <div className="font-sans text-body lg:col-span-6 lg:col-start-7">
               <p>

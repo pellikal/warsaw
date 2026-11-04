@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/site/Container";
+import { site } from "@/content/site";
 
 type Props = {
   eyebrow?: string;
@@ -31,8 +32,13 @@ export function PageIntro({ eyebrow, title, standfirst, audience, plate }: Props
   );
 }
 
-/** Discreet notice for content that arrives later. Delete the usage when the page is complete. */
+/**
+ * Discreet notice for content that arrives later. Shown on preview builds only: a
+ * production build (NEXT_PUBLIC_INDEXING=true) never renders it, so an unfinished note can
+ * never reach the public site. Delete the usage when the page is complete.
+ */
 export function DevelopmentNotice({ children }: { children: ReactNode }) {
+  if (site.indexable) return null;
   return (
     <Container>
       <p className="mt-10 border-l-2 border-bronze pl-4 font-sans text-sm text-mute">

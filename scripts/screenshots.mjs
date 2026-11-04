@@ -31,7 +31,22 @@ for (const width of widths) {
   for (const route of routes) {
     const name = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "-");
     await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(800); // let the hero entrance settle
+    // Scroll through the page so lazy-loaded images load, then wait for every image to decode.
+    await page.evaluate(async () => {
+      const step = Math.round(window.innerHeight * 0.8);
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        window.scrollTo({ top: y, behavior: "instant" }); // the site uses smooth scrolling
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const pending = Array.from(document.images)
+        .filter((img) => !img.complete)
+        .map((img) => new Promise((r) => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }));
+      await Promise.race([Promise.all(pending), new Promise((r) => setTimeout(r, 5000))]);
+    });
+    await page.waitForTimeout(900); // let the hero entrance and header settle
+    const broken = await page.evaluate(() => Array.from(document.images).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute("src")));
+    for (const src of broken) issues.push(`${route} @${width}: image failed to load ${src}`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) issues.push(`${route} @${width}: horizontal overflow ${overflow}px`);
     await page.screenshot({ path: `${OUT}/${name}-${width}.png`, fullPage: true });

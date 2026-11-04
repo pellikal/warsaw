@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { GlazingSection, SashElevation, TiltTurnElevation } from "@/components/art/drawings";
+import { Diptych } from "@/components/art/Diptych";
+import { SashElevation } from "@/components/art/drawings";
 import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 
@@ -39,15 +40,10 @@ export default function ModernWindowsPage() {
         standfirst="Oknoplast systems from Europe and Aurora systems from the United States, supplied and specified for new multifamily and commercial buildings and for large renovations. Priced from your window schedule, not from a price list."
         audience="For developers, general contractors, architects and multifamily owners."
         plate={
-          <ArchImage
-            name="modern-architecture"
-            alt="Contemporary building with floor-to-ceiling glazing"
-            conceptCaption="three-light European window with tilt-and-turn sashes, elevation"
-            concept={<TiltTurnElevation />}
-            tone="olive"
-            className="aspect-[16/9]"
-            priority
-          />
+          <Diptych>
+            <ArchImage name="modern-architecture-wide" photo="corner-glazing-terrace" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+            <ArchImage name="modern-tilt-turn" photo="tilt-turn-open" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+          </Diptych>
         }
       />
       <DevelopmentNotice>
@@ -121,17 +117,10 @@ export default function ModernWindowsPage() {
               </div>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
-              <ArchImage
-                name="modern-glazing-detail"
-                alt="Manufacturer-approved photograph of an Oknoplast window detail"
-                conceptCaption="section through a triple-glazed unit in a thermally broken frame"
-                concept={<GlazingSection />}
-                tone="olive"
-                className="aspect-[4/5]"
-                width={1200}
-                height={1500}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-              />
+              <ArchImage name="modern-glazing-detail" photo="tilt-turn-handle" className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <p className="mt-3 font-sans text-sm text-mute">
+                Tilt-and-turn operation: one handle tilts the sash in at the top for ventilation or turns it fully inward for cleaning.
+              </p>
             </div>
           </div>
         </Container>

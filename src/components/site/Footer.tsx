@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-site px-gutter py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo variant="white" className="w-[200px]" eager />
+            <Logo variant="white" className="w-[200px]" />
             <p className="mt-6 max-w-[34ch] font-sans text-sm text-on-dark-mute">
               Architectural window distribution and historic window preservation for New York City and the Northeast.
             </p>
