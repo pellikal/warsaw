@@ -81,7 +81,7 @@ Until both exist the cron job logs "not configured" and does nothing.
 3. **Cloudflare Turnstile** widget: hostnames = the Pages domain (`<project>.pages.dev`) and, later, `warsawwindows.com`; mode Managed. Note site key and secret key.
 4. **Formspree** form; note the form id; add the two notification addresses the client confirms.
 5. **Resend** account; add domain `warsawwindows.com`; publish the DKIM/SPF/Return-Path DNS records; wait for "Verified". Create an API key with send-only permission.
-6. **Cloudflare Pages** project connected to the GitHub repo: framework preset "Next.js (Static HTML Export)", build command `npm run build`, output directory `out`, environment variables from §1a (`NODE_VERSION=22`). Production branch `main` → `<project>.pages.dev`. **Do not add the custom domain yet.**
+6. **Cloudflare Pages** project connected to the GitHub repo: framework preset "Next.js (Static HTML Export)", build command `npm run build`, output directory `out`, environment variables from §1a (`NODE_VERSION=22` is also pinned by the repository's `.node-version` file). Production branch `main` → `<project>.pages.dev`. **Do not add the custom domain yet.**
 
 ## 3. Deploy the backend
 
