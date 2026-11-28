@@ -9,7 +9,7 @@ import { inquiryHref } from "@/lib/inquiry-services";
  * each opening its pathway below.
  *
  * Each half is an image slot: `home-hero-historic.webp` / `home-hero-modern.webp` (real
- * photography, when supplied) override the illustrative manifest images automatically.
+ * photography, when supplied) override the representative manifest images automatically.
  * One orchestrated entrance; nothing else moves.
  */
 const halves = [
@@ -54,7 +54,6 @@ export function Hero() {
               priority={i === 0}
               eager={i === 1}
               sizes="50vw"
-              tag="top-right"
               className="aspect-[3/4] sm:aspect-[4/3] lg:aspect-[3/2]"
             />
             <a href={h.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-bronze">

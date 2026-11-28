@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage } from "@/components/art/ArchImage";
 import { HeroComposition } from "@/components/art/drawings";
-import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
+import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { partners } from "@/content/site";
 import { inquiryHref } from "@/lib/inquiry-services";
@@ -42,15 +42,11 @@ export default function OurApproachPage() {
           />
         }
       />
-      <DevelopmentNotice>
-        Company history, people, credentials and experience are published only as supplied and approved by Warsaw. Nothing on this page is
-        invented; the process and philosophy below are the framework for the client&rsquo;s own material.
-      </DevelopmentNotice>
 
       <section aria-labelledby="process-heading" className="py-band">
         <Container>
           <SectionHead id="process-heading" eyebrow="Process" title="How a window project runs with us." />
-          <ol className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2 xl:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.name} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-limestone pt-5">
                 <span className="font-display text-2xl text-bronze-text" aria-hidden="true">
@@ -84,7 +80,7 @@ export default function OurApproachPage() {
                 for each project, and we describe them that way.
               </p>
               <p className="mt-5">
-                We publish only what we can support. Where a figure or a claim has not been confirmed, it is not on this site.
+                We publish only what we can support, so you will not find unconfirmed figures or claims here.
               </p>
             </div>
           </div>

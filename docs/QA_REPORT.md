@@ -1,8 +1,42 @@
 # QA Report
 
-> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Round 6 below tests its removal. Mentions of Aurora in rounds 1–5 are kept as the historical record and no longer describe the site.
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Round 6 tests its removal; round 7 is the photography and client-presentation pass. Mentions of Aurora in rounds 1–5 are kept as the historical record and no longer describe the site.
 
-Six rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening), the photography pass (late evening), the client-requirements revision (27 Nov 2026), and the manufacturer update (27 Nov 2026, Aurora removed). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+Seven rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening), the photography pass (late evening), the client-requirements revision (27 Nov 2026), the manufacturer update (27 Nov 2026, Aurora removed), and the photography and client-presentation pass (27 Nov 2026). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+
+## Round 7 — photography and client presentation (27 Nov 2026)
+
+Run on `main` after the changes, before committing.
+
+### 1. Static checks and builds
+- `tsc --noEmit`, `next lint`: clean. Edge Function check: all four functions pass.
+- Unit tests: **52 passed** (one new: every manifest photograph has all its WebP files, alt text and native width, and `public/images/` holds no orphaned or retired file).
+- Test build and production-configured build succeed with the same nine routes. Production build: robots `Allow: /` with the sitemap (9 URLs), canonical and `index, follow` on warsawwp.com, 16 JSON-LD blocks parse, every `<img>` has alt text, footer disclosure present. `grep` of `out/` for "aurora" and for development wording ("Illustrative image", "Awaiting client", "Concept drawing", "(draft)", "not connected on this preview", "coming soon"): 0 matches.
+- Unconfigured build (no Formspree endpoint, no GA id): the contact form renders with the service preselected from the URL; an empty submit shows the field errors; a valid submit shows "We can’t accept online inquiries at the moment, so this inquiry has not been sent. Your details are still in the form. You can also call 516-661-0183.", keeps the entries, never shows success, and no request leaves the page. No cookie banner without a GA id.
+
+### 2. End-to-end (Playwright, desktop 1440 + mobile 390) — 143 passed, 13 skipped by design, 0 failed
+New or changed (each on desktop and mobile):
+- photographs on the five photo pages load, have `srcset` and `sizes`, alt text over 20 characters, **no overlay text**, and representative photographs' alt text never names Warsaw, a project, Oknoplast, Cypress or "illustrative";
+- drawings are labelled "Drawing: …" for assistive technology;
+- the footer of every page carries the exact photography disclosure;
+- no photograph appears on more than one page (11 photographs, 11 placements);
+- no page contains development wording ("illustrative image", "awaiting client", "concept drawing", "draft", "preview", "placeholder", "coming soon", "pending", "not connected", "client material") or a guarantee of approval.
+Unchanged and passing: inquiry form (validation, preselection, Formspree payload, success only on confirmed delivery, error states), analytics and consent, navigation and every internal link, redirects, SEO and structured data, Oknoplast-only manufacturer checks, mobile menu.
+
+### 3. Visual review
+Every public page captured at 390, 768, 1024, 1440 and 1920 px: no horizontal overflow, no broken image. Fixed from the review: homepage pathways squeezed at 1024 px (buttons wrapping onto two lines); single orphan cards in the For Professionals and Our Approach grids; an empty half-width beside "Restoration or replication?" on Historic Replicas; pathway images now centred against their text. The twelve committed screenshots were recaptured.
+
+### 4. Lighthouse 12.8.2, mobile (test build; SEO 69 = deliberate noindex)
+| Page | Performance | Accessibility | Best practices | LCP | CLS | Weight |
+|---|---|---|---|---|---|---|
+| Home | 95 | 100 | 100 | 2.9 s | 0 | 411 KiB |
+| Modern Windows | 95 | 100 | 100 | 2.7 s | 0 | 302 KiB |
+| Historic Replicas | 97 | 100 | 100 | 2.7 s | 0 | 282 KiB |
+| Window Restoration | 96 | 100 | 100 | 2.8 s | 0 | 302 KiB |
+
+### 5. Not run / manual
+- Real devices (iPhone Safari, Android Chrome), live Formspree delivery and GA4 Realtime remain manual.
+- The live preview (warsaw-5ty.pages.dev) could not be opened from the development environment, so this round tested the local builds only.
 
 ## Round 6 — manufacturer update: Aurora removed (27 Nov 2026)
 

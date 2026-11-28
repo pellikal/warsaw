@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DevelopmentNotice, PageIntro } from "@/components/editorial/PageIntro";
+import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -11,21 +11,17 @@ export const metadata: Metadata = pageMetadata({
   description: "The terms that apply to using the Warsaw Windows & Preservation website, its product information, images and inquiry form.",
 });
 
-const LAST_UPDATED = "November 27, 2026 (draft)";
+const LAST_UPDATED = "November 27, 2026";
 
 /**
- * DRAFT for client and legal review (brief §14). Plain-language terms that match what the
- * site does. Governing law, liability wording and any dispute clause are left to counsel
- * and listed in the preview-only notice rather than guessed.
+ * Plain-language terms that match what the site does (brief §14). Still to be reviewed by the
+ * client and counsel before launch: governing law and venue, limitation-of-liability wording,
+ * any dispute clause, and the manufacturer wording in section 4 (docs/CLIENT_QUESTIONS.md A.5).
  */
 export default function TermsPage() {
   return (
     <>
       <PageIntro eyebrow="Legal" title="Terms of use" standfirst="The terms that apply when you use this website." />
-      <DevelopmentNotice>
-        Draft for client and legal review before launch. Counsel to add or confirm: governing law and venue, limitation-of-liability wording, and any
-        dispute-resolution clause. The manufacturer wording in section 4 depends on the written relationship with each manufacturer.
-      </DevelopmentNotice>
       <section className="pb-band pt-12">
         <Container width="prose">
           <div className="legal-prose">
@@ -52,8 +48,8 @@ export default function TermsPage() {
 
             <h2>3. Images</h2>
             <p>
-              Some images on this website are illustrative. They are labeled “Illustrative image” and do not show Warsaw projects, Warsaw staff or specific
-              manufacturer products. Drawings labeled “Concept drawing” are diagrams, not records of real buildings.
+              Architectural imagery on this website is representative and may not depict completed Warsaw projects or specific manufacturer products. The
+              drawings illustrate window types and techniques; they are not records of particular buildings.
             </p>
 
             <h2>4. Manufacturers and trademarks</h2>

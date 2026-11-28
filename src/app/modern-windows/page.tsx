@@ -3,7 +3,7 @@ import Link from "next/link";
 import { inquiryHref } from "@/lib/inquiry-services";
 import { ArchImage } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
-import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
+import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { JsonLd, breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
@@ -35,7 +35,7 @@ const oknoplastSuited = [
 /** Project types from the client's division list: one plain line each, no capabilities added. */
 const projectTypes: { name: string; what: string }[] = [
   { name: "Commercial developments", what: "Window systems selected against the design, the specification and the construction schedule." },
-  { name: "Multifamily buildings", what: "Many repeated openings, quoted from the project's window schedule." },
+  { name: "Multifamily buildings", what: "Apartment buildings, new or converted, quoted from the project’s window schedule." },
   { name: "High-rise buildings", what: "Architectural window systems for tall residential and commercial buildings." },
   { name: "Condominiums", what: "European windows for condominium developments, coordinated with the developer and the design team." },
   { name: "Hospitality projects", what: "Window systems for hotels and hospitality buildings, selected with the architect." },
@@ -65,23 +65,19 @@ export default function ModernWindowsPage() {
         plate={
           <Diptych>
             <ArchImage name="modern-windows-hero-1" photo="corner-glazing-terrace" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
-            <ArchImage name="modern-windows-hero-2" photo="tilt-turn-open" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" eager />
+            <ArchImage name="modern-windows-hero-2" photo="tilt-turn-handle" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" eager />
           </Diptych>
         }
       />
-      <DevelopmentNotice>
-        Product specifications, performance data, manufacturer photography and logos are added only once Oknoplast confirms them and authorizes
-        their use. The photographs above are illustrative and do not show Oknoplast products.
-      </DevelopmentNotice>
 
       {/* Oknoplast */}
       <section id="oknoplast" aria-labelledby="oknoplast-heading" className="scroll-mt-28 py-band">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-6">
-              <p className="eyebrow">Premium European windows</p>
+              <p className="eyebrow">The manufacturer</p>
               <h2 id="oknoplast-heading" className="mt-5 text-3xl lg:text-4xl">
-                Oknoplast European windows
+                About Oknoplast
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
                 Oknoplast is a premium European window manufacturer. Its tilt-and-turn windows and architectural window systems are suited to large
@@ -181,7 +177,7 @@ export default function ModernWindowsPage() {
           </p>
           <p className="mt-4 font-sans text-body">
             Windows in New York City projects must also meet the applicable energy code requirements, which the project&rsquo;s design team
-            confirms. We provide the manufacturer information they need.
+            confirms.
           </p>
           <p className="mt-4 font-sans text-sm text-mute">
             Working on a landmark or a building in a historic district? See{" "}

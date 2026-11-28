@@ -86,17 +86,17 @@ test.describe("pages render (static export)", () => {
     expect(items.some((i) => i["@type"] === "BreadcrumbList")).toBe(true);
   });
 
-  test("concept drawings stay labelled as drawings", async ({ page }) => {
+  test("drawings stay labelled as drawings", async ({ page }) => {
     await page.goto("/");
-    const plates = page.locator("[role='img'][aria-label^='Concept drawing']");
+    const plates = page.locator("[role='img'][aria-label^='Drawing:']");
     expect(await plates.count()).toBeGreaterThan(0);
     for (const label of await plates.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""))) {
-      expect(label).toMatch(/^Concept drawing: \S/);
+      expect(label).toMatch(/^Drawing: \S/);
     }
   });
 
   for (const route of ["/", "/modern-windows/", "/historic-replicas/", "/window-restoration/", "/for-professionals/"]) {
-    test(`${route} photographs load, are responsive, and illustrative ones say so`, async ({ page }) => {
+    test(`${route} photographs load, are responsive, and carry no overlay or claims`, async ({ page }) => {
       await page.goto(route);
       await page.evaluate(async () => {
         for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
@@ -116,10 +116,11 @@ test.describe("pages render (static export)", () => {
         await expect(img).toHaveAttribute("sizes", /\S/);
         const alt = (await img.getAttribute("alt")) ?? "";
         expect(alt.length, "alt text").toBeGreaterThan(20);
+        // No development overlay on the photograph itself; the footer carries the disclosure.
+        expect((await fig.innerText()).trim()).toBe("");
         if ((await fig.getAttribute("data-provenance")) === "illustrative") {
-          await expect(fig.getByText("Illustrative image", { exact: true })).toBeVisible();
-          expect(alt).toContain("(illustrative image)");
-          expect(alt).not.toMatch(/\b(our|warsaw|oknoplast|cypress|aurora|project)\b/i);
+          // Representative imagery never claims a project, Warsaw's own work or a manufacturer's product.
+          expect(alt).not.toMatch(/\b(our|warsaw|oknoplast|cypress|aurora|project|illustrative)\b/i);
         }
       }
     });
@@ -136,8 +137,14 @@ test.describe("pages render (static export)", () => {
 });
 
 test.describe("content rules from the brief", () => {
-  test("no page mentions the showroom, uploads, resource library or unverified claims", async ({ page }) => {
-    const forbidden = [/showroom/i, /ridgewood/i, /upload (a|your) window/i, /technical resources/i, /no permit/i, /without a (landmarks )?permit/i, /lead[- ]?times?\b/i, /german-engineered/i, /nfrc-rated/i, /lead-safe/i, /cost per opening/i];
+  test("no page mentions the showroom, uploads, resource library, unverified claims or development notes", async ({ page }) => {
+    const forbidden = [
+      /showroom/i, /ridgewood/i, /upload (a|your) window/i, /technical resources/i, /no permit/i, /without a (landmarks )?permit/i, /lead[- ]?times?\b/i,
+      /german-engineered/i, /nfrc-rated/i, /lead-safe/i, /cost per opening/i, /\bwe guarantee\b/i, /guaranteed (landmark |lpc )?approval/i, /approval is guaranteed/i,
+      // Development-stage wording (photography and presentation pass, 27 Nov 2026).
+      /illustrative image/i, /awaiting client/i, /concept drawing/i, /\bdraft\b/i, /\bpreview\b/i, /placeholder/i, /coming soon/i, /\bpending\b/i, /not connected/i,
+      /manufacturer confirmation/i, /client material/i,
+    ];
     for (const route of routes) {
       await page.goto(route);
       const text = await page.locator("body").innerText();
@@ -177,6 +184,28 @@ test.describe("content rules from the brief", () => {
     const distribution = await page.locator("#architectural-distribution").innerText();
     expect(distribution).toContain("Oknoplast");
     for (const re of [/domestic/i, /double[- ]hung/i, /casement/i]) expect(distribution).not.toMatch(re);
+  });
+
+  test("every page carries the photography disclosure in the footer", async ({ page }) => {
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator("footer").getByTestId("photo-disclosure")).toHaveText(
+        "Architectural imagery is representative and may not depict completed Warsaw projects or specific manufacturer products.",
+      );
+    }
+  });
+
+  test("no photograph is repeated across pages", async ({ page }) => {
+    const seen = new Map<string, string>();
+    for (const route of routes) {
+      await page.goto(route);
+      const ids = await page.locator("figure[data-photo]").evaluateAll((fs) => fs.map((f) => f.getAttribute("data-photo") ?? ""));
+      for (const id of ids) {
+        expect(seen.get(id), `${id} on ${route} and ${seen.get(id)}`).toBeUndefined();
+        seen.set(id, route);
+      }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(11);
   });
 
   test("the phone number and hours appear; no email is displayed while it is pending", async ({ page }) => {

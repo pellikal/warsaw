@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { imageSlots } from "@/content/image-slots";
+import { photos } from "@/content/images";
 
 const root = join(__dirname, "..", "..");
 
@@ -22,5 +23,19 @@ describe("image slot register (brief §11)", () => {
     const registered = Object.entries(imageSlots).filter(([, d]) => !d.page.startsWith("(parked)")).map(([k]) => k);
     expect([...used].filter((u) => !(u in imageSlots))).toEqual([]);
     expect(registered.filter((r) => !used.has(r))).toEqual([]);
+  });
+
+  it("every manifest photograph has its files, and public/images holds no orphaned or retired files", () => {
+    const dir = join(root, "public", "images");
+    const expected = new Set<string>();
+    for (const p of Object.values(photos)) {
+      expect(p.widths.at(-1), `${p.id} native width`).toBe(p.width);
+      for (const w of p.widths) expected.add(`${p.id}-${w}.webp`);
+      expect(p.alt.length, `${p.id} alt`).toBeGreaterThan(20);
+    }
+    const slotFiles = (f: string) => f.replace(/(-mobile)?\.webp$/, "") in imageSlots;
+    const actual = readdirSync(dir).filter((f) => f.endsWith(".webp") && !slotFiles(f));
+    expect([...expected].filter((f) => !actual.includes(f))).toEqual([]);
+    expect(actual.filter((f) => !expected.has(f))).toEqual([]);
   });
 });

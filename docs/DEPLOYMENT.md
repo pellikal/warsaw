@@ -22,7 +22,7 @@ Set these in Cloudflare Pages → Settings → Environment variables, **separate
 |---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://warsawwp.com` | leave empty | Defaults to `https://warsawwp.com` for canonicals, the sitemap and structured data |
 | `NEXT_PUBLIC_INDEXING` | `true` **at launch only** | leave empty | Site is `noindex` with a disallow-all robots.txt |
-| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | `https://formspree.io/f/<form id>` | same, or a separate test form | Form shows "not connected" with the phone number |
+| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | `https://formspree.io/f/<form id>` | same, or a separate test form | Form is shown and validates, but a valid submission is not sent: visitors are asked to call instead |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-XXXXXXXXXX` | leave empty (keeps test traffic out of reports) | No analytics, no cookie banner |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | the `content` value from Search Console, if using HTML-tag verification | leave empty | No verification tag (DNS verification is preferred) |
 
@@ -64,18 +64,18 @@ Changing a variable needs a redeploy: Deployments → … → Retry deployment.
 - [ ] Preview deploy succeeds from the branch; `/`, `/contact/` and `/privacy/` load on the `*.pages.dev` URL.
 - [ ] Response headers on the preview include `X-Robots-Tag: noindex` and the CSP (browser dev tools → Network → document).
 - [ ] `/showroom/`, `/resources/` and `/request-a-quote/` redirect (301).
-- [ ] Inquiry form: "not connected" state if no endpoint; with a test endpoint, a real test submission arrives.
+- [ ] Inquiry form: without an endpoint, a valid submission shows "We can’t accept online inquiries at the moment…" and is not sent; with a test endpoint, a real test submission arrives.
 - [ ] If a GA id is set on the preview: the banner appears, Decline sends nothing, Accept shows hits in GA4 → Realtime.
 
 ## 6. Launch checklist (production, custom domain)
 
 Content and client approvals:
 - [ ] Client has reviewed the preview copy, especially the manufacturer descriptions and the restoration page.
-- [ ] Privacy Policy and Terms of Use reviewed by the client and counsel. The "Draft" dates and preview-only review notes resolve automatically when indexing is on, but **the legal text itself must be approved**.
+- [ ] Privacy Policy and Terms of Use reviewed by the client and counsel. The pages no longer show "draft" labels or review notes on any build, so **the legal text must be approved before launch**; the open points are in `docs/CLIENT_QUESTIONS.md` A.5.
 - [ ] Business email confirmed (optional for launch; set `business.email` in `src/content/site.ts` to show it).
 - [ ] Favicon choice confirmed (A or B).
 - [ ] Manufacturer relationships confirmed in writing for the wording used (Oknoplast and Cypress, the only two manufacturers since the update of 27 Nov 2026).
-- [ ] Image plan accepted: illustrative images may stay, tagged, until real photographs arrive (`IMAGE_REQUIREMENTS.md`).
+- [ ] Image plan accepted: representative images may stay, under the footer disclosure, until real photographs arrive; the two Modern Windows hero images should be replaced with authorised Oknoplast photography first (`IMAGE_REQUIREMENTS.md`).
 
 Configuration:
 - [ ] Formspree endpoint set on Production, and a live test submission received.

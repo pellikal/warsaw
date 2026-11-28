@@ -35,10 +35,10 @@ export function Pathways() {
 
         {/* Architectural window distribution */}
         <article id="architectural-distribution" className="mt-14 grid scroll-mt-24 gap-10 border-t border-limestone pt-12 lg:mt-16 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="distribution-heading" data-section="home-distribution">
-          <div className="lg:col-span-7">
-            <ArchImage name="home-distribution" photo="loft-windows" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
+          <div className="lg:col-span-6 lg:self-center xl:col-span-7">
+            <ArchImage name="home-distribution" photo="loft-windows" className="aspect-[4/3]" sizes="(min-width: 1280px) 56vw, (min-width: 1024px) 50vw, 100vw" />
           </div>
-          <div className="lg:col-span-5 lg:pl-6">
+          <div className="lg:col-span-6 lg:pl-6 xl:col-span-5">
             <p className="eyebrow">For developers, builders and architects</p>
             <h2 id="distribution-heading" className="mt-5 text-3xl lg:text-4xl">
               Architectural window distribution
@@ -62,7 +62,7 @@ export function Pathways() {
               </div>
             </dl>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Link href="/modern-windows/" className="btn-secondary">
+              <Link href="/modern-windows/" className="btn-secondary whitespace-nowrap">
                 Modern windows
               </Link>
               <Link href={inquiryHref("modern-windows")} className="link-rule font-sans text-sm" data-track="quote_cta" data-track-label="home-distribution">
@@ -74,7 +74,7 @@ export function Pathways() {
 
         {/* Historic window preservation */}
         <article id="historic-preservation" className="mt-16 grid scroll-mt-24 gap-10 border-t border-limestone pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-8 lg:pt-16" aria-labelledby="preservation-heading" data-section="home-preservation">
-          <div className="order-2 lg:order-1 lg:col-span-5 lg:pr-6">
+          <div className="order-2 lg:order-1 lg:col-span-6 lg:pr-6 xl:col-span-5">
             <p className="eyebrow">For historic properties and preservation professionals</p>
             <h2 id="preservation-heading" className="mt-5 text-3xl lg:text-4xl">
               Historic window preservation
@@ -98,7 +98,7 @@ export function Pathways() {
               </div>
             </dl>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link href="/window-restoration/" className="btn-secondary">
+              <Link href="/window-restoration/" className="btn-secondary whitespace-nowrap">
                 Historic window restoration
               </Link>
               <Link href="/historic-replicas/" className="link-rule font-sans text-sm">
@@ -109,8 +109,8 @@ export function Pathways() {
               </Link>
             </div>
           </div>
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <ArchImage name="home-preservation" photo="wood-sash-detail" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
+          <div className="order-1 lg:order-2 lg:col-span-6 lg:self-center xl:col-span-7">
+            <ArchImage name="home-preservation" photo="wood-sash-detail" className="aspect-[4/3]" sizes="(min-width: 1280px) 56vw, (min-width: 1024px) 50vw, 100vw" />
           </div>
         </article>
       </Container>
@@ -188,7 +188,7 @@ export function BidBand() {
   );
 }
 
-/** Materials and craft: two illustrative photographs and one drawing, captioned as techniques. */
+/** Materials and craft: two photographs and one drawing, captioned as techniques (never as a project or a product). */
 export function CraftDetails() {
   return (
     <section aria-labelledby="craft-heading" className="py-band">
@@ -204,19 +204,19 @@ export function CraftDetails() {
         </div>
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <figure className="lg:col-span-7">
-            <ArchImage name="home-craft-joinery" photo="joinery-clamp" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
-            <figcaption className="mt-3 font-sans text-sm text-mute">Mortise-and-tenon joinery, glued and clamped square. A sash is only as true as its corners.</figcaption>
+            <ArchImage name="home-craft-joinery" photo="mortise-tenon-joint" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
+            <figcaption className="mt-3 font-sans text-sm text-mute">Pegged mortise-and-tenon joinery: a sash is only as true as its corners.</figcaption>
           </figure>
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <figure>
               <ArchImage name="home-craft-hardware" photo="multipoint-hardware" className="aspect-[4/3]" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw" />
-              <figcaption className="mt-3 font-sans text-sm text-mute">Concealed multipoint locking: the hardware that pulls a tilt-and-turn sash tight against its seals.</figcaption>
+              <figcaption className="mt-3 font-sans text-sm text-mute">Multipoint locking hardware along the edge of a tilt-and-turn sash.</figcaption>
             </figure>
             <figure>
-              <ConceptPlate caption="sash corner with a Dutchman repair let into the rail" tone="limestone" className="aspect-[4/3]">
+              <ConceptPlate caption="sash corner, elevation" tone="limestone" className="aspect-[4/3]">
                 <DutchmanDetail />
               </ConceptPlate>
-              <figcaption className="mt-3 font-sans text-sm text-mute">A Dutchman repair: the decayed section removed cleanly and replaced with new wood, grain aligned.</figcaption>
+              <figcaption className="mt-3 font-sans text-sm text-mute">A Dutchman repair let into a sash rail, grain aligned with the original.</figcaption>
             </figure>
           </div>
         </div>

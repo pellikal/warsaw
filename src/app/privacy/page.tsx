@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DevelopmentNotice, PageIntro } from "@/components/editorial/PageIntro";
+import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business, site } from "@/content/site";
 import { analyticsConfig } from "@/lib/analytics";
@@ -12,22 +12,20 @@ export const metadata: Metadata = pageMetadata({
   description: "How Warsaw Windows & Preservation handles information sent through its inquiry form, and how analytics cookies work on this website.",
 });
 
-const LAST_UPDATED = "November 27, 2026 (draft)";
+const LAST_UPDATED = "November 27, 2026";
 
 /**
- * DRAFT for client and legal review (brief §14). It describes what the website actually
- * does: a Formspree inquiry form, optional Google Analytics behind consent, Cloudflare
- * hosting. It makes no compliance claims and states no retention period, because none
- * has been confirmed. Items awaiting confirmation are listed in the preview-only notice.
+ * Describes what the website actually does (brief §14): a Formspree inquiry form, optional
+ * Google Analytics behind consent, Cloudflare hosting. It makes no compliance claims and
+ * states no retention period, because none has been confirmed. Still to be reviewed by the
+ * client and counsel before launch (docs/CLIENT_QUESTIONS.md A.5): retention of inquiry
+ * emails, the privacy contact address, sharing with manufacturers, state privacy notices,
+ * and the final list of service providers.
  */
 export default function PrivacyPage() {
   return (
     <>
       <PageIntro eyebrow="Legal" title="Privacy policy" standfirst="What information this website collects, why, and the choices you have." />
-      <DevelopmentNotice>
-        Draft for client and legal review before launch. To confirm: how long inquiry emails are kept; the business email address for privacy questions; whether
-        inquiry details are shared with manufacturers as described; whether any state privacy law notices are required; the final list of service providers.
-      </DevelopmentNotice>
       <section className="pb-band pt-12">
         <Container width="prose">
           <div className="legal-prose">

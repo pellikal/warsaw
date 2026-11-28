@@ -22,7 +22,7 @@ export const publicConfig = {
   googleSiteVerification: (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim(),
 };
 
-/** The general inquiry form (brief §9). Unconfigured → the form shows a "not connected" state. */
+/** The general inquiry form (brief §9). Unconfigured → the form shows, but asks visitors to call instead of sending. */
 export const formConfig = {
   endpoint: formspreeEndpoint(),
   get configured() {

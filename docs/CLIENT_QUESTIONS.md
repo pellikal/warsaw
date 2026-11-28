@@ -27,17 +27,19 @@ Updated 27 November 2026 after the client brief of the same date, and again afte
    - whether any state privacy notices are required.
    For the terms: governing law and liability wording.
 6. **Manufacturer relationships in writing.** The site's wording for Oknoplast (premium European; tilt-and-turn and modern architectural window systems; commercial developments, multifamily, high-rise, condominium and hospitality projects; architects, developers, builders and contractors) and Cypress (premium historic wood windows and replicas, including mahogany; works with architects) follows the brief. Please confirm both manufacturers are comfortable with it, including the division name "Architectural window distribution" next to Oknoplast's name.
-7. **Where the mockup images came from.** The photographs on the site are crops of the mockup boards you supplied. Please confirm how those images were made or obtained (generated, stock, or taken from a website), so we know they may be shown, even as illustrative images, until real photography replaces them.
+7. **Where the mockup images came from.** The photographs on the site are crops of the mockup boards you supplied. Please confirm how those images were made or obtained (generated, stock, or taken from a website), so we know they may be shown as representative imagery until real photography replaces them.
+8. **Representative imagery at launch.** Since the 27 Nov photography pass the images carry no "Illustrative image" tag; one line in every page's footer says *"Architectural imagery is representative and may not depict completed Warsaw projects or specific manufacturer products."* Please confirm you are comfortable launching on that basis. The two Modern Windows hero images sit under a heading naming Oknoplast, so authorised Oknoplast photography should replace them first.
+9. **Replacement photography.** No image-generation tool was available while building, so the site uses the best of your existing images. If you want new images (generated, licensed or photographed), the shot list by page is in `IMAGE_REQUIREMENTS.md`; send them and they go straight into the existing image slots.
 
 ## B. Wanted soon after launch
 
-8. **Photography** per `IMAGE_REQUIREMENTS.md`: Warsaw's own projects with owner permission, and manufacturer photography with written permission.
-9. **Opening hours by day**, if you want hours in Google's structured data and a Business Profile.
-10. **Company background** for the About page: history, people (with consent), and verifiable credentials or memberships. Nothing is invented until supplied.
-11. **Favicon:** candidate A (clock tower from the logo, current default) or B (the "W"). Files for B are in `assets/brand-candidates/`.
-12. **Supply only, or supply and install?** The site avoids installation claims. If Warsaw installs or arranges installation, the service pages can say so.
-13. **Restoration and lead-paint work:** if Warsaw holds EPA RRP certification (relevant to work on pre-1978 painted surfaces), it could be mentioned; it is not claimed now.
-14. **Admin system:** is a Supabase-based content admin wanted, and what should be editable? See `docs/SUPABASE_ADMIN_REVIEW.md`.
+10. **Photography** per `IMAGE_REQUIREMENTS.md`: Warsaw's own projects with owner permission, and manufacturer photography with written permission.
+11. **Opening hours by day**, if you want hours in Google's structured data and a Business Profile.
+12. **Company background** for the About page: history, people (with consent), and verifiable credentials or memberships. Nothing is invented until supplied.
+13. **Favicon:** candidate A (clock tower from the logo, current default) or B (the "W"). Files for B are in `assets/brand-candidates/`.
+14. **Supply only, or supply and install?** The site avoids installation claims. If Warsaw installs or arranges installation, the service pages can say so.
+15. **Restoration and lead-paint work:** if Warsaw holds EPA RRP certification (relevant to work on pre-1978 painted surfaces), it could be mentioned; it is not claimed now.
+16. **Admin system:** is a Supabase-based content admin wanted, and what should be editable? See `docs/SUPABASE_ADMIN_REVIEW.md`.
 
 ## C. Statements on the site that rest on general sources rather than client confirmation
 

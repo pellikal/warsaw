@@ -76,29 +76,36 @@ export default function ForProfessionalsPage() {
       <section aria-labelledby="help-heading" className="py-band">
         <Container>
           <SectionHead id="help-heading" title="How we can help on your project." lede="Across commercial window distribution and historic window preservation, from first window choices to quotation." />
-          <dl className="mt-10 grid gap-x-8 gap-y-8 border-t border-limestone sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-10 grid gap-x-8 gap-y-8 border-t border-limestone sm:grid-cols-2 xl:grid-cols-4">
             {help.map((o) => (
               <div key={o.name} className="pt-6">
                 <dt className="font-display text-xl text-charcoal">{o.name}</dt>
                 <dd className="mt-3 font-sans text-sm text-body">{o.what}</dd>
               </div>
             ))}
+            <div className="pt-6">
+              <dt className="font-display text-xl text-charcoal">Our services</dt>
+              <dd className="mt-3 font-sans text-sm text-body">
+                <ul className="space-y-1.5">
+                  <li>
+                    <Link href="/modern-windows/" className="link-rule">
+                      Modern windows
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/historic-replicas/" className="link-rule">
+                      Historic window replicas
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/window-restoration/" className="link-rule">
+                      Historic window restoration
+                    </Link>
+                  </li>
+                </ul>
+              </dd>
+            </div>
           </dl>
-          <p className="mt-10 font-sans text-sm text-mute">
-            Product pages:{" "}
-            <Link href="/modern-windows/" className="link-rule">
-              modern windows
-            </Link>
-            ,{" "}
-            <Link href="/historic-replicas/" className="link-rule">
-              historic window replicas
-            </Link>
-            ,{" "}
-            <Link href="/window-restoration/" className="link-rule">
-              historic window restoration
-            </Link>
-            .
-          </p>
         </Container>
       </section>
 

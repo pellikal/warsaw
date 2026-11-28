@@ -18,7 +18,7 @@ Revised on 27 November 2026 to the client's requirements: one Formspree inquiry 
 | `docs/REPOSITORY_AUDIT.md` | Findings of the 27 Nov audit that drove this stage |
 | `docs/QA_REPORT.md` | What was tested, when, and the results |
 | `docs/DESIGN_SYSTEM.md` | Tokens, typography, components, logo rules |
-| `docs/PHOTO_PLAN.md` | Provenance of the client-supplied illustrative images and a prompt pack |
+| `docs/PHOTO_PLAN.md` | Provenance of the client-supplied images (3 Nov) and a prompt pack; the current image list is `IMAGE_REQUIREMENTS.md` |
 | `src/future/README.md` | Parked features (showroom, resources, upload workflow, projects) and how to restore them |
 
 ## Run it

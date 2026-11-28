@@ -40,8 +40,13 @@ const EMPTY: Required<InquiryValues> = { name: "", email: "", phone: "", service
  * Before the page's scripts load (slow connection, scripts blocked), the <form> still has
  * method="post" and the Formspree action, so a submission goes to Formspree as an ordinary
  * POST instead of being lost or put into the URL.
+ *
+ * Until NEXT_PUBLIC_FORMSPREE_ENDPOINT is set, the form is shown and validates as normal, but
+ * a valid submission is not sent anywhere: it shows an error asking the visitor to call, and
+ * keeps their entries. It never shows success without a confirmed delivery.
  */
 const SEND_TIMEOUT_MS = 20_000;
+const UNAVAILABLE_MESSAGE = "We can’t accept online inquiries at the moment, so this inquiry has not been sent. Your details are still in the form.";
 export function GeneralInquiryForm({ initialService }: { initialService?: InquiryServiceSlug }) {
   const id = useId();
   const [values, setValues] = useState<Required<InquiryValues>>({ ...EMPTY, service: initialService ?? "" });
@@ -84,7 +89,7 @@ export function GeneralInquiryForm({ initialService }: { initialService?: Inquir
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!formConfig.configured || status.kind === "sending") return;
+    if (status.kind === "sending") return;
 
     const result = validateInquiry(values);
     if (!result.ok) {
@@ -99,6 +104,10 @@ export function GeneralInquiryForm({ initialService }: { initialService?: Inquir
     }
 
     setErrors({});
+    if (!formConfig.configured) {
+      setStatus({ kind: "error", message: UNAVAILABLE_MESSAGE });
+      return;
+    }
     setStatus({ kind: "sending" });
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
@@ -127,21 +136,6 @@ export function GeneralInquiryForm({ initialService }: { initialService?: Inquir
     } finally {
       window.clearTimeout(timer);
     }
-  }
-
-  if (!formConfig.configured) {
-    return (
-      <div className="border border-limestone-deep p-6 sm:p-8" role="status" data-testid="inquiry-unconfigured">
-        <h3 className="font-serif text-2xl">The inquiry form is not connected on this preview.</h3>
-        <p className="mt-4 max-w-prose font-sans text-body">
-          Online inquiries will be delivered once the form service is set up. In the meantime, please call{" "}
-          <a href={business.phone.href} className="link-rule whitespace-nowrap">
-            {business.phone.display}
-          </a>
-          {business.hours ? `, ${business.hours}` : ""}.
-        </p>
-      </div>
-    );
   }
 
   if (status.kind === "sent") {
@@ -177,7 +171,7 @@ export function GeneralInquiryForm({ initialService }: { initialService?: Inquir
       ref={formRef}
       onSubmit={onSubmit}
       method="post"
-      action={formConfig.endpoint}
+      action={formConfig.configured ? formConfig.endpoint : undefined}
       noValidate
       className="space-y-7"
       data-testid="inquiry-form"

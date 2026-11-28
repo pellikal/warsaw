@@ -48,7 +48,7 @@ All verified in the build; the checks marked † are enforced by the automated t
   - Production allows everything and points to the sitemap.
   - Previews disallow everything and carry `noindex`.
   - New: every `*.pages.dev` hostname (previews and the production alias) sends `X-Robots-Tag: noindex`, so only the custom domain can be indexed. †
-- **Indexing switch:** `NEXT_PUBLIC_INDEXING=true` is set only on the production environment at launch. A production-configured build was checked: robots allow, `index, follow`, canonicals and sitemap on warsawwp.com, and preview-only notes hidden.
+- **Indexing switch:** `NEXT_PUBLIC_INDEXING=true` is set only on the production environment at launch. A production-configured build was checked: robots allow, `index, follow`, canonicals and sitemap on warsawwp.com. (Since the photography pass of 27 Nov 2026 there are no preview-only notes on any build.)
 - **Removed pages:** 301 redirects (`public/_redirects`) send the old showroom, resources, request-a-quote and projects URLs to the closest live page. Nothing links to them. †
 - **Duplicate content:** the three quote pages became one contact page with a service selector, and canonicals are absolute.
 - **Internal linking:** each service page links to its neighbours and to the inquiry form with the service preselected; For Professionals links to all three service pages. No broken links. †
@@ -85,7 +85,7 @@ All verified in the build; the checks marked † are enforced by the automated t
 
 | Theme (brief §12) | Primary page | Where it appears |
 |---|---|---|
-| Oknoplast windows / Oknoplast European windows NYC | /modern-windows/ | Title "Oknoplast European Windows, NYC"; H1; H2 "Oknoplast European windows"; description; home description |
+| Oknoplast windows / Oknoplast European windows NYC | /modern-windows/ | Title "Oknoplast European Windows, NYC"; H1; H2 "About Oknoplast"; description; home description |
 | European tilt-and-turn windows | /modern-windows/, / | Description, standfirst, "Suited to" list; home description and distribution list |
 | Architectural window distribution / commercial window suppliers in New York | /, /modern-windows/ | Home H2 "Architectural window distribution"; Modern Windows eyebrow and Service name |
 | Commercial, multifamily and high-rise window projects; condominiums; hospitality | /modern-windows/ | H2 "Windows for commercial and multifamily developments"; one H3 per project type; description |
@@ -113,3 +113,9 @@ Warsaw no longer works with Aurora. SEO changes made for it, all verified in the
 - **Historic SEO unchanged:** Historic Replicas, Restoration and the preservation themes keep their titles, H1s, descriptions and structured data.
 - **Sitemap, canonicals, robots and indexing unchanged:** the same nine URLs. The second manufacturer never had its own URL (only an in-page `#aurora` anchor, now gone), so no redirect is needed.
 - **Not added:** no Oknoplast product-line names, specifications or performance figures, and no Oknoplast logo, until Oknoplast confirms them.
+
+## 8. Photography and presentation pass (27 November 2026)
+
+- **Image SEO:** every photograph keeps descriptive alt text, now without the "(illustrative image)" suffix; no alt text names a manufacturer, a project or Warsaw's own work. Each photograph appears on one page only, so image search sees no duplicates across the site.
+- **Headings:** Modern Windows' H2 "Oknoplast European windows" became "About Oknoplast" so it does not repeat the H1; the H1, title and description are unchanged. All other titles, descriptions, H1s, canonicals, structured data and the sitemap are unchanged.
+- **Preview protection unchanged:** `noindex` and disallow-all robots on previews, `X-Robots-Tag: noindex` on `*.pages.dev`. Removing the development notes does not affect indexing, which is still switched only by `NEXT_PUBLIC_INDEXING`.

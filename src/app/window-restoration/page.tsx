@@ -4,7 +4,7 @@ import { inquiryHref } from "@/lib/inquiry-services";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
 import { DutchmanDetail, MeetingRailSection } from "@/components/art/drawings";
-import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
+import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business } from "@/content/site";
 import { JsonLd, breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -69,10 +69,6 @@ export default function WindowRestorationPage() {
           </Diptych>
         }
       />
-      <DevelopmentNotice>
-        The photograph and drawings on this page illustrate techniques; they are not records of Warsaw&rsquo;s work. Photographs of actual
-        restoration, including before-and-after examples, are added only from Warsaw&rsquo;s own projects with the owner&rsquo;s permission.
-      </DevelopmentNotice>
 
       {/* Services */}
       <section aria-labelledby="services-heading" className="py-band">
@@ -107,8 +103,8 @@ export default function WindowRestorationPage() {
                 the circumstances of the project.
               </p>
               <p className="mt-4 max-w-prose font-sans text-body">
-                Windows that appear to be beyond repair can often be restored, and the reverse can also be true, so that judgment is best made on site by someone
-                who works on historic windows. Please do not rule your windows out from a photograph: ask us to assess them. Not every window can be
+                Windows that look beyond repair can often be restored, and windows that look sound can hide decay, so that judgment is best made on
+                site by someone who works on historic windows. Please do not rule your windows out from a photograph: ask us to assess them. Not every window can be
                 restored, and where restoration is not the right course we can discuss{" "}
                 <Link href="/historic-replicas/" className="link-rule">
                   historic wood window replicas

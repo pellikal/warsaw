@@ -17,7 +17,7 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <Logo variant="white" className="w-[200px]" />
             <p className="mt-6 max-w-[36ch] font-sans text-sm text-on-dark-mute">
-              Architectural window distribution and historic window preservation for New York City, Nassau and Suffolk counties, New Jersey, Pennsylvania and Connecticut.
+              Architectural window distribution and historic window preservation in New York.
             </p>
             <p className="mt-6 font-sans text-sm">
               <a href={business.phone.href} className="text-lg text-ivory underline decoration-ivory/30 underline-offset-4 hover:decoration-ivory" data-track-label="footer">
@@ -76,7 +76,9 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} {site.name}.
             </p>
-            <p className="max-w-[60ch]">Images marked &ldquo;Illustrative image&rdquo; do not show Warsaw projects, staff or specific manufacturer products.</p>
+            <p className="max-w-[60ch]" data-testid="photo-disclosure">
+              Architectural imagery is representative and may not depict completed Warsaw projects or specific manufacturer products.
+            </p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legalNav.map((item) => (

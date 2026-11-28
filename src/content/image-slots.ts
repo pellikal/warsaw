@@ -5,7 +5,7 @@
  *   1. Save it as public/images/<slot>.webp (and optionally <slot>-mobile.webp), at least
  *      `minWidth` pixels wide, in roughly the slot's aspect ratio.
  *   2. Set `alt` below to describe THAT photograph (who/what/where), and `provenance`.
- *   3. Rebuild. The slot uses the file automatically; the "Illustrative image" tag disappears.
+ *   3. Rebuild. The slot uses the file automatically, in place of the representative image.
  * The build fails if a real file is present but its alt text is empty.
  *
  * IMAGE_REQUIREMENTS.md lists the same slots with the recommended subjects and sources.

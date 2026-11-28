@@ -7,13 +7,14 @@
  * (future authorized or project photography).
  *
  * Provenance decides how an image may be presented:
- *  - "illustrative": client-supplied concept imagery (the supplied mockups appear to be
- *    AI-generated). Shown with a visible "Illustrative image" tag; never captioned as a
- *    Warsaw project, a Warsaw workshop or employee, or a specific manufacturer's product.
+ *  - "illustrative": representative imagery cut from the client-supplied mockups (which
+ *    appear to be AI-generated). Covered by the site-wide photography disclosure in the
+ *    footer. Never captioned or described as a Warsaw project, a Warsaw workshop or
+ *    employee, or a specific manufacturer's product, in alt text, captions or copy.
  *  - "manufacturer": supplied or authorized by the named manufacturer for Warsaw's use.
  *  - "project": Warsaw's own completed work, with the owner's permission and a credit.
  *
- * See docs/PHOTO_PLAN.md for the full inventory, including images held back.
+ * Where each image comes from and where it appears: IMAGE_REQUIREMENTS.md.
  */
 export type Provenance = "illustrative" | "manufacturer" | "project";
 
@@ -81,21 +82,21 @@ export const photos = {
     focal: "60% 50%",
     source: "Client-supplied mockup “Modern Systems”, left photograph",
   }),
-  "tilt-turn-open": illustrative({
-    id: "tilt-turn-open",
-    widths: [480, 800, 1274],
-    width: 1274,
-    height: 577,
-    alt: "A tall dark-framed sash tilted open from the top in a contemporary interior",
-    focal: "50% 50%",
-    source: "Client-supplied mockup “Modern Systems”, right photograph",
+  "tilt-turn-handle": illustrative({
+    id: "tilt-turn-handle",
+    widths: [480, 800, 1112],
+    width: 1112,
+    height: 622,
+    alt: "A hand on the handle of a dark-framed tilt-and-turn window opened inward, with locking hardware along the sash edge",
+    focal: "60% 50%",
+    source: "Client-supplied mockup “The Oknoplast Specification”, left photograph (no branding visible)",
   }),
   "multipoint-hardware": illustrative({
     id: "multipoint-hardware",
     widths: [480, 800, 1113],
     width: 1113,
     height: 622,
-    alt: "Close-up of a window handle and the concealed multipoint locking hardware on the sash edge",
+    alt: "Close-up of a window handle and the multipoint locking hardware on the edge of a dark sash",
     focal: "55% 50%",
     source: "Client-supplied mockup “The Oknoplast Specification”, right photograph",
   }),
@@ -113,9 +114,27 @@ export const photos = {
     widths: [480, 800, 1116],
     width: 1116,
     height: 630,
-    alt: "Hands holding a window corner sample over specification sheets, finish swatches and hardware",
-    focal: "55% 50%",
-    source: "Client-supplied mockup “Design & Consultative Services”, right photograph",
+    alt: "Hands holding a window corner sample over architectural drawings, with finish swatches and hardware samples on the table",
+    focal: "50% 50%",
+    source: "Client-supplied mockup “Design & Consultative Services”, right photograph; illegible sheet lettering softened",
+  }),
+  "sash-lock-fitting": illustrative({
+    id: "sash-lock-fitting",
+    widths: [480, 800, 1180],
+    width: 1180,
+    height: 602,
+    alt: "Hands fitting a brass sash lock to the meeting rail of a wood window with arched glazing bars",
+    focal: "45% 50%",
+    source: "Client-supplied mockup “The Historic Replica Specification”, left photograph",
+  }),
+  "mortise-tenon-joint": illustrative({
+    id: "mortise-tenon-joint",
+    widths: [480, 800, 1182],
+    width: 1182,
+    height: 602,
+    alt: "Pegged mortise-and-tenon joint where a molded wood rail meets a stile",
+    focal: "45% 50%",
+    source: "Client-supplied mockup “The Historic Replica Specification”, right photograph",
   }),
 } satisfies Record<string, Photo>;
 

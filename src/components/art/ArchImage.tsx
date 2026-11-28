@@ -10,9 +10,10 @@ import { imageSlots, type SlotName } from "@/content/image-slots";
  * 1. A real photograph dropped into public/images/ with the slot's planned file name
  *    (`<name>.webp`, optional `<name>-mobile.webp`). Real project or manufacturer-authorized
  *    photography always wins, with no code change.
- * 2. A photograph from the manifest (src/content/images.ts), rendered responsively and,
- *    when its provenance is "illustrative", tagged as such on the image.
- * 3. A captioned concept drawing, so nothing drawn is ever mistaken for a photograph.
+ * 2. A photograph from the manifest (src/content/images.ts), rendered responsively.
+ *    Representative ("illustrative") photographs carry no overlay; the footer's photography
+ *    disclosure covers them, and their alt text never claims a project or a product.
+ * 3. A captioned architectural drawing.
  *
  * Static export only: the file check runs at build time in a server component.
  */
@@ -38,11 +39,7 @@ type Props = {
   sizes?: string;
   /** Override the manifest focal point for this placement. */
   focal?: string;
-  /** Where the "Illustrative image" tag sits (default bottom-right). */
-  tag?: TagPosition;
 };
-
-type TagPosition = "bottom-right" | "top-right";
 
 const IMAGE_DIR = join(process.cwd(), "public", "images");
 
@@ -50,7 +47,7 @@ export function hasImage(name: string): boolean {
   return existsSync(join(IMAGE_DIR, `${name}.webp`));
 }
 
-export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "", tone = "olive", className = "", conceptClassName, priority = false, eager = false, sizes = "100vw", focal, tag }: Props) {
+export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "", tone = "olive", className = "", conceptClassName, priority = false, eager = false, sizes = "100vw", focal }: Props) {
   // 1. A real, planned photograph. Its alt text comes from the slot register.
   if (name && hasImage(name)) {
     const slotAlt = alt || imageSlots[name].alt;
@@ -81,7 +78,7 @@ export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "",
   }
 
   // 2. A manifest photograph.
-  if (photo) return <Photo id={photo} className={className} priority={priority} eager={eager} sizes={sizes} focal={focal} tag={tag} />;
+  if (photo) return <Photo id={photo} className={className} priority={priority} eager={eager} sizes={sizes} focal={focal} />;
 
   // 3. A concept drawing.
   return (
@@ -92,9 +89,8 @@ export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "",
 }
 
 /** A manifest photograph, cropped to its container with object-fit and a focal point. */
-export function Photo({ id, className = "", priority = false, eager = false, sizes = "100vw", focal, tag = "bottom-right" }: { id: PhotoId; className?: string; priority?: boolean; eager?: boolean; sizes?: string; focal?: string; tag?: TagPosition }) {
+export function Photo({ id, className = "", priority = false, eager = false, sizes = "100vw", focal }: { id: PhotoId; className?: string; priority?: boolean; eager?: boolean; sizes?: string; focal?: string }) {
   const p = photos[id];
-  const illustrative = p.provenance === "illustrative";
   // Above-the-fold photographs are announced in <head> so they start downloading before layout.
   // No preload() here: in a static export React replays preload hints from prefetched routes,
   // so other pages' hero images were downloaded and never shown. The eager, fetchpriority=high
@@ -106,7 +102,7 @@ export function Photo({ id, className = "", priority = false, eager = false, siz
         src={photoSrc(p, 800)}
         srcSet={photoSrcSet(p)}
         sizes={sizes}
-        alt={illustrative ? `${p.alt} (illustrative image)` : p.alt}
+        alt={p.alt}
         width={p.width}
         height={p.height}
         loading={priority || eager ? "eager" : "lazy"}
@@ -116,14 +112,6 @@ export function Photo({ id, className = "", priority = false, eager = false, siz
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: focal ?? p.focal }}
       />
-      {illustrative && (
-        <span
-          className={`pointer-events-none absolute right-3 bg-charcoal/60 px-2 py-0.5 font-sans text-[11px] leading-snug text-ivory/90 ${tag === "top-right" ? "top-3" : "bottom-3"}`}
-          aria-hidden="true"
-        >
-          Illustrative image
-        </span>
-      )}
     </figure>
   );
 }
@@ -135,16 +123,16 @@ const TONES = {
   limestone: { bg: "bg-limestone", ink: "text-olive/90", caption: "text-mute", captionBg: "bg-limestone" },
 } as const;
 
-/** A drawing on a toned ground with a quiet caption that says what it is. */
+/** An architectural drawing on a toned ground, with a quiet caption naming what it shows. */
 export function ConceptPlate({ children, caption, tone = "olive", className = "", padded = true }: { children: ReactNode; caption: string; tone?: keyof typeof TONES; className?: string; padded?: boolean }) {
   const t = TONES[tone];
   return (
-    <div className={`relative overflow-hidden ${t.bg} ${className}`} role="img" aria-label={`Concept drawing: ${caption}`}>
+    <div className={`relative overflow-hidden ${t.bg} ${className}`} role="img" aria-label={`Drawing: ${caption}`}>
       <div className={`absolute inset-0 ${padded ? "p-[7%]" : ""} ${t.ink}`}>
         <div className="h-full w-full [&>svg]:h-full [&>svg]:w-full">{children}</div>
       </div>
       <p className={`pointer-events-none absolute bottom-0 left-0 max-w-full px-4 py-3 font-sans text-[11px] leading-snug ${t.caption} ${t.captionBg}`} aria-hidden="true">
-        Concept drawing · {caption}
+        {caption.charAt(0).toUpperCase() + caption.slice(1)}
       </p>
     </div>
   );

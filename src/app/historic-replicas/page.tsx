@@ -4,7 +4,7 @@ import { inquiryHref } from "@/lib/inquiry-services";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
 import { MeetingRailSection, SashElevation } from "@/components/art/drawings";
-import { DevelopmentNotice, PageIntro } from "@/components/editorial/PageIntro";
+import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business } from "@/content/site";
 import { JsonLd, breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -28,6 +28,9 @@ const cypressFocus = [
   "Historic architectural detailing",
   "Configurations that respect the original architecture",
 ];
+
+/** What an on-site assessment looks at (as described on the restoration page). */
+const assessed = ["The condition of the wood", "The joints", "Glazing and hardware", "How the sash runs"];
 
 /** What a replication survey records. Describes documentation, not product capabilities. */
 const surveyed = [
@@ -55,17 +58,13 @@ export default function HistoricReplicasPage() {
         audience="For historic property owners, landmark building owners, preservation architects and consultants."
         plate={
           <Diptych>
-            <ArchImage name="historic-replicas-hero" photo="brownstone-facade" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority focal="100% 45%" />
+            <ArchImage name="historic-replicas-hero" photo="sash-lock-fitting" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
             <ConceptPlate caption="six-over-six double-hung sash in a masonry opening, elevation" tone="olive" className="aspect-[3/2]">
               <SashElevation />
             </ConceptPlate>
           </Diptych>
         }
       />
-      <DevelopmentNotice>
-        The photograph on this page is illustrative and does not show a Cypress product or a Warsaw project. Cypress product details and
-        photographs are added once partnership wording and photography rights are confirmed.
-      </DevelopmentNotice>
 
       {/* Cypress */}
       <section id="cypress" aria-labelledby="cypress-heading" className="py-band">
@@ -78,8 +77,8 @@ export default function HistoricReplicasPage() {
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
                 Cypress is a premium manufacturer of historic wood windows, including mahogany wood windows, focused on replicas for preservation
-                projects. Its windows are developed in collaboration with architects, with the historic architectural detailing and window
-                configurations that respect the original character of the building.
+                projects. It works in collaboration with architects, with historic architectural detailing and window configurations that respect
+                the original character of each building.
               </p>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
@@ -137,9 +136,9 @@ export default function HistoricReplicasPage() {
                 Restoration or replication?
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
-                Not every historic window needs replacing. Restoration and replication are different options, and the right one depends on the
-                condition of the windows, the architectural requirements of the building and the circumstances of the project. That judgment is
-                made on site, by looking closely at the windows themselves — so we start with a professional assessment, not a checklist.
+                Not every historic window needs replacing. Whether to restore or replicate depends on the condition of the windows, what the
+                building requires architecturally and the project itself. That judgment is made on site, by looking closely at the windows
+                themselves — so we start with a professional assessment, not a checklist.
               </p>
               <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link href={inquiryHref("window-restoration")} className="btn-secondary" data-track="quote_cta" data-track-label="historic-replicas-assessment">
@@ -149,6 +148,16 @@ export default function HistoricReplicasPage() {
                   Historic window restoration
                 </Link>
               </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <h3 className="font-sans text-xs font-medium uppercase tracking-label text-bronze-text">An assessment looks at</h3>
+              <ul className="mt-3 divide-y divide-limestone border-y border-limestone">
+                {assessed.map((a) => (
+                  <li key={a} className="py-2.5 font-sans text-sm text-charcoal">
+                    {a}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Container>
