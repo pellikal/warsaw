@@ -136,6 +136,24 @@ export const photos = {
     focal: "45% 50%",
     source: "Client-supplied mockup “The Historic Replica Specification”, right photograph",
   }),
+  "frame-section-sample": illustrative({
+    id: "frame-section-sample",
+    widths: [480, 808],
+    width: 808,
+    height: 694,
+    alt: "Corner sample of a dark modern window frame, cut to show its multi-chamber profile and double glazing, beside handle samples on a marble table",
+    focal: "62% 60%",
+    source: "Client-supplied “Architectural Specification & Brand Book” flat lay, top right; cropped above the brochures, illegible sheet lettering softened",
+  }),
+  "modern-window-wall": illustrative({
+    id: "modern-window-wall",
+    widths: [480, 861],
+    width: 861,
+    height: 582,
+    alt: "Dark-framed modern window wall with large glass panes and transom lights, trees reflected in the glass",
+    focal: "50% 50%",
+    source: "Client-supplied mockup “Historic / Modern split”, right photograph; cropped to the window wall",
+  }),
 } satisfies Record<string, Photo>;
 
 export type PhotoId = keyof typeof photos;

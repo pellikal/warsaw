@@ -7,12 +7,19 @@ resolution, stopping above any caption text the mockups print over the image, ap
 restrained grade so the set reads as a family, and writes responsive WebP files to
 public/images/.
 
+Drawing-replacement pass (27 Nov 2026): two more photographs were cut from boards that had
+been held back, each cropped so that nothing that ruled the board out remains in frame:
+  - `modern-window-wall`, from the "Historic / Modern split" board, right photograph: cropped to
+    the window wall, leaving out the coastal sky, sea and planting that made it read as a beach house;
+  - `frame-section-sample`, from the brand-book flat lay, top right: the window frame corner
+    sample, cropped above the invented brochures and away from the logo book.
+
 The grade (27 Nov 2026 photography pass):
   - saturation slightly reduced on every image (warm wood less orange, modern images calmer);
   - a small warm white-balance shift on the cool modern interiors, so the set sits in one
     warm-neutral range;
-  - for `specification-samples` only, the illegible lettering on the specification sheet is
-    softened (as if out of focus), so it does not read as garbled text.
+  - for `specification-samples` and `frame-section-sample` only, the illegible lettering on the
+    drawing sheets is softened (as if out of focus), so it does not read as garbled text.
 No other retouching. Nothing is upscaled: each file stops at the crop's native width.
 
 Originals are never modified. Re-run after editing CROPS:
@@ -46,6 +53,9 @@ CROPS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
     # "The Historic Replica Specification" board (supplied 3 Nov 2026 with the first brief).
     "sash-lock-fitting": ("mockup-historic-replica-specification.jpg", (82, 560, 1262, 1162)),
     "mortise-tenon-joint": ("mockup-historic-replica-specification.jpg", (1312, 560, 2494, 1162)),
+    # Drawing-replacement pass (27 Nov 2026).
+    "modern-window-wall": ("mockup-historic-modern-split.jpg", (1805, 613, 2666, 1195)),
+    "frame-section-sample": ("mockup-brand-book-flatlay.jpg", (1240, 0, 2048, 694)),
 }
 
 # id -> (saturation, warmth). Warmth w multiplies red by (1 + w) and blue by (1 - w).
@@ -61,11 +71,14 @@ GRADE: dict[str, tuple[float, float]] = {
     "specification-samples": (0.93, 0.0),
     "sash-lock-fitting": (0.90, 0.0),
     "mortise-tenon-joint": (0.90, 0.0),
+    "modern-window-wall": (0.92, 0.03),
+    "frame-section-sample": (0.93, 0.02),
 }
 
 # id -> polygons (crop coordinates) to soften: illegible lettering only.
 SOFTEN: dict[str, list[list[tuple[int, int]]]] = {
     "specification-samples": [[(70, 318), (452, 292), (468, 572), (92, 606)]],
+    "frame-section-sample": [[(226, 600), (350, 596), (352, 694), (226, 694)]],
 }
 
 WIDTHS = (480, 800)  # plus the native width of each crop
@@ -99,7 +112,8 @@ def main() -> None:
         if image_id in SOFTEN:
             im = soften(im, SOFTEN[image_id])
         w, h = im.size
-        widths = sorted({*(x for x in WIDTHS if x < w), w})
+        # A standard width within 10% of the native width adds a file but no real saving.
+        widths = sorted({*(x for x in WIDTHS if x < w * 0.9), w})
         for target in widths:
             out = im if target == w else im.resize((target, round(h * target / w)), Image.LANCZOS)
             out.save(OUT / f"{image_id}-{target}.webp", "WEBP", quality=QUALITY, method=6)

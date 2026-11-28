@@ -86,16 +86,24 @@ test.describe("pages render (static export)", () => {
     expect(items.some((i) => i["@type"] === "BreadcrumbList")).toBe(true);
   });
 
-  test("drawings stay labelled as drawings", async ({ page }) => {
-    await page.goto("/");
-    const plates = page.locator("[role='img'][aria-label^='Drawing:']");
-    expect(await plates.count()).toBeGreaterThan(0);
-    for (const label of await plates.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""))) {
-      expect(label).toMatch(/^Drawing: \S/);
+  test("no page shows an architectural drawing, a diagram or an empty image frame", async ({ page }) => {
+    for (const route of routes) {
+      await page.goto(route);
+      const main = page.getByRole("main");
+      // The line drawings were retired (drawing-replacement pass, 27 Nov 2026).
+      expect(await page.locator("[aria-label^='Drawing:']").count(), `${route} drawings`).toBe(0);
+      // Only small interface icons are drawn in SVG; nothing the size of an illustration.
+      const svgSizes = await main.locator("svg").evaluateAll((els) => els.map((e) => Math.max(e.getBoundingClientRect().width, e.getBoundingClientRect().height)));
+      expect(svgSizes.filter((s) => s > 48), `${route} large SVG`).toEqual([]);
+      // Every figure is a photograph with its image element; no frame stands empty.
+      const figures = await main.locator("figure").evaluateAll((fs) =>
+        fs.map((f) => ({ photo: f.hasAttribute("data-photo") || f.hasAttribute("data-slot") || !!f.querySelector("figure[data-photo], figure[data-slot]"), img: !!f.querySelector("img") })),
+      );
+      for (const f of figures) expect(f, `${route} figure`).toEqual({ photo: true, img: true });
     }
   });
 
-  for (const route of ["/", "/modern-windows/", "/historic-replicas/", "/window-restoration/", "/for-professionals/"]) {
+  for (const route of ["/", "/modern-windows/", "/historic-replicas/", "/window-restoration/", "/for-professionals/", "/our-approach/"]) {
     test(`${route} photographs load, are responsive, and carry no overlay or claims`, async ({ page }) => {
       await page.goto(route);
       await page.evaluate(async () => {
@@ -104,7 +112,8 @@ test.describe("pages render (static export)", () => {
           await new Promise((r) => setTimeout(r, 60));
         }
       });
-      const photos = page.locator("figure[data-photo]");
+      // Manifest photographs and photographs saved in slots alike.
+      const photos = page.locator("figure[data-photo], figure[data-slot]");
       const count = await photos.count();
       expect(count, "page has photographs").toBeGreaterThan(0);
       for (let i = 0; i < count; i++) {
@@ -118,7 +127,7 @@ test.describe("pages render (static export)", () => {
         expect(alt.length, "alt text").toBeGreaterThan(20);
         // No development overlay on the photograph itself; the footer carries the disclosure.
         expect((await fig.innerText()).trim()).toBe("");
-        if ((await fig.getAttribute("data-provenance")) === "illustrative") {
+        if (["illustrative", "representative"].includes((await fig.getAttribute("data-provenance")) ?? "")) {
           // Representative imagery never claims a project, Warsaw's own work or a manufacturer's product.
           expect(alt).not.toMatch(/\b(our|warsaw|oknoplast|cypress|aurora|project|illustrative)\b/i);
         }
@@ -205,7 +214,7 @@ test.describe("content rules from the brief", () => {
         seen.set(id, route);
       }
     }
-    expect(seen.size).toBeGreaterThanOrEqual(11);
+    expect(seen.size).toBeGreaterThanOrEqual(12);
   });
 
   test("the phone number and hours appear; no email is displayed while it is pending", async ({ page }) => {

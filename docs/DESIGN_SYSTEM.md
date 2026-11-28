@@ -6,7 +6,7 @@ Version 2, 3 November 2026. Replaces the Stage 2 "Architectural Folio" direction
 
 One company, two temperaments. Modern systems are about precision, geometry, light and performance data; historic work is about timber, hand skills, patience and permanence. The brief asks for a site that reads like a high-end architectural publication and a respected preservation specialist, built around a locked black-and-white logo.
 
-The logo sets the terms: a fine black line illustration of a skyline above a heavy geometric wordmark. The redesign leans into that line-drawn quality: where no suitable photograph exists, the imagery is architectural drawing — elevations and sections in the same stroke language as the mark. No image is presented as a Warsaw project, workshop or person unless it is one.
+The logo sets the terms: a fine black line illustration of a skyline above a heavy geometric wordmark. The imagery is photographic throughout. Architectural drawings once filled the positions without a photograph; since 27 Nov 2026 they are retired, and a section without its photograph is laid out without it. No image is presented as a Warsaw project, workshop or person unless it is one.
 
 ## 2. Tokens
 
@@ -53,11 +53,11 @@ Mobile: 72 px fixed bar, mark at 150 px, a 48 px menu button; a full-height ivor
 
 Every image position is an `ArchImage` slot that resolves in this order at build time:
 
-1. **A real photograph** saved in `public/images/` under the slot's planned name (`PHOTO_PLAN.md` §3).
+1. **A photograph saved in the slot**: `public/images/<slot>.webp` plus optional `<slot>-<width>.webp` copies (turned into `srcset`) and `<slot>-mobile.webp`. `scripts/add-slot-photo.py` writes them; the slot register (`src/content/image-slots.ts`) holds its alt text and provenance.
 2. **A manifest photograph** from `src/content/images.ts`: responsive WebP at 480/800/native width with `srcset`/`sizes`, width/height for CLS, cropped with `object-fit` around a stored focal point, lazy except the hero (preloaded, high priority). Each entry records its provenance: `illustrative` (representative imagery from the client's mockups), `manufacturer` (with permission) or `project`. Since the photography pass of 27 Nov 2026, representative photographs carry no overlay: the footer disclosure on every page covers them, and their alt text never claims a project or a product.
-3. **A `ConceptPlate`**: a line drawing on olive or limestone with a short visible caption ("Section through the meeting rails of a double-hung sash") and the accessible name "Drawing: …". Drawings (`src/components/art/drawings.tsx`): six-over-six sash elevation, three-light tilt-and-turn elevation, meeting-rail section, brownstone bay elevation, triple-glazing section, Dutchman corner detail, plus the hero composition. None depicts a real building, product or project.
+3. **Nothing.** Pages ask `hasPicture()` at build time and lay the section out without the slot: `HeroPair` shows a single 21:9 band instead of a pair; a text section with a photograph column becomes heading-left, text-right; the home details row becomes two equal photographs. Saving the photograph restores the planned layout. (The `ConceptPlate` drawings that used to fill these positions were retired on 27 Nov 2026.)
 
-Layout: the client-supplied photographs are about 1,100–1,300 px wide, so they are used in diptychs and half-width plates (near 1:1 on a 1440 screen) rather than full-bleed. No photograph appears on more than one page (tested).
+Layout: the client-supplied photographs are about 800–1,300 px wide, so they are used in diptychs and half-width plates (near 1:1 on a 1440 screen) rather than full-bleed. If a pair's second photograph is ever missing, `HeroPair` falls back to a single 21:9 band. No photograph appears on more than one page (tested). Where a representative photograph could be taken for a manufacturer's product, a one-line caption under it says it is not (Modern Windows and For Professionals heroes).
 
 Photography direction for the client: historic plates warm and raking; modern plates cool and geometric; one subject per frame; captions name what is shown and, with permission, the project; manufacturer imagery only where authorised.
 
@@ -69,7 +69,7 @@ One orchestrated hero entrance (eyebrow, headline, standfirst, actions at 0/150/
 
 - `site/Logo` — the locked mark; black on ivory/limestone, white on charcoal; width by class, ratio fixed.
 - `site/Header`, `site/ExpertiseMenu`, `site/NavLink`, `site/MobileNav`, `site/Footer`, `site/Container`.
-- `art/ArchImage` (+ `Photo`), `art/Diptych`, `art/ConceptPlate`, `art/drawings`; photo manifest `content/images.ts`.
+- `art/ArchImage` (+ `Photo`, `hasPicture`), `art/Diptych` (+ `HeroPair`); photo manifest `content/images.ts`; slot register `content/image-slots.ts`.
 - `editorial/Hero`, `editorial/HomeSections` (Pathways, Introduction, BidBand, CraftDetails, ShowroomNotice, ContactClose), `editorial/ProjectShowcase` (renders only with verified content), `editorial/PageIntro` (+ `SectionHead`, `DevelopmentNotice`).
 - `forms/InquiryForm` (three workflows), `forms/ContactForm`, `forms/QuotePage`, `forms/fields`, `forms/Turnstile`.
 - Buttons: `.btn-primary` (olive), `.btn-secondary` (charcoal outline), `.btn-on-dark`, `.btn-on-dark-solid`. Links: `.link-rule`, `.link-on-dark`. Label: `.eyebrow` (used once per section opener).

@@ -48,8 +48,8 @@ export default function TermsPage() {
 
             <h2>3. Images</h2>
             <p>
-              Architectural imagery on this website is representative and may not depict completed Warsaw projects or specific manufacturer products. The
-              drawings illustrate window types and techniques; they are not records of particular buildings.
+              Architectural imagery on this website is representative and may not depict completed Warsaw projects or specific manufacturer products.
+              Photographs illustrate window types and techniques; they are not records of particular buildings.
             </p>
 
             <h2>4. Manufacturers and trademarks</h2>

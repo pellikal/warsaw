@@ -1,37 +1,33 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import type { ReactNode } from "react";
 import { photos, photoSrc, photoSrcSet, type PhotoId } from "@/content/images";
-import { imageSlots, type SlotName } from "@/content/image-slots";
+import { imageSlots, type ImageSlot, type SlotName } from "@/content/image-slots";
+import { webpSize } from "@/lib/webp-size";
 
 /**
- * Image slot with an honest fallback, in priority order:
+ * A photograph position (slot), filled in priority order:
  *
- * 1. A real photograph dropped into public/images/ with the slot's planned file name
- *    (`<name>.webp`, optional `<name>-mobile.webp`). Real project or manufacturer-authorized
- *    photography always wins, with no code change.
+ * 1. A photograph saved in public/images/ under the slot's own name (`<name>.webp`, with
+ *    optional `<name>-<width>.webp` responsive copies and `<name>-mobile.webp`). Real project
+ *    or manufacturer-authorised photography, or a generated image, always wins, with no code
+ *    change (scripts/add-slot-photo.py writes the files).
  * 2. A photograph from the manifest (src/content/images.ts), rendered responsively.
- *    Representative ("illustrative") photographs carry no overlay; the footer's photography
- *    disclosure covers them, and their alt text never claims a project or a product.
- * 3. A captioned architectural drawing.
+ *    Representative photographs carry no overlay; the footer's photography disclosure covers
+ *    them, and their alt text never claims a project or a product.
+ * 3. Nothing. Pages check `hasPicture` and lay the section out without the slot, so the public
+ *    site never shows an empty frame or a stand-in drawing.
  *
- * Static export only: the file check runs at build time in a server component.
+ * Static export only: the file checks run at build time in a server component.
  */
 type Props = {
-  /** Slot for a future real photograph (src/content/image-slots.ts), e.g. "home-hero-historic". */
+  /** Slot name (src/content/image-slots.ts), e.g. "home-hero-historic". */
   name?: SlotName;
-  /** Manifest photograph to use until a real one exists. */
+  /** Manifest photograph used until a file is saved in the slot. */
   photo?: PhotoId;
-  /** Alt text for a planned real photograph (manifest photos carry their own). */
+  /** Alt text override for a slot photograph (normally taken from the slot register). */
   alt?: string;
-  /** Drawing used when neither photograph is available. */
-  concept?: ReactNode;
-  conceptCaption?: string;
-  tone?: "olive" | "limestone" | "charcoal";
   /** Tailwind aspect classes, e.g. "aspect-[16/9]". */
   className?: string;
-  /** Aspect classes for the drawing (defaults to className). */
-  conceptClassName?: string;
   priority?: boolean;
   /** Load immediately without high priority (a second above-the-fold image). */
   eager?: boolean;
@@ -47,27 +43,51 @@ export function hasImage(name: string): boolean {
   return existsSync(join(IMAGE_DIR, `${name}.webp`));
 }
 
-export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "", tone = "olive", className = "", conceptClassName, priority = false, eager = false, sizes = "100vw", focal }: Props) {
-  // 1. A real, planned photograph. Its alt text comes from the slot register.
+/** True when the slot has something to show: its own file or a manifest photograph. */
+export function hasPicture({ name, photo }: { name?: SlotName; photo?: PhotoId }): boolean {
+  return Boolean((name && hasImage(name)) || photo);
+}
+
+/**
+ * Responsive copies saved next to a slot photograph, as `<name>-<width>.webp`. Widths have at
+ * least three digits, so "restoration-hero-2.webp" (another slot) is never taken for a copy.
+ */
+function slotWidths(name: string): number[] {
+  const re = new RegExp(`^${name}-(\\d{3,})\\.webp$`);
+  return readdirSync(IMAGE_DIR)
+    .map((f) => re.exec(f)?.[1])
+    .filter((w): w is string => Boolean(w))
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+
+export function ArchImage({ name, photo, alt = "", className = "", priority = false, eager = false, sizes = "100vw", focal }: Props) {
+  // 1. A photograph saved in the slot. Its alt text comes from the slot register.
   if (name && hasImage(name)) {
-    const slotAlt = alt || imageSlots[name].alt;
+    const slot: ImageSlot = imageSlots[name];
+    const slotAlt = alt || slot.alt;
     if (!slotAlt.trim()) {
       throw new Error(`public/images/${name}.webp exists but has no alt text. Describe the photograph in src/content/image-slots.ts ("${name}".alt).`);
     }
+    const file = join(IMAGE_DIR, `${name}.webp`);
+    const size = webpSize(file) ?? { width: 1600, height: 1200 };
+    const smaller = slotWidths(name).filter((w) => w < size.width);
+    const srcSet = smaller.length ? [...smaller.map((w) => `/images/${name}-${w}.webp ${w}w`), `/images/${name}.webp ${size.width}w`].join(", ") : undefined;
     const mobile = existsSync(join(IMAGE_DIR, `${name}-mobile.webp`));
     return (
-      <figure className={`relative overflow-hidden bg-limestone ${className}`}>
+      <figure className={`relative overflow-hidden bg-limestone ${className}`} data-slot={name} data-provenance={slot.provenance}>
         <picture>
           {mobile && <source media="(max-width: 767px)" srcSet={`/images/${name}-mobile.webp`} />}
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; files are pre-optimised WebP */}
           <img
             src={`/images/${name}.webp`}
+            srcSet={srcSet}
             alt={slotAlt}
-            width={1600}
-            height={900}
+            width={size.width}
+            height={size.height}
             sizes={sizes}
             loading={priority || eager ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
+            fetchPriority={priority ? "high" : eager ? "low" : "auto"}
             decoding={priority ? "auto" : "async"}
             className="absolute inset-0 h-full w-full object-cover"
             style={focal ? { objectPosition: focal } : undefined}
@@ -80,12 +100,8 @@ export function ArchImage({ name, photo, alt = "", concept, conceptCaption = "",
   // 2. A manifest photograph.
   if (photo) return <Photo id={photo} className={className} priority={priority} eager={eager} sizes={sizes} focal={focal} />;
 
-  // 3. A concept drawing.
-  return (
-    <ConceptPlate caption={conceptCaption} tone={tone} className={conceptClassName ?? className}>
-      {concept}
-    </ConceptPlate>
-  );
+  // 3. Nothing to show: the page lays the section out without this slot.
+  return null;
 }
 
 /** A manifest photograph, cropped to its container with object-fit and a focal point. */
@@ -106,34 +122,12 @@ export function Photo({ id, className = "", priority = false, eager = false, siz
         width={p.width}
         height={p.height}
         loading={priority || eager ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
+        fetchPriority={priority ? "high" : eager ? "low" : "auto"}
         // The hero (LCP) image paints as soon as it arrives; everything else may decode off the main thread.
         decoding={priority ? "auto" : "async"}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: focal ?? p.focal }}
       />
     </figure>
-  );
-}
-
-const TONES = {
-  // captionBg sits behind the caption so drawing lines never run through the text.
-  olive: { bg: "bg-olive", ink: "text-ivory/90", caption: "text-on-dark-mute", captionBg: "bg-olive" },
-  charcoal: { bg: "bg-charcoal", ink: "text-ivory/75", caption: "text-on-dark-mute", captionBg: "bg-charcoal" },
-  limestone: { bg: "bg-limestone", ink: "text-olive/90", caption: "text-mute", captionBg: "bg-limestone" },
-} as const;
-
-/** An architectural drawing on a toned ground, with a quiet caption naming what it shows. */
-export function ConceptPlate({ children, caption, tone = "olive", className = "", padded = true }: { children: ReactNode; caption: string; tone?: keyof typeof TONES; className?: string; padded?: boolean }) {
-  const t = TONES[tone];
-  return (
-    <div className={`relative overflow-hidden ${t.bg} ${className}`} role="img" aria-label={`Drawing: ${caption}`}>
-      <div className={`absolute inset-0 ${padded ? "p-[7%]" : ""} ${t.ink}`}>
-        <div className="h-full w-full [&>svg]:h-full [&>svg]:w-full">{children}</div>
-      </div>
-      <p className={`pointer-events-none absolute bottom-0 left-0 max-w-full px-4 py-3 font-sans text-[11px] leading-snug ${t.caption} ${t.captionBg}`} aria-hidden="true">
-        {caption.charAt(0).toUpperCase() + caption.slice(1)}
-      </p>
-    </div>
   );
 }

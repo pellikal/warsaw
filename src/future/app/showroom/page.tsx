@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage } from "@/components/art/ArchImage";
-import { TiltTurnElevation } from "@/components/art/drawings";
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 
@@ -30,9 +29,6 @@ export default function ShowroomPage() {
               <ArchImage
                 name="showroom"
                 alt="Showroom concept: full-size window units displayed in a daylit room"
-                conceptCaption="three-light European window, elevation — a showroom photograph or labelled concept will replace this"
-                concept={<TiltTurnElevation />}
-                tone="limestone"
                 className="aspect-[4/3]"
                 sizes="(min-width: 1024px) 56vw, 100vw"
               />

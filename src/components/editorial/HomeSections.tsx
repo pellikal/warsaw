@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { DutchmanDetail, SashElevation } from "@/components/art/drawings";
+import { ArchImage, hasPicture } from "@/components/art/ArchImage";
 import { Container } from "@/components/site/Container";
 import { business } from "@/content/site";
 import { inquiryHref } from "@/lib/inquiry-services";
@@ -118,13 +117,17 @@ export function Pathways() {
   );
 }
 
-/** Editorial introduction: the company's stance, in its own voice. */
+/**
+ * Editorial introduction: the company's stance, in its own voice. The photograph column
+ * appears once the "home-approach" slot has a photograph; until then the text runs wider.
+ */
 export function Introduction() {
+  const photo = hasPicture({ name: "home-approach" });
   return (
     <section aria-labelledby="intro-heading" className="bg-limestone py-band">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
+          <div className={photo ? "lg:col-span-7" : "lg:col-span-10"}>
             <p className="eyebrow">Our approach</p>
             <h2 id="intro-heading" className="mt-5 text-3xl lg:text-4xl">
               Precision for new buildings. Patience for old ones.
@@ -148,11 +151,11 @@ export function Introduction() {
               </Link>
             </p>
           </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <ConceptPlate caption="six-over-six double-hung sash in a masonry opening, elevation" tone="olive" className="aspect-[3/4]">
-              <SashElevation />
-            </ConceptPlate>
-          </div>
+          {photo && (
+            <div className="lg:col-span-4 lg:col-start-9">
+              <ArchImage name="home-approach" className="aspect-[3/4]" sizes="(min-width: 1024px) 30vw, 100vw" />
+            </div>
+          )}
         </div>
       </Container>
     </section>
@@ -188,8 +191,13 @@ export function BidBand() {
   );
 }
 
-/** Materials and craft: two photographs and one drawing, captioned as techniques (never as a project or a product). */
+/**
+ * Materials and craft: photographs captioned as techniques (never as a project or a product).
+ * Two photographs side by side; a third, the Dutchman repair, joins them once the
+ * "home-craft-dutchman" slot has a photograph.
+ */
 export function CraftDetails() {
+  const dutchman = hasPicture({ name: "home-craft-dutchman" });
   return (
     <section aria-labelledby="craft-heading" className="py-band">
       <Container>
@@ -202,22 +210,32 @@ export function CraftDetails() {
             than filled and painted over.
           </p>
         </div>
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-8">
-          <figure className="lg:col-span-7">
-            <ArchImage name="home-craft-joinery" photo="mortise-tenon-joint" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, 100vw" />
+        <div className={`mt-12 grid gap-8 lg:grid-cols-12 lg:gap-8 ${dutchman ? "" : "md:grid-cols-2"}`}>
+          <figure className={dutchman ? "lg:col-span-7" : "lg:col-span-6"}>
+            <ArchImage
+              name="home-craft-joinery"
+              photo="mortise-tenon-joint"
+              className="aspect-[4/3]"
+              sizes={dutchman ? "(min-width: 1024px) 56vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+            />
             <figcaption className="mt-3 font-sans text-sm text-mute">Pegged mortise-and-tenon joinery: a sash is only as true as its corners.</figcaption>
           </figure>
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <div className={dutchman ? "grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1" : "lg:col-span-6"}>
             <figure>
-              <ArchImage name="home-craft-hardware" photo="multipoint-hardware" className="aspect-[4/3]" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw" />
+              <ArchImage
+                name="home-craft-hardware"
+                photo="multipoint-hardware"
+                className="aspect-[4/3]"
+                sizes={dutchman ? "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+              />
               <figcaption className="mt-3 font-sans text-sm text-mute">Multipoint locking hardware along the edge of a tilt-and-turn sash.</figcaption>
             </figure>
-            <figure>
-              <ConceptPlate caption="sash corner, elevation" tone="limestone" className="aspect-[4/3]">
-                <DutchmanDetail />
-              </ConceptPlate>
-              <figcaption className="mt-3 font-sans text-sm text-mute">A Dutchman repair let into a sash rail, grain aligned with the original.</figcaption>
-            </figure>
+            {dutchman && (
+              <figure>
+                <ArchImage name="home-craft-dutchman" className="aspect-[4/3]" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw" />
+                <figcaption className="mt-3 font-sans text-sm text-mute">A Dutchman repair let into a sash rail, grain aligned with the original.</figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </Container>

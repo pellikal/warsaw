@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { inquiryHref } from "@/lib/inquiry-services";
-import { ArchImage } from "@/components/art/ArchImage";
+import { ArchImage, hasImage } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
@@ -63,10 +63,18 @@ export default function ModernWindowsPage() {
         standfirst="Premium European tilt-and-turn and modern architectural window systems from Oknoplast, for commercial developments, multifamily and high-rise buildings, condominiums and hospitality projects — selected with the design team and quoted to the project."
         audience="For architects, developers, builders and general contractors."
         plate={
-          <Diptych>
-            <ArchImage name="modern-windows-hero-1" photo="corner-glazing-terrace" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
-            <ArchImage name="modern-windows-hero-2" photo="tilt-turn-handle" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" eager />
-          </Diptych>
+          <figure>
+            <Diptych>
+              <ArchImage name="modern-windows-hero-1" photo="corner-glazing-terrace" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+              <ArchImage name="modern-windows-hero-2" photo="tilt-turn-handle" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" eager />
+            </Diptych>
+            {/* Under an Oknoplast heading, representative photographs could be taken for Oknoplast products
+                (brief: "use approved product photography or a clear local caption"). The caption goes
+                once authorised Oknoplast photographs are saved in both slots. */}
+            {!(hasImage("modern-windows-hero-1") && hasImage("modern-windows-hero-2")) && (
+              <figcaption className="mt-3 font-sans text-sm text-mute">Representative photographs of modern European windows, not of specific Oknoplast products or projects.</figcaption>
+            )}
+          </figure>
         }
       />
 

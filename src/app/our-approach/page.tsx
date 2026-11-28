@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArchImage } from "@/components/art/ArchImage";
-import { HeroComposition } from "@/components/art/drawings";
+import { ArchImage, hasPicture } from "@/components/art/ArchImage";
+import { Diptych } from "@/components/art/Diptych";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { partners } from "@/content/site";
@@ -24,6 +24,12 @@ const steps: { name: string; what: string }[] = [
 ];
 
 export default function OurApproachPage() {
+  // A historic and a modern photograph side by side. The pair is shown only once both exist:
+  // the modern one is ready; the historic one is still to be photographed or generated
+  // (IMAGE_REQUIREMENTS.md, "our-approach-hero-historic").
+  const historic = { name: "our-approach-hero-historic" } as const;
+  const modern = { name: "our-approach-hero-modern", photo: "modern-window-wall" } as const;
+  const pair = hasPicture(historic) && hasPicture(modern);
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Our Approach", path: "/our-approach/" }])} />
@@ -32,14 +38,12 @@ export default function OurApproachPage() {
         title="Our approach to architectural windows and historic preservation."
         standfirst="A window company that takes both sides of the question seriously: modern window systems for buildings that are being made, and the preservation of windows in buildings that were made long ago. The principle is the same for both: understand before proposing."
         plate={
-          <ArchImage
-            name="our-approach-hero"
-            conceptCaption="a historic six-over-six sash and a modern three-light system on one sheet"
-            concept={<HeroComposition />}
-            tone="olive"
-            className="aspect-[16/9] lg:aspect-[21/9]"
-            priority
-          />
+          pair ? (
+            <Diptych>
+              <ArchImage {...historic} className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+              <ArchImage {...modern} className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" eager />
+            </Diptych>
+          ) : undefined
         }
       />
 

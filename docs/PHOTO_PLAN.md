@@ -1,5 +1,7 @@
 # Photo Plan — Warsaw Windows & Preservation
 
+> **Drawing-replacement pass, 27 Nov 2026:** the architectural drawings mentioned below are retired; the site is photographic only. Outstanding photographs and their generation briefs are in `IMAGE_REQUIREMENTS.md`.
+
 > **27 Nov 2026:** slot names and the list of photographs in use have changed. The current, authoritative list is `IMAGE_REQUIREMENTS.md` (repository root) and `src/content/image-slots.ts`. This file remains the record of where the client-supplied images came from and the generated-image prompt pack.
 
 > **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.

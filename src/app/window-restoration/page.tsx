@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { inquiryHref } from "@/lib/inquiry-services";
-import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { Diptych } from "@/components/art/Diptych";
-import { DutchmanDetail, MeetingRailSection } from "@/components/art/drawings";
+import { ArchImage, hasPicture } from "@/components/art/ArchImage";
+import { HeroPair } from "@/components/art/Diptych";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business } from "@/content/site";
@@ -47,6 +46,36 @@ const process: { name: string; what: string }[] = [
 ];
 
 export default function WindowRestorationPage() {
+  // The restoration-or-replication section gains a photograph column once its slot has a photograph.
+  const choicePhoto = hasPicture({ name: "restoration-choice" });
+  const choiceBody = (
+    <>
+      <p className="max-w-prose font-sans text-body">
+        Restoration keeps the historic material and corrects what has failed. Replication reproduces the original design in new windows. They
+        are different options, and the right one depends on the condition of the windows, the architectural requirements of the building and
+        the circumstances of the project.
+      </p>
+      <p className="mt-4 max-w-prose font-sans text-body">
+        Windows that look beyond repair can often be restored, and windows that look sound can hide decay, so that judgment is best made on
+        site by someone who works on historic windows. Please do not rule your windows out from a photograph: ask us to assess them. Not every window can be
+        restored, and where restoration is not the right course we can discuss{" "}
+        <Link href="/historic-replicas/" className="link-rule">
+          historic wood window replicas
+        </Link>
+        .
+      </p>
+      <p className="mt-4 max-w-prose font-sans text-sm text-mute">
+        Permit requirements depend on the building and the work. On designated landmarks and in historic districts, the Landmarks Preservation
+        Commission decides what is needed; owners usually confirm the requirements through their architect or preservation consultant before
+        work begins.
+      </p>
+      <p className="mt-8">
+        <Link href={inquiryHref("window-restoration")} className="btn-primary" data-track="quote_cta" data-track-label="restoration-choice">
+          Request an assessment
+        </Link>
+      </p>
+    </>
+  );
   return (
     <>
       <JsonLd
@@ -60,14 +89,7 @@ export default function WindowRestorationPage() {
         title="Historic wood window restoration."
         standfirst="Original wood windows can often be repaired and returned to service. We restore historic sash, frames, jambs and sills with traditional carpentry and preservation repairs, and every project starts with a professional assessment of the windows themselves."
         audience="For owners of historic homes and landmark buildings, preservation architects and property managers."
-        plate={
-          <Diptych>
-            <ArchImage name="restoration-hero" photo="joinery-clamp" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
-            <ConceptPlate caption="sash corner with a Dutchman repair let into the rail" tone="olive" className="aspect-[4/3]">
-              <DutchmanDetail />
-            </ConceptPlate>
-          </Diptych>
-        }
+        plate={<HeroPair first={{ name: "restoration-hero", photo: "joinery-clamp" }} second={{ name: "restoration-hero-2" }} aspect="aspect-[4/3]" />}
       />
 
       {/* Services */}
@@ -92,42 +114,26 @@ export default function WindowRestorationPage() {
       {/* Restoration or replication */}
       <section id="restore-or-replicate" aria-labelledby="choice-heading" className="scroll-mt-28 bg-limestone py-band">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-6">
-              <h2 id="choice-heading" className="text-3xl lg:text-4xl">
+          {choicePhoto ? (
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-6">
+                <h2 id="choice-heading" className="text-3xl lg:text-4xl">
+                  Restoration or replication: an assessment decides.
+                </h2>
+                <div className="mt-6">{choiceBody}</div>
+              </div>
+              <div className="lg:col-span-5 lg:col-start-8">
+                <ArchImage name="restoration-choice" className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+              <h2 id="choice-heading" className="text-3xl lg:col-span-5 lg:text-4xl">
                 Restoration or replication: an assessment decides.
               </h2>
-              <p className="mt-6 max-w-prose font-sans text-body">
-                Restoration keeps the historic material and corrects what has failed. Replication reproduces the original design in new windows. They
-                are different options, and the right one depends on the condition of the windows, the architectural requirements of the building and
-                the circumstances of the project.
-              </p>
-              <p className="mt-4 max-w-prose font-sans text-body">
-                Windows that look beyond repair can often be restored, and windows that look sound can hide decay, so that judgment is best made on
-                site by someone who works on historic windows. Please do not rule your windows out from a photograph: ask us to assess them. Not every window can be
-                restored, and where restoration is not the right course we can discuss{" "}
-                <Link href="/historic-replicas/" className="link-rule">
-                  historic wood window replicas
-                </Link>
-                .
-              </p>
-              <p className="mt-4 max-w-prose font-sans text-sm text-mute">
-                Permit requirements depend on the building and the work. On designated landmarks and in historic districts, the Landmarks Preservation
-                Commission decides what is needed; owners usually confirm the requirements through their architect or preservation consultant before
-                work begins.
-              </p>
-              <p className="mt-8">
-                <Link href={inquiryHref("window-restoration")} className="btn-primary" data-track="quote_cta" data-track-label="restoration-choice">
-                  Request an assessment
-                </Link>
-              </p>
+              <div className="lg:col-span-6 lg:col-start-7 lg:pt-2">{choiceBody}</div>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <ConceptPlate caption="section through the meeting rails of a double-hung sash" tone="olive" className="aspect-[4/5]">
-                <MeetingRailSection />
-              </ConceptPlate>
-            </div>
-          </div>
+          )}
         </Container>
       </section>
 

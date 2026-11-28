@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { inquiryHref } from "@/lib/inquiry-services";
-import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { Diptych } from "@/components/art/Diptych";
-import { MeetingRailSection, SashElevation } from "@/components/art/drawings";
+import { ArchImage, hasPicture } from "@/components/art/ArchImage";
+import { HeroPair } from "@/components/art/Diptych";
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { business } from "@/content/site";
@@ -43,6 +42,21 @@ const surveyed = [
 ];
 
 export default function HistoricReplicasPage() {
+  // The landmarks section gains a photograph column once its slot has a photograph.
+  const lpcPhoto = hasPicture({ name: "historic-replicas-lpc" });
+  const lpcBody = (
+    <>
+      <p className="max-w-prose font-sans text-body">
+        Window work on a designated New York City landmark or in a historic district may need a permit from the Landmarks Preservation
+        Commission before it begins. What is required depends on the building and the work, and each application is decided by the
+        Commission for that project: no window is approved in general, and no supplier can guarantee an approval.
+      </p>
+      <p className="mt-4 max-w-prose font-sans text-body">
+        Preservation architects and consultants usually prepare these applications. We work with them and provide the product information
+        they need.
+      </p>
+    </>
+  );
   return (
     <>
       <JsonLd
@@ -56,14 +70,7 @@ export default function HistoricReplicasPage() {
         title="Historic wood window replicas for landmark and historic buildings."
         standfirst="Where original windows cannot be kept, a replica detailed to the building’s own profiles, sightlines and operation keeps the façade whole. We work with Cypress, a premium manufacturer of historic wood windows, and with the architects and preservation professionals on each project."
         audience="For historic property owners, landmark building owners, preservation architects and consultants."
-        plate={
-          <Diptych>
-            <ArchImage name="historic-replicas-hero" photo="sash-lock-fitting" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority />
-            <ConceptPlate caption="six-over-six double-hung sash in a masonry opening, elevation" tone="olive" className="aspect-[3/2]">
-              <SashElevation />
-            </ConceptPlate>
-          </Diptych>
-        }
+        plate={<HeroPair first={{ name: "historic-replicas-hero", photo: "sash-lock-fitting" }} second={{ name: "historic-replicas-hero-2" }} aspect="aspect-[3/2]" />}
       />
 
       {/* Cypress */}
@@ -166,27 +173,26 @@ export default function HistoricReplicasPage() {
       {/* LPC */}
       <section id="lpc" aria-labelledby="lpc-heading" className="border-t border-limestone py-band">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <h2 id="lpc-heading" className="text-3xl lg:text-4xl">
+          {lpcPhoto ? (
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-7">
+                <h2 id="lpc-heading" className="text-3xl lg:text-4xl">
+                  Landmark windows and the Landmarks Preservation Commission.
+                </h2>
+                <div className="mt-6">{lpcBody}</div>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                <ArchImage name="historic-replicas-lpc" className="aspect-square" sizes="(min-width: 1024px) 30vw, 100vw" />
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+              <h2 id="lpc-heading" className="text-3xl lg:col-span-5 lg:text-4xl">
                 Landmark windows and the Landmarks Preservation Commission.
               </h2>
-              <p className="mt-6 max-w-prose font-sans text-body">
-                Window work on a designated New York City landmark or in a historic district may need a permit from the Landmarks Preservation
-                Commission before it begins. What is required depends on the building and the work, and each application is decided by the
-                Commission for that project: no window is approved in general, and no supplier can guarantee an approval.
-              </p>
-              <p className="mt-4 max-w-prose font-sans text-body">
-                Preservation architects and consultants usually prepare these applications. We work with them and provide the product information
-                they need.
-              </p>
+              <div className="lg:col-span-6 lg:col-start-7 lg:pt-2">{lpcBody}</div>
             </div>
-            <div className="lg:col-span-4 lg:col-start-9">
-              <ConceptPlate caption="section through the meeting rails of a double-hung sash" tone="limestone" className="aspect-square">
-                <MeetingRailSection />
-              </ConceptPlate>
-            </div>
-          </div>
+          )}
         </Container>
       </section>
 

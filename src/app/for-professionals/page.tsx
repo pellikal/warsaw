@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
+import { ArchImage, hasImage } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
-import { TiltTurnElevation } from "@/components/art/drawings";
 import { GeneralInquiryForm } from "@/components/forms/GeneralInquiryForm";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
@@ -47,12 +46,18 @@ export default function ForProfessionalsPage() {
         title="Windows for architects, developers and builders."
         standfirst="We work with design and construction professionals on modern window systems, historic wood window replicas and the restoration of original windows — from first window choices to quotation and coordination."
         plate={
-          <Diptych>
-            <ArchImage name="professionals-hero" photo="specification-samples" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
-            <ConceptPlate caption="three-light European window with tilt-and-turn sashes, elevation" tone="limestone" className="aspect-[4/3]">
-              <TiltTurnElevation />
-            </ConceptPlate>
-          </Diptych>
+          <figure>
+            {/* Unequal pair on desktop: the frame sample fills the row at the specification photo's height. */}
+            <Diptych className="lg:grid-cols-[7fr_5fr]">
+              <ArchImage name="professionals-hero" photo="specification-samples" className="aspect-[4/3]" sizes="(min-width: 1024px) 56vw, (min-width: 640px) 50vw, 100vw" priority />
+              <ArchImage name="professionals-hero-2" photo="frame-section-sample" className="aspect-[4/3] lg:aspect-auto" sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" eager />
+            </Diptych>
+            {/* A frame section sample could be taken for a manufacturer's product, so it carries a local caption
+                until a photograph is saved in the slot. */}
+            {!hasImage("professionals-hero-2") && (
+              <figcaption className="mt-3 font-sans text-sm text-mute">Representative photographs; the frame section sample is not a specific manufacturer’s product.</figcaption>
+            )}
+          </figure>
         }
       />
 

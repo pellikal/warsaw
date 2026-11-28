@@ -12,7 +12,7 @@ Revised on 27 November 2026 to the client's requirements: one Formspree inquiry 
 | `docs/STAGE_REPORT_2026-11-27.md` | **Development report for this stage (brief §19)** |
 | `docs/DEPLOYMENT.md` | **Cloudflare Pages settings, environment variables, Formspree, GA4/Search Console, launch checklist** |
 | `SEO_AUDIT.md` | SEO before and after, remaining issues, items needing Google access, growth ideas |
-| `IMAGE_REQUIREMENTS.md` | Every image slot: issue, recommended replacement, size, source, alt text; how to replace |
+| `IMAGE_REQUIREMENTS.md` | Every image slot: issue, recommended replacement, size, source, alt text; outstanding photographs with generation briefs; how to replace |
 | `docs/CLIENT_QUESTIONS.md` | Open questions, approvals and unverified statements |
 | `docs/SUPABASE_ADMIN_REVIEW.md` | Existing Supabase code, proposed admin model, auth/RLS, env vars (nothing applied) |
 | `docs/REPOSITORY_AUDIT.md` | Findings of the 27 Nov audit that drove this stage |
@@ -42,6 +42,15 @@ BASE_URL=http://localhost:4173 npm run screenshots
 
 `npm run build` with real `NEXT_PUBLIC_*` values produces the deployable `out/`.
 
+Adding a photograph to an image slot (generated, licensed, project or manufacturer photography):
+
+```bash
+python3 scripts/add-slot-photo.py <slot> <image file> [--grade]   # writes public/images/<slot>.webp + responsive copies
+# then set the slot's alt text and provenance in src/content/image-slots.ts and rebuild
+```
+
+Every slot's size, source and the generation briefs are in `IMAGE_REQUIREMENTS.md`; the client's generated originals are in `warsaw-photo-assets/`.
+
 ## Project layout
 
 ```
@@ -52,7 +61,7 @@ src/content/images.ts      illustrative photo manifest (provenance, alt, focal p
 src/components/site/       Logo, Header, ExpertiseMenu, NavLink, MobileNav, Footer, ConsentManager
 src/components/forms/      GeneralInquiryForm (Formspree), fields
 src/components/editorial/  Hero, HomeSections, PageIntro
-src/components/art/        ArchImage (slot → manifest photo → drawing), Diptych, drawings
+src/components/art/        ArchImage (slot file → manifest photo → nothing), Diptych, HeroPair
 src/lib/                   config (public env), seo (metadata + JSON-LD), routes, analytics, inquiry helpers
 src/future/                parked features: not routed, still type-checked
 public/_headers            security headers, CSP, noindex for *.pages.dev

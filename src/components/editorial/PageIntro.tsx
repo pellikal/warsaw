@@ -6,7 +6,7 @@ type Props = {
   title: string;
   standfirst: string;
   audience?: string;
-  /** Optional full-width plate (ArchImage / ConceptPlate) shown beneath the intro. */
+  /** Optional full-width plate of photographs (ArchImage, Diptych or HeroPair) shown beneath the intro. */
   plate?: ReactNode;
 };
 

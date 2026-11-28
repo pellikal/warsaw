@@ -1,8 +1,94 @@
 # QA Report
 
-> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Round 6 tests its removal; round 7 is the photography and client-presentation pass. Mentions of Aurora in rounds 1–5 are kept as the historical record and no longer describe the site.
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Round 6 tests its removal; round 7 is the photography and client-presentation pass; round 8 the drawing-replacement pass; round 9 the generated photographs. Mentions of Aurora in rounds 1–5 are kept as the historical record and no longer describe the site.
 
-Seven rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening), the photography pass (late evening), the client-requirements revision (27 Nov 2026), the manufacturer update (27 Nov 2026, Aurora removed), and the photography and client-presentation pass (27 Nov 2026). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+Nine rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening), the photography pass (late evening), the client-requirements revision (27 Nov 2026), the manufacturer update (27 Nov 2026, Aurora removed), the photography and client-presentation pass (27 Nov 2026), the drawing-replacement pass (27 Nov 2026), and the client's generated photographs (28 Nov 2026). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+
+## Round 9 — generated photographs (28 Nov 2026)
+
+Run on `main` after adding the seven images from `warsaw-photo-assets/` with `scripts/add-slot-photo.py --grade`, before committing.
+
+### 1. Static checks and builds
+- `tsc --noEmit`, `next lint`: clean.
+- Unit tests: **56 passed**. New: a filled slot must have alt text, a provenance and no outstanding `subject`. The documentation check still covers any future outstanding slot.
+- **Production build** (`NEXT_PUBLIC_SITE_URL=https://warsawwp.com`, `NEXT_PUBLIC_INDEXING=true`): robots `Allow: /`, sitemap of 9 URLs, canonicals and `index, follow` unchanged; `*.pages.dev` noindex header unchanged.
+- **Images:** 42 `<img>` tags, including the 7 slot photographs. All have alt text, and every `src`/`srcset` URL resolves. No drawing labels, development wording or "aurora".
+
+### 2. End-to-end (Playwright, desktop 1440 + mobile 390) — 145 passed, 13 skipped by design, 0 failed
+The photograph test now covers slot photographs too: they load, have `srcset` and `sizes`, alt text over 20 characters, no overlay text, and no claims for representative imagery. It also runs on Our Approach (two new tests). The no-drawing, no-empty-frame test passes on all nine pages.
+
+### 3. Visual review
+All nine pages captured at 390, 768, 1024, 1440 and 1920 px: no horizontal overflow, no broken image. Checked:
+- the three hero pairs;
+- the landmarks and restoration-or-replication photo columns;
+- the home "Our approach" column and the three-photo details row.
+
+Every supplied image matches its slot's ratio, so desktop crops are minimal.
+
+### 4. Loading
+The second hero photograph of each pair now requests `fetchpriority="low"`. Before that change, Historic Replicas and Restoration scored 94 and 93: the largest paint there is the intro text, and the second photo (70–95 KB) competed with the fonts on a throttled phone connection. Lighthouse 12.8.2, mobile, production build, after the change:
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Weight |
+|---|---|---|---|---|---|---|---|
+| Home | 97 | 100 | 100 | 100 | 2.4 s | 0 | 402 KiB |
+| Historic Replicas | 96 | 100 | 100 | 100 | 2.8 s | 0 | 342 KiB |
+| Window Restoration | 93 | 100 | 100 | 100 | 3.1 s | 0 | 388 KiB |
+| Our Approach | 94 | 100 | 100 | 100 | 2.9 s | 0 | 364 KiB |
+| Modern Windows | 97 | 100 | 100 | 100 | 2.7 s | 0 | 295 KiB |
+| For Professionals | 94 | 100 | 100 | 100 | 2.9 s | 0 | 344 KiB |
+
+### 5. Open
+- The meeting-rail cutaway needs a window specialist's check (client README; `CLIENT_QUESTIONS` A.9).
+- Five images are below their slots' minimum widths.
+
+## Round 8 — drawing replacement (27 Nov 2026)
+
+Run on `main` after the changes, before committing. The architectural drawings were removed from every public page. Two were replaced with new crops of the client's boards; the other seven positions are registered slots that are laid out without a photograph until one is supplied (`IMAGE_REQUIREMENTS.md`).
+
+### 1. Static checks and builds
+- `tsc --noEmit`, `next lint`: clean.
+- Unit tests: **55 passed**. New:
+  - every outstanding slot's file name appears in `IMAGE_REQUIREMENTS.md`;
+  - the WebP size reader reads every manifest file, plus lossless and extended headers;
+  - responsive slot copies (`<slot>-<width>.webp`) are not reported as orphans.
+- **Production build** (`NEXT_PUBLIC_SITE_URL=https://warsawwp.com`, `NEXT_PUBLIC_INDEXING=true`):
+  - robots `Allow: /` with the sitemap (9 URLs);
+  - canonical and `index, follow` on every page;
+  - every JSON-LD block parses, with the same blocks per page as before the pass;
+  - `_headers` still sends `X-Robots-Tag: noindex` on `*.pages.dev`.
+- **Image URLs:** all 34 `<img>` tags in the build have alt text, and every `src`/`srcset` URL resolves to a file in `out/`. Each page holds one SVG (the Expertise menu chevron).
+- **Text checks:** no drawing labels ("Drawing:"), no development wording, no "aurora".
+- **With-photo layouts:** a scratch copy had stand-in files written into all seven outstanding slots by `scripts/add-slot-photo.py`, then was built and captured at 1440 and 390 px. Every section switched back to its planned layout: Historic Replicas and Restoration hero pairs, the landmarks and restoration-or-replication photo columns, the Our Approach pair, the home "Our approach" column and the three-photo details row. The generated `srcset` listed 480/800/1200/1600/2400 px with the real intrinsic size. The script rejects unknown slot names.
+
+### 2. End-to-end (Playwright, desktop 1440 + mobile 390) — 143 passed, 13 skipped by design, 0 failed
+- Replaced "drawings stay labelled as drawings" with: **no page shows an architectural drawing, a large SVG illustration (over 48 px) or an empty image frame**. Every `figure` in the page content must be a photograph with its `<img>`. This runs on all nine pages.
+- "No photograph is repeated across pages" now expects at least 12 unique photographs.
+- Unchanged and passing: photographs load with `srcset`/`sizes` and honest alt text, no overlay text, footer disclosure, development wording, Oknoplast-only checks, the inquiry form, analytics and consent, navigation, redirects, SEO and structured data, mobile menu.
+
+### 3. Visual review
+All nine pages captured at 390, 768, 1024, 1440 and 1920 px (45 screenshots): no horizontal overflow and no broken image. Reviewed the changed sections at each width:
+- the single 21:9 hero bands on Historic Replicas and Restoration;
+- the unequal For Professionals pair, with the frame sample stretching to the left photo's height on desktop;
+- the text-first Our Approach opening;
+- the two-column landmarks and restoration-or-replication sections;
+- the home "Our approach" text across ten columns;
+- the two equal home detail photographs.
+
+Before-and-after comparisons are in the delivery (not committed). The twelve committed screenshots were recaptured.
+
+### 4. Lighthouse 12.8.2, mobile (production build)
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Weight |
+|---|---|---|---|---|---|---|---|
+| Home | 95 | 100 | 100 | 100 | 2.9 s | 0 | 401 KiB |
+| Historic Replicas | 97 | 100 | 100 | 100 | 2.6 s | 0 | 271 KiB |
+| Window Restoration | 96 | 100 | 100 | 100 | 2.7 s | 0 | 292 KiB |
+| For Professionals | 94 | 100 | 100 | 100 | 2.9 s | 0 | 344 KiB |
+| Our Approach | 94 | 100 | 100 | 100 | 2.5 s | 0 | 269 KiB |
+
+### 5. Not tested here
+- The live preview (warsaw-5ty.pages.dev) could not be opened from this environment, so only local builds were tested.
+- Licensed photo libraries could not be reached.
+- No image generation was available.
 
 ## Round 7 — photography and client presentation (27 Nov 2026)
 
