@@ -1,5 +1,9 @@
 # Photo Plan — Warsaw Windows & Preservation
 
+> **27 Nov 2026:** slot names and the list of photographs in use have changed. The current, authoritative list is `IMAGE_REQUIREMENTS.md` (repository root) and `src/content/image-slots.ts`. This file remains the record of where the client-supplied images came from and the generated-image prompt pack.
+
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 3 November 2026. Inventory of the client-supplied images, where each photograph is used, what was held back and why, the photographs still needed, and a prompt pack for generating conceptual stand-ins.
 
 ## 1. What the client supplied
@@ -69,7 +73,7 @@ Thirteen photographs are used across 16 placements. Two appear twice (`brownston
 ### Priority 2 — to deepen the pages
 
 6. **Restoration process on Warsaw jobs**: a Dutchman repair before and after, epoxy consolidation, raking out and re-bedding putty, restoration glass (its slight waver), restored hardware, a sash being rehung.
-7. **Aurora product photos** (double-hung, tilt-and-turn), only once the relationship is confirmed. The Aurora section keeps its drawing until then.
+7. ~~**Aurora product photos** (double-hung, tilt-and-turn), only once the relationship is confirmed. The Aurora section keeps its drawing until then.~~ Withdrawn 27 Nov 2026: Warsaw no longer works with Aurora; request Oknoplast and Cypress imagery only (`IMAGE_REQUIREMENTS.md`).
 8. **New York context exteriors**: a brownstone row in a historic district, a pre-war apartment façade, a new multifamily building. These can be licensed stock (Adobe Stock, Getty) or a commissioned photographer.
 9. **People**, only if wanted: real staff photographed with consent. No staff, workshop or project images are invented on the site.
 

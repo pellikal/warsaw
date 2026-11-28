@@ -20,10 +20,12 @@ The logo sets the terms: a fine black line illustration of a skyline above a hea
 | `olive` | #343D30 | hero, dark bands, primary buttons, dark plates |
 | `olive-deep` | #2A3227 | primary button hover |
 | `charcoal` | #24231F | all running text and headings, footer |
-| `bronze` | #9C8060 | eyebrow rules, current-page hairline, focus ring, hover underline — never body text |
+| `bronze` | #9C8060 | eyebrow rules, current-page hairline, hover underline — never body text. Since 27 Nov 2026 the focus ring is charcoal on light grounds and ivory on dark grounds, because bronze measured 2.5:1 on limestone |
 | `bronze-text` | #6A533C | bronze at text sizes (eyebrow labels, "awaiting" notes, numerals) |
 | `mute` | #5C574E | secondary text |
 | `on-dark-mute` | #CFC6B4 | secondary text on olive and charcoal |
+| `field` | #857C6E | form control borders (3.68:1 on ivory, meets WCAG 1.4.11) — added 27 Nov 2026 |
+| `error` | #8C3A2E | form error text and borders (6.8:1 on ivory) — added 27 Nov 2026 |
 
 Computed contrast (WCAG): charcoal/ivory 14.1 · charcoal/limestone 10.6 · mute/ivory 6.4 · mute/limestone 4.8 · bronze-text/ivory 6.3 · bronze-text/limestone 4.7 · ivory/olive 10.1 · on-dark-mute/olive 6.7 · bronze/ivory 3.3 (decorative and large text only). All text pairs meet AA; the supplied bronze is kept exactly for rules and accents and is not used for small text.
 

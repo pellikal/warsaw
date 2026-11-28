@@ -1,5 +1,7 @@
 # Competitor and Reference Research
 
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 Stage 1 deliverable, 3 November 2026. Part I is the synthesis; Parts II–III reproduce the full per-site notes (each site under the eight headings the brief requires, with an access log recording exactly which pages were and were not reachable). Nothing was copied from any site; findings are paraphrased.
 
 Method: every URL in the brief was fetched with the session's web tools; where a specific page was refused by the fetch allowlist, accessible subpages of the same site were used and the refusal is recorded. Visual observations for some sites are inferred from markup (theme colours, heading structure, image alt text, platform fingerprints) and are flagged "verify visually" in the notes; the client should expect a visual walkthrough of HM Historical Conservation and Loewen in the Stage 2 review.

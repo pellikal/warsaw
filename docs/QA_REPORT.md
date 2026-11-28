@@ -1,6 +1,119 @@
 # QA Report
 
-Four rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening) and the photography pass (late evening). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Round 6 below tests its removal. Mentions of Aurora in rounds 1–5 are kept as the historical record and no longer describe the site.
+
+Six rounds: the Stage 4 prototype (3 Nov 2026, morning), the Supabase/Cloudflare implementation (afternoon), the premium redesign (evening), the photography pass (late evening), the client-requirements revision (27 Nov 2026), and the manufacturer update (27 Nov 2026, Aurora removed). Everything listed as "ran" was executed in this environment; the integration suite is written and wired into GitHub Actions but **has not run here** because this sandbox has no Docker daemon. Nothing is reported as passed that was not executed.
+
+## Round 6 — manufacturer update: Aurora removed (27 Nov 2026)
+
+Oknoplast and Cypress are now the only manufacturers. Run on `main` after the changes, before committing.
+
+### 1. Static checks and build
+- `tsc --noEmit`, `next lint`: clean. Edge Function check (`npm run check:functions`): all functions pass.
+- Unit tests: **51 passed** (50 before, plus one: both manufacturer lists are exactly "No preference yet", Oknoplast, Cypress, "Undecided between options", and the server schema rejects "Aurora").
+- Test build (`build:test`) and production-configured build (`NEXT_PUBLIC_INDEXING=true`, `NEXT_PUBLIC_SITE_URL=https://warsawwp.com`): both succeed with the same nine routes.
+- `grep -ri aurora out/` on both builds, text and binary files: **0 matches**. Active source (`src/`, `supabase/`, `scripts/`, `public/`): 0 matches. The only remaining code mentions are deliberate test guards in `tests/`.
+- Production build: robots `Allow: /` with the sitemap; the sitemap lists the same nine URLs; canonical, `index, follow` and Open Graph on warsawwp.com; every JSON-LD block parses (Organization on all pages, Service on the three service pages, BreadcrumbList on inner pages).
+
+### 2. End-to-end (Playwright, desktop 1440 + mobile 390) — 139 passed, 13 skipped by design, 0 failed
+New tests (each on desktop and mobile):
+- every public page's full markup (text, alt text, meta tags, JSON-LD, link targets) contains no "aurora"; the footer manufacturer list on every page links to exactly Oknoplast and Cypress; Our Approach lists exactly those two;
+- Modern Windows: H1 and title name Oknoplast, the `#oknoplast` section exists, the main content has no "domestic", "double-hung", "casement", "American style(s)", "both manufacturers" or "smaller contractors", and "Request a commercial quote" still preselects the modern-windows service; the homepage distribution division names Oknoplast and none of the removed offerings.
+
+**Check that the tests can fail:** the two new tests were run against a build of the previous commit (`0f4c978`): both failed, as they should.
+
+Unchanged and passing: inquiry form (validation, service preselection, Formspree payload, success only on confirmed delivery, error and not-connected states), analytics (nothing before consent; `generate_lead`, `phone_click`, `quote_cta_click`), cookie consent, navigation and every internal link, redirects, SEO meta and structured data, image loading and illustrative tags, mobile menu.
+
+### 3. Visual check
+Full-page screenshots of every public page at 390, 768, 1024, 1440 and 1920 px: no horizontal overflow, no broken images. Modern Windows reviewed at 1440 and 390 for balance (Oknoplast section with its six-item list; six-cell project grid; three coordination steps with the CTA; energy section). The homepage keeps two equal divisions, each with six themes and two notes. The twelve committed screenshots in `screenshots/` were replaced, since the footer on every page changed.
+
+### 4. Lighthouse 12.8.2, Modern Windows (test build; SEO 69 = deliberate noindex)
+- Mobile: performance 98, accessibility 100, best practices 100; LCP 2.2 s, CLS 0 (round 5: 96).
+- Desktop: performance 100, accessibility 100, best practices 100; LCP 0.6 s, CLS 0.
+
+### 5. Not run / manual
+- The integration suite (parked upload workflows) still needs Docker and is not run here; its manufacturer option list was updated with the schema.
+
+## Round 5 — client-requirements revision (27 Nov 2026)
+
+Brief of 27 Nov 2026: one Formspree inquiry form, central business information, showroom/resources/uploads off the public site, consented GA4, Privacy and Terms, SEO, Supabase admin review. Checks below were executed in this environment unless marked "not run".
+
+### 1. Static checks and build
+
+| Check | Result |
+|---|---|
+| `tsc --noEmit` | Pass |
+| `next lint` | Pass, no warnings |
+| `npm run test:unit` | 50 passed (28 new for the inquiry form, config and analytics; image slots; routes) |
+| `npm run build:test` | Pass: 9 public routes + sitemap + robots + 404 |
+| Production-configured build (`NEXT_PUBLIC_INDEXING=true`, default domain) | Pass: robots `Allow: /` + sitemap on warsawwp.com; `index, follow`; canonical and og:url on warsawwp.com; preview-only notes hidden; form "not connected"; no banner and no Google requests without a GA id |
+| `npm audit --omit=dev` | 0 vulnerabilities after Next 15.5.29 and a PostCSS override (was 1 moderate, 1 high) |
+| Secret scan | No keys or tokens in the repository or bundle |
+
+### 2. End-to-end (Playwright, desktop 1440 + mobile 390) — 135 passed, 13 skipped by design (desktop-only or mobile-only tests), 0 failed
+
+Suites: smoke (pages, metadata, sitemap, redirects, structured data, forbidden-claims scan, links, navigation), inquiry (preselection, validation, confirmed-success only, error paths, double-submit, keyboard), analytics (consent before load, decline, accept, opt-out flag, GA config, click and lead events once), regressions (one test per QA finding below). Formspree and Google are mocked; nothing leaves the machine.
+
+### 3. Security headers in a browser
+
+The build was served with `public/_headers` applied (a local server that reproduces Cloudflare's `/*` rules). Every page, before and after consent, and a full form submission produced **no CSP violations**, both JSON-LD blocks parsed, and GA4 loaded only after consent. An `eval` violation from zod's capability probe was found and removed (zod runs jitless).
+
+### 4. Lighthouse 12 (preview build; SEO 69 = deliberate noindex)
+
+| Page | Performance | Accessibility | Best practices | LCP |
+|---|---|---|---|---|
+| / mobile | 95, 96, 98 (three runs) | 100 | 100 | 2.9, 2.7, 2.5 s |
+| / desktop | 100 | 100 | 100 | 0.7 s |
+| /contact/ mobile | 96 | 100 | 100 | 2.7 s |
+| /historic-replicas/ mobile | 96 | 100 | 100 | 2.8 s |
+
+Defect found and fixed: the consent banner rendered after hydration and became a late LCP element (home mobile 92, 3.3 s). It is now in the static HTML and hidden pre-paint for returning visitors.
+
+### 5. Independent reviews (separate agents, not shown the implementation notes)
+
+- **Brief compliance:** no hard violations; 12 smaller findings, all fixed (Aurora parity, "Long Island", Privacy/analytics consistency, unconfirmed promises, preview-only image notes, internal files published, double robots tag on 404, stale progress file).
+- **QA (hands-on, Playwright at 320/390/768/1024/1440):** no critical defects. Six major and fourteen minor findings, all fixed except one minor (below), each covered by `tests/e2e/regressions.spec.ts`:
+  - **Major (all fixed):**
+    - a submission before scripts loaded did a GET with personal data in the URL; it now POSTs to Formspree;
+    - the cookie banner covered the open mobile menu;
+    - the success text read "inquiry inquiry";
+    - focus escaped the mobile menu;
+    - widening the window with the menu open left the page scroll-locked;
+    - field borders were 1.6:1 with no focus outline.
+  - **Minor (fixed):**
+    - the bronze focus ring was 2.5:1 on limestone;
+    - an anchor landed under the sticky header;
+    - the banner covered the footer;
+    - the Expertise menu closed on hover-then-click;
+    - tapping the current page left the menu open;
+    - banner focus fell to the page body after a choice;
+    - accept, decline, accept left analytics off;
+    - there was no way to send a second inquiry;
+    - a hung request had no timeout;
+    - each field error was announced separately;
+    - pages downloaded other pages' hero photos;
+    - footer links were small tap targets;
+    - copy was ambiguous in one place, with mixed UK/US spelling;
+    - the logo was clipped, drawing captions were crossed by lines, and the Expertise panel overlapped the logo at 1024.
+  - **Accepted:** on phones the homepage photos appear above the headline but follow it in the page code, so keyboard order differs from visual order there. Changing it would push the photos below the fold on phones or reorder the desktop layout.
+
+### 6. Supabase proposed migration
+
+Applied to an in-memory Postgres (PGlite 0.2.17) with stand-ins for Supabase's `auth` and `storage` schemas. Applies cleanly. RLS checks:
+- anon reads published only, and its write is denied;
+- a non-admin update changes zero rows;
+- an admin reads drafts and writes, with `updated_by` recorded;
+- self-promotion to admin is denied;
+- publishing an unapproved photo is rejected.
+
+Not run against a real Supabase project (none exists, by instruction).
+
+### 7. Not run / needs manual verification
+
+- Real devices: iPhone Safari, Android Chrome (Chromium emulation only here).
+- Live Formspree delivery (no account/endpoint yet), live GA4 Realtime (no property yet).
+- Headers and redirects on Cloudflare itself (a local reproduction was used).
+- The Docker-based integration suite for the parked upload workflow (now manual-only; it targets parked pages).
 
 ## Round 4 — photography (3 Nov 2026, late evening)
 

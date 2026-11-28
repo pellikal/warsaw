@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, inquirySchema, summarize } from "@shared/schemas.ts";
+import { MANUFACTURERS, fieldErrors, inquirySchema, summarize } from "@shared/schemas.ts";
+import { manufacturers as parkedManufacturers } from "@/future/lib/inquiry";
 
 const base = {
   name: "Test Architect",
@@ -15,6 +16,17 @@ const base = {
 };
 
 describe("inquiry schemas", () => {
+  it("offers only Oknoplast and Cypress as manufacturers (client update of 27 Nov 2026)", () => {
+    const named = ["No preference yet", "Oknoplast", "Cypress", "Undecided between options"];
+    expect([...MANUFACTURERS]).toEqual(named);
+    expect([...parkedManufacturers]).toEqual(named);
+    const modern = { ...base, type: "modern_windows", projectAddress: "100 Example Street, Brooklyn", projectType: "New multifamily building", windowQuantity: "240", projectStage: "Design development", timeframe: "6 to 12 months" };
+    expect(inquirySchema.safeParse({ ...modern, preferredManufacturer: "Oknoplast" }).success).toBe(true);
+    const removed = inquirySchema.safeParse({ ...modern, preferredManufacturer: "Aurora" });
+    expect(removed.success).toBe(false);
+    expect(removed.error?.issues.map((i) => i.path.join("."))).toEqual(["preferredManufacturer"]);
+  });
+
   it("accepts a complete modern windows inquiry and normalises the email", () => {
     const r = inquirySchema.safeParse({
       ...base,

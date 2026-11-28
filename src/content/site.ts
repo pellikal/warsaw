@@ -1,49 +1,74 @@
 /**
- * Site content model.
+ * Site content model — the one place to change business information.
  *
- * Everything an editor is likely to change lives here (or in the sibling files)
- * as plain typed data, so copy, partners, territories and showroom status can be
- * updated without touching components. If a CMS is adopted later, these types
- * become the content schema (see docs/IMPLEMENTATION_PLAN.md).
+ * Everything an editor is likely to change lives here as plain typed data, so phone,
+ * hours, service areas, navigation and manufacturer wording can be updated without
+ * touching components. If the Supabase admin is adopted later, `business` maps to the
+ * `site_settings` table in supabase/proposed/ (see docs/SUPABASE_ADMIN_REVIEW.md).
  *
- * Fields marked `verify` are claims that must be confirmed with the client or a
- * manufacturer before launch. They are listed in docs/CLIENT_QUESTIONS.md.
+ * Source of truth for business facts: the client brief of 27 Nov 2026 (§2).
+ * Nothing here is invented: unconfirmed details are null and are not displayed.
  */
+import { publicConfig } from "@/lib/config";
+
+export const business = {
+  name: "Warsaw Windows & Preservation",
+  phone: {
+    display: "516-661-0183",
+    href: "tel:+15166610183",
+    /** E.164 form for structured data. */
+    e164: "+1-516-661-0183",
+  },
+  /** As supplied. Days of the week have not been given, so none are shown or encoded. */
+  hours: "8 AM–6 PM",
+  /** Pending final confirmation (brief §2). Not displayed anywhere while null. */
+  email: null as string | null,
+  // Address: not displayed (brief §2). Showroom: not announced (brief §2).
+  serviceAreas: [
+    "New York City",
+    "Manhattan",
+    "Queens",
+    "Brooklyn",
+    "Bronx",
+    "Staten Island",
+    "Nassau County",
+    "Suffolk County",
+    "New Jersey",
+    "Pennsylvania",
+    "Connecticut",
+  ],
+} as const;
 
 export const site = {
-  name: "Warsaw Windows & Preservation",
+  name: business.name,
   shortName: "Warsaw Windows",
-  tagline: "Architectural windows and historic preservation, New York",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.warsawwindows.com").replace(/\/+$/, ""),
+  tagline: "Architectural window distribution and historic window preservation, New York",
+  url: publicConfig.siteUrl,
   /** Indexing is opt-in so preview deployments are never treated as the production site. */
   indexable: process.env.NEXT_PUBLIC_INDEXING === "true",
-  // Contact details: pull from the live site before launch (see docs/CLIENT_QUESTIONS.md).
-  contact: {
-    phone: "", // verify — not yet confirmed
-    email: "", // verify — not yet confirmed
-    serviceAreaSummary: "New York City and the Northeast",
-  },
-  showroom: {
-    status: "coming-soon" as const,
-    neighborhood: "Ridgewood, Queens",
-    // The client anticipates roughly six months out; do not publish a date.
-    note: "A showroom in Ridgewood, Queens is in preparation and is not yet open. We will share an opening date once it is confirmed.",
-  },
 } as const;
+
+/** Kept for existing imports: the service areas, in the order the client listed them. */
+export const territories: readonly string[] = business.serviceAreas;
+
+/** Service areas as a readable sentence: "New York City, Manhattan, … and Connecticut". */
+export function serviceAreaSentence() {
+  const a = [...business.serviceAreas];
+  return `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
+}
 
 export type NavItem = { label: string; href: string; description?: string };
 
-/** The Expertise menu: the three divisions, in the order the homepage introduces them. */
+/** The Expertise menu: the three services, in the order the homepage introduces them. */
 export const expertiseNav: NavItem[] = [
-  { label: "Modern windows", href: "/modern-windows/", description: "Oknoplast and Aurora systems for new buildings and large renovations." },
-  { label: "Historic replicas", href: "/historic-replicas/", description: "Full-frame replicas with Cypress for landmark and period buildings." },
-  { label: "Window restoration", href: "/window-restoration/", description: "Repair of original sash: Dutchman, epoxy, glazing, hardware." },
+  { label: "Modern windows", href: "/modern-windows/", description: "Oknoplast European windows for commercial and multifamily projects." },
+  { label: "Historic window replicas", href: "/historic-replicas/", description: "Wood window replicas with Cypress for historic and landmark buildings." },
+  { label: "Historic window restoration", href: "/window-restoration/", description: "Repair of original wood windows: sash, frames, sills and joinery." },
 ];
 
+/** Quieter row beneath the three services in the Expertise menu. */
 export const expertiseSecondary: NavItem[] = [
-  { label: "Restoration or replica?", href: "/historic-replicas/#decision" },
-  { label: "Resources", href: "/resources/" },
-  { label: "Showroom", href: "/showroom/" },
+  { label: "Restoration or replication? Request an assessment", href: "/window-restoration/#restore-or-replicate" },
 ];
 
 export const primaryNav: NavItem[] = [
@@ -52,114 +77,54 @@ export const primaryNav: NavItem[] = [
   { label: "Contact", href: "/contact/" },
 ];
 
-export const navCta: NavItem = { label: "Upload window schedule", href: "/request-a-quote/modern-windows/" };
+export const navCta: NavItem = { label: "Request a quote", href: "/contact/#inquiry" };
 
 export const footerNav: { heading: string; items: NavItem[] }[] = [
   {
     heading: "Expertise",
-    items: [...expertiseNav, { label: "Resources", href: "/resources/" }],
+    items: expertiseNav.map(({ label, href }) => ({ label, href })),
   },
   {
     heading: "Company",
     items: [
       { label: "Our approach", href: "/our-approach/" },
       { label: "For professionals", href: "/for-professionals/" },
-      { label: "Showroom", href: "/showroom/" },
       { label: "Contact", href: "/contact/" },
     ],
   },
-  {
-    heading: "Start a project",
-    items: [
-      { label: "Upload a window schedule", href: "/request-a-quote/modern-windows/" },
-      { label: "Discuss a historic replica", href: "/request-a-quote/historic-replicas/" },
-      { label: "Request a restoration assessment", href: "/request-a-quote/restoration/" },
-      { label: "Privacy", href: "/privacy/" },
-    ],
-  },
 ];
 
-/** The three service divisions. */
-export type Service = {
-  slug: string;
-  name: string;
-  summary: string;
-  audience: string;
-  cta: { label: string; href: string };
-};
-
-export const services: Service[] = [
-  {
-    slug: "modern-windows",
-    name: "Modern architectural windows",
-    summary:
-      "European tilt-and-turn, fixed and lift-slide systems from Oknoplast, with a domestic option from Aurora. Double and triple glazing, specified to the project.",
-    audience: "Developers, general contractors and architects planning multifamily and commercial projects.",
-    cta: { label: "Upload your window schedule", href: "/request-a-quote/modern-windows/" },
-  },
-  {
-    slug: "historic-replicas",
-    name: "Historic full-frame replicas",
-    summary:
-      "Custom wood windows made to match original profiles, sightlines and operation, fabricated with Cypress Windows & Doors for landmark and historic buildings.",
-    audience: "Preservation architects, landmark building owners and consultants.",
-    cta: { label: "Discuss a historic replication project", href: "/request-a-quote/historic-replicas/" },
-  },
-  {
-    slug: "window-restoration",
-    name: "Restoration of existing windows",
-    summary:
-      "Repair and rehabilitation of original sash and frames: Dutchman repairs, epoxy stabilization, glazing putty, hardware and weatherstripping. Replacement only where repair is no longer practical.",
-    audience: "Owners of historic houses and landmark buildings who want to keep original material.",
-    cta: { label: "Request a restoration assessment", href: "/request-a-quote/restoration/" },
-  },
+export const legalNav: NavItem[] = [
+  { label: "Privacy policy", href: "/privacy/" },
+  { label: "Terms of use", href: "/terms/" },
 ];
 
-/** Manufacturer relationships. Role text is written to be accurate before verification. */
+/**
+ * Manufacturers: Oknoplast (architectural window distribution) and Cypress (historic window
+ * preservation) are the only manufacturers (client update of 27 Nov 2026; see WARSAW_PROGRESS.md).
+ * Do not add another manufacturer without the client's written confirmation. `role` is public
+ * wording; `verify` holds internal notes that are never rendered. No specifications, lead times,
+ * pricing or certifications.
+ */
 export type Partner = {
   name: string;
   role: string;
-  origin: string;
-  url: string;
+  /** Manufacturer website. Omitted until the correct company is confirmed. */
+  url?: string;
   verify?: string;
 };
 
 export const partners: Partner[] = [
   {
     name: "Oknoplast",
-    role: "European window and door systems",
-    origin: "Manufactured in Poland",
+    role: "A premium European window manufacturer: tilt-and-turn and architectural window systems for developers, builders and large commercial projects.",
     url: "https://oknoplast.us/",
-    verify:
-      "Warsaw does not appear in Oknoplast USA's public dealer locator. Obtain written confirmation of authorized-dealer status and the product lines Warsaw may sell. Oknoplast's site says factories are in Poland and Spain.",
+    verify: "Obtain written confirmation of the dealer/distribution relationship and permission to use Oknoplast photography and logos.",
   },
   {
-    name: "Aurora Doors & Windows",
-    role: "uPVC windows and doors fabricated in the United States",
-    origin: "Fabricated in Illinois",
-    url: "https://auroradoorsandwindows.com/",
-    verify:
-      "Aurora's site states factory-direct sales in Illinois with no dealer program and no out-of-state shipping. Confirm the relationship (and that this is the right Aurora) before publishing.",
-  },
-  {
-    name: "Cypress Windows & Doors",
-    role: "Custom architectural wood windows and historic replicas",
-    origin: "Made to order in the United States",
+    name: "Cypress",
+    role: "A premium manufacturer of historic wood windows and replicas for preservation projects, working in collaboration with architects.",
     url: "https://www.cypresswd.com/",
     verify: "Confirm partnership wording and whether Warsaw may use Cypress photography.",
   },
-];
-
-/** Service territories, listed plainly. Local pages are only published where content is genuinely distinct. */
-export const territories: string[] = [
-  "Manhattan",
-  "Brooklyn",
-  "Queens",
-  "The Bronx",
-  "Staten Island",
-  "Long Island",
-  "Westchester and the Hudson Valley",
-  "New Jersey",
-  "Connecticut",
-  "Pennsylvania",
 ];

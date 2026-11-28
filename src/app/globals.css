@@ -47,9 +47,25 @@
     color: #f5f2eb;
   }
 
+  /* Focus ring: charcoal on light grounds (14:1 on ivory, 10.6:1 on limestone), ivory on the
+     dark olive and charcoal grounds (10:1 and 14:1). Bronze alone fell to 2.5:1 on limestone. */
   :focus-visible {
-    outline: 2px solid #9c8060;
+    outline: 2px solid #24231f;
     outline-offset: 3px;
+  }
+  .bg-olive :focus-visible,
+  .bg-charcoal :focus-visible {
+    outline-color: #f5f2eb;
+  }
+
+  /* In-page anchors land below the sticky header. */
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  /* While the consent banner is open, keep the footer's last row clear of it. */
+  html[data-consent-open] body {
+    padding-bottom: var(--consent-height, 0px);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -116,14 +132,37 @@
     @apply mb-1.5 block text-sm font-medium text-charcoal;
   }
   .field-input {
-    @apply w-full border border-limestone-deep bg-ivory px-3.5 py-3 text-base text-charcoal placeholder:text-mute/70 focus:border-olive focus:outline-none;
+    @apply w-full border border-field bg-ivory px-3.5 py-3 text-base text-charcoal placeholder:text-mute/70 focus:border-olive focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-olive;
     min-height: 3rem;
   }
   .field-hint {
     @apply mt-1.5 text-xs text-mute;
   }
   .field-error {
-    @apply mt-1.5 text-xs text-[#8C3A2E];
+    @apply mt-1.5 text-xs text-error;
+  }
+
+  /* Consent banner already answered: hidden before first paint (see ConsentBootScript). */
+  html[data-consent] [data-consent-banner] {
+    display: none;
+  }
+
+  /* Long-form legal text (Privacy, Terms): headings and lists inside a single prose column. */
+  .legal-prose {
+    @apply font-sans text-body;
+  }
+  .legal-prose h2 {
+    @apply mt-12 font-serif text-2xl text-charcoal lg:text-3xl;
+  }
+  .legal-prose p,
+  .legal-prose ul {
+    @apply mt-4;
+  }
+  .legal-prose ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .legal-prose code {
+    @apply bg-limestone/50 px-1 text-sm;
   }
 
   .hairline-t {

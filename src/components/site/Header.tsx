@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 import { NavLink } from "./NavLink";
 import { ExpertiseMenu } from "./ExpertiseMenu";
-import { expertiseNav, navCta, primaryNav } from "@/content/site";
+import { business, expertiseNav, navCta, primaryNav } from "@/content/site";
 
 /**
  * Slim top navigation. Ivory bar with a hairline; the approved mark at its natural
@@ -32,8 +32,9 @@ export function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-[var(--header-height)] w-full max-w-site items-center justify-between px-gutter transition-[height] duration-300 ease-editorial">
-        <div className="shrink-0">
-          <Logo priority className={`transition-[width] duration-300 ease-editorial ${compact ? "w-[150px] lg:w-[150px]" : "w-[150px] lg:w-[180px]"}`} />
+        {/* flex, so the inline logo link has no text-descender gap and centres in the bar */}
+        <div className="flex shrink-0 items-center">
+          <Logo priority className={`transition-[width] duration-300 ease-editorial ${compact ? "w-[150px] lg:w-[132px]" : "w-[150px] lg:w-[172px]"}`} />
         </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -47,7 +48,11 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link href={navCta.href} className="btn-secondary !min-h-0 !py-2.5">
+          <a href={business.phone.href} className="hidden whitespace-nowrap font-sans text-sm text-charcoal hover:text-olive xl:inline" data-track-label="header">
+            <span className="sr-only">Call </span>
+            {business.phone.display}
+          </a>
+          <Link href={navCta.href} className="btn-secondary !min-h-0 whitespace-nowrap !py-2.5" data-track="quote_cta" data-track-label="header">
             {navCta.label}
           </Link>
         </nav>

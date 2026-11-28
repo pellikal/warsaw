@@ -1,5 +1,7 @@
 # Sitemap, Page Sections, User Journeys and Conversion Flows
 
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 Stage 3 deliverable (preliminary). Routes marked ● exist in the prototype; ○ are planned for Stage 5.
 
 ## 1. Site hierarchy
@@ -8,10 +10,10 @@ Stage 3 deliverable (preliminary). Routes marked ● exist in the prototype; ○
 /                                   ● Home
 /modern-windows                     ● Modern architectural windows
     #oknoplast                      ● Oknoplast section
-    #aurora                         ● Aurora section
+    #aurora                         ✕ Aurora section (removed 27 Nov 2026)
     /modern-windows/oknoplast       ○ Product lines, finishes, glazing, downloads (after authorisation)
-    /modern-windows/aurora          ○ Product lines, NFRC data, downloads (after confirmation)
-    /modern-windows/compare         ○ Fit, timing, configuration and procurement comparison
+    /modern-windows/aurora          ✕ Withdrawn 27 Nov 2026 (no longer a partner)
+    /modern-windows/compare         ✕ Withdrawn 27 Nov 2026 (one modern-window manufacturer)
 /historic-replicas                  ● Historic full-frame replicas (Cypress)
     #lpc                            ● Working with the LPC
     #inquire                        ● CTA

@@ -31,6 +31,10 @@ const config: Config = {
         rule: "#DCD3C4",
         "on-dark": "#F5F2EB",
         "on-dark-mute": "#CFC6B4",
+        // Form errors: 6.9:1 on ivory (AA). Used for messages and invalid-field borders only.
+        error: "#8C3A2E",
+        // Form control borders: 3.68:1 on ivory (WCAG 1.4.11 needs 3:1 for control boundaries).
+        field: "#857C6E",
       },
       fontFamily: {
         display: ["var(--font-playfair)", "Georgia", "'Times New Roman'", "serif"],

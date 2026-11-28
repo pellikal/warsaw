@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { organizationJsonLd } from "@/lib/seo";
+import { ConsentBootScript, ConsentManager } from "@/components/site/ConsentManager";
+import { publicConfig } from "@/lib/config";
+import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -28,12 +30,13 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Pages set their own title and description through pageMetadata() in src/lib/seo.tsx.
   title: {
-    default: `${site.name} — Architectural Windows and Historic Preservation, New York`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | Architectural & Historic Windows, NYC`,
+    template: `%s | ${site.name}`,
   },
   description:
-    "European and American architectural window systems for developers and architects, custom historic replicas, and restoration of original windows for landmark buildings in New York City and the Northeast.",
+    "Architectural window distribution and historic window preservation in New York: European window systems, historic wood window replicas and restoration.",
   applicationName: site.name,
   openGraph: {
     type: "website",
@@ -42,6 +45,8 @@ export const metadata: Metadata = {
     images: [{ url: "/brand/og-default.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: { card: "summary_large_image" },
+  // Search Console HTML-tag verification, only when a token is configured (none is invented).
+  ...(publicConfig.googleSiteVerification ? { verification: { google: publicConfig.googleSiteVerification } } : {}),
   // Preview deployments are never indexed; production opts in with NEXT_PUBLIC_INDEXING=true.
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
@@ -61,10 +66,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <ConsentBootScript />
+      </head>
       <body className="flex min-h-screen flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
+        <JsonLd data={organizationJsonLd()} />
         <Header />
+        {/* Early in the DOM so keyboard and screen-reader users reach it before the page content. */}
+        <ConsentManager />
         <main id="main" className="flex-1">
           {children}
         </main>

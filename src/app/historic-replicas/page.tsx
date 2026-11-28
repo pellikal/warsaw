@@ -1,169 +1,179 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { inquiryHref } from "@/lib/inquiry-services";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
-import { MeetingRailSection } from "@/components/art/drawings";
-import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
+import { Diptych } from "@/components/art/Diptych";
+import { MeetingRailSection, SashElevation } from "@/components/art/drawings";
+import { DevelopmentNotice, PageIntro } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
+import { business } from "@/content/site";
+import { JsonLd, breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Historic Window Replicas — Custom Wood Windows for Landmark Buildings",
-  description:
-    "Custom full-frame historic replica wood windows, made with Cypress Windows & Doors to match original profiles, sightlines and operation for landmark and period buildings in New York. Includes a restoration-versus-replica guide.",
-  alternates: { canonical: "/historic-replicas/" },
-};
+const DESCRIPTION =
+  "Historic wood window replicas for landmark and preservation-sensitive buildings in New York, made with Cypress, a premium historic wood window manufacturer.";
 
-/** Restoration-versus-replica decision matrix. Plain criteria, no scores. */
-const matrix: { question: string; restoration: string; replica: string }[] = [
-  {
-    question: "Condition of the timber",
-    restoration: "Sound or locally decayed: Dutchman repairs and consolidation return it to service.",
-    replica: "Decay through the joints, stiles or frame, beyond what repair can hold.",
-  },
-  {
-    question: "What survives of the original",
-    restoration: "Original sash, glass and hardware largely present: the material itself is the value.",
-    replica: "Earlier replacements of the wrong profile, or openings with nothing original left to keep.",
-  },
-  {
-    question: "Landmarks Preservation Commission",
-    restoration: "In-kind repair and maintenance generally need no permit. Reglazing, weatherstripping, hardware, Dutchman repairs, same-colour repainting.",
-    replica: "Replacing a sash or a unit needs a permit even when it matches. Approval is project-specific and reviewed against the building's historic windows.",
-  },
-  {
-    question: "Thermal and acoustic performance",
-    restoration: "Weatherstripping and sound glazing recover most of the gap; interior storms close more where targets are strict.",
-    replica: "Insulated glazing within the historic sightlines, where the profile can carry it; performance figures per unit on request.",
-  },
-  {
-    question: "Cost and time",
-    restoration: "Usually the lower cost per opening; scheduled around occupancy; work can proceed in phases.",
-    replica: "Fabrication lead time plus approvals; higher cost per opening; one visit to install.",
-  },
-  {
-    question: "Our recommendation",
-    restoration: "Our default wherever it is practical. We say so even when a replacement would be the larger order.",
-    replica: "When repair is no longer practical, or when the existing windows are not the historic ones.",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/historic-replicas/",
+  title: "Historic Wood Window Replicas, NYC",
+  description: DESCRIPTION,
+});
+
+/** Cypress positioning, as given in brief §6. No specifications, species claims beyond the brief, or approvals. */
+const cypressFocus = [
+  "Historic window replicas",
+  "Historic wood windows",
+  "Preservation projects",
+  "Mahogany wood windows",
+  "Collaboration with architects",
+  "Historic architectural detailing",
+  "Configurations that respect the original architecture",
+];
+
+/** What a replication survey records. Describes documentation, not product capabilities. */
+const surveyed = [
+  "Muntin profiles and divided-light patterns",
+  "Proportions of sash, rails and stiles",
+  "How the window operates",
+  "Exterior casing and trim",
+  "Arched, segmental and special shapes",
+  "Paint color and finish",
 ];
 
 export default function HistoricReplicasPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd({ name: "Historic wood window replicas", serviceType: "Historic window replication", description: DESCRIPTION, path: "/historic-replicas/" }),
+          breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Historic Window Replicas", path: "/historic-replicas/" }]),
+        ]}
+      />
       <PageIntro
-        eyebrow="Historic replicas"
-        title="Made to the building, not to a catalogue."
-        standfirst="When an original window is beyond repair, a replica made to the building's own profiles, sightlines and operation keeps the façade whole. We fabricate custom wood windows with Cypress Windows & Doors and work alongside preservation architects on landmark submissions."
-        audience="For preservation architects, landmark and historic building owners, and preservation consultants."
-        plate={<ArchImage name="historic-brownstone" photo="brownstone-facade" className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" sizes="100vw" priority focal="60% 45%" />}
+        eyebrow="Historic window preservation"
+        title="Historic wood window replicas for landmark and historic buildings."
+        standfirst="Where original windows cannot be kept, a replica detailed to the building’s own profiles, sightlines and operation keeps the façade whole. We work with Cypress, a premium manufacturer of historic wood windows, and with the architects and preservation professionals on each project."
+        audience="For historic property owners, landmark building owners, preservation architects and consultants."
+        plate={
+          <Diptych>
+            <ArchImage name="historic-replicas-hero" photo="brownstone-facade" className="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" priority focal="100% 45%" />
+            <ConceptPlate caption="six-over-six double-hung sash in a masonry opening, elevation" tone="olive" className="aspect-[3/2]">
+              <SashElevation />
+            </ConceptPlate>
+          </Diptych>
+        }
       />
       <DevelopmentNotice>
-        Images on this page are illustrative, not Cypress products or Warsaw projects. Cypress fabrication details, wood species, glazing
-        options and product photographs are published once partnership wording and photography rights are confirmed.
+        The photograph on this page is illustrative and does not show a Cypress product or a Warsaw project. Cypress product details and
+        photographs are added once partnership wording and photography rights are confirmed.
       </DevelopmentNotice>
 
-      {/* Compatibility */}
-      <section aria-labelledby="compat-heading" className="py-band">
+      {/* Cypress */}
+      <section id="cypress" aria-labelledby="cypress-heading" className="py-band">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">Premium historic wood windows</p>
+              <h2 id="cypress-heading" className="mt-5 text-3xl lg:text-4xl">
+                Cypress historic wood windows
+              </h2>
+              <p className="mt-6 max-w-prose font-sans text-body">
+                Cypress is a premium manufacturer of historic wood windows, including mahogany wood windows, focused on replicas for preservation
+                projects. Its windows are developed in collaboration with architects, with the historic architectural detailing and window
+                configurations that respect the original character of the building.
+              </p>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <h3 className="font-sans text-xs font-medium uppercase tracking-label text-bronze-text">Focused on</h3>
+              <ul className="mt-3 divide-y divide-limestone border-y border-limestone">
+                {cypressFocus.map((f) => (
+                  <li key={f} className="py-2.5 font-sans text-sm text-charcoal">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* How a replica is detailed */}
+      <section aria-labelledby="compat-heading" className="bg-limestone py-band">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-6">
               <h2 id="compat-heading" className="text-3xl lg:text-4xl">
-                Architectural compatibility, profile by profile.
+                Replicating historic windows, detail by detail.
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
-                A faithful replica begins with measurement and documentation of what exists: the muntin profile, the depth of the sash, the
-                proportion of rail to stile, the glazing rebate, the hardware, the way the window meets the masonry. From that record the new
-                window is drawn, then built in premium timber with traditional joinery, finished to match, and glazed to the performance the
-                project needs while keeping the historic sightlines.
+                A faithful replica begins with a record of what exists: the muntin profile, the depth of the sash, the proportion of rail to stile,
+                the hardware, and the way the window meets the masonry. From that record the new window is detailed with the manufacturer and the
+                project architect, so that it reads as the original did from the street.
               </p>
               <p className="mt-4 max-w-prose font-sans text-body">
-                Full-frame replacement removes the old frame entirely and sets a new one that reproduces the original, which is usually what
-                a landmark review expects when a window cannot be saved. Sash-only replacement, where the frame is sound, is sometimes the
-                lighter and better answer; we say which applies.
+                Depending on the condition of the frame and the requirements of the project, a replica may replace the whole window or the sash
+                alone. Which applies is part of the assessment.
               </p>
-              <ul className="mt-8 grid gap-x-8 gap-y-3 font-sans text-sm text-body sm:grid-cols-2">
-                <li className="border-t border-limestone pt-3">Muntin profiles and true or simulated divided lights</li>
-                <li className="border-t border-limestone pt-3">Weights-and-chains or spring balance operation</li>
-                <li className="border-t border-limestone pt-3">Sash horns, ogee and lamb&rsquo;s-tongue details</li>
-                <li className="border-t border-limestone pt-3">Brickmould, subsill and exterior casing to match</li>
-                <li className="border-t border-limestone pt-3">Arched, segmental and special shapes</li>
-                <li className="border-t border-limestone pt-3">Paint or stain finish to a matched colour</li>
-              </ul>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
-              <ArchImage name="window-profile-detail" photo="wood-corner-sample" className="aspect-[4/5]" sizes="(min-width: 1024px) 36vw, 100vw" />
-              <p className="mt-3 font-sans text-sm text-mute">A corner sample: frame and sash profile, glazing rebate and hinge, the record a replica is built from.</p>
+              <h3 className="font-sans text-xs font-medium uppercase tracking-label text-bronze-text">What the survey records</h3>
+              <ul className="mt-3 divide-y divide-limestone-deep border-y border-limestone-deep">
+                {surveyed.map((s) => (
+                  <li key={s} className="py-2.5 font-sans text-sm text-charcoal">
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Decision matrix */}
-      <section id="decision" aria-labelledby="decision-heading" className="bg-limestone py-band">
+      {/* Restoration or replication */}
+      <section id="restore-or-replicate" aria-labelledby="choice-heading" className="py-band">
         <Container>
-          <SectionHead
-            id="decision-heading"
-            eyebrow="A guide"
-            title="Restoration or replica?"
-            lede="Six questions we ask on every historic building. Where restoration is practical, it is our recommendation, because the original material cannot be put back once it is gone."
-          />
-          <div className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse font-sans text-sm">
-              <thead>
-                <tr className="text-left">
-                  <th scope="col" className="w-[22%] border-b border-limestone-deep py-3 pr-6 align-bottom font-medium text-mute">
-                    Question
-                  </th>
-                  <th scope="col" className="w-[39%] border-b border-limestone-deep py-3 pr-6 align-bottom font-display text-xl font-normal text-charcoal">
-                    Restoration
-                  </th>
-                  <th scope="col" className="w-[39%] border-b border-limestone-deep py-3 align-bottom font-display text-xl font-normal text-charcoal">
-                    Full-frame replica
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {matrix.map((row) => (
-                  <tr key={row.question} className="align-top">
-                    <th scope="row" className="border-b border-limestone-deep py-4 pr-6 text-left font-medium text-charcoal">
-                      {row.question}
-                    </th>
-                    <td className="border-b border-limestone-deep py-4 pr-6 text-body">{row.restoration}</td>
-                    <td className="border-b border-limestone-deep py-4 text-body">{row.replica}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <h2 id="choice-heading" className="text-3xl lg:text-4xl">
+                Restoration or replication?
+              </h2>
+              <p className="mt-6 max-w-prose font-sans text-body">
+                Not every historic window needs replacing. Restoration and replication are different options, and the right one depends on the
+                condition of the windows, the architectural requirements of the building and the circumstances of the project. That judgment is
+                made on site, by looking closely at the windows themselves — so we start with a professional assessment, not a checklist.
+              </p>
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <Link href={inquiryHref("window-restoration")} className="btn-secondary" data-track="quote_cta" data-track-label="historic-replicas-assessment">
+                  Request an assessment
+                </Link>
+                <Link href="/window-restoration/" className="link-rule font-sans text-sm">
+                  Historic window restoration
+                </Link>
+              </div>
+            </div>
           </div>
-          <p className="mt-6 max-w-prose font-sans text-sm text-mute">
-            Permit guidance summarises the Landmarks Preservation Commission&rsquo;s published rules and fact sheets; it is general information,
-            not a determination for a specific building.
-          </p>
         </Container>
       </section>
 
       {/* LPC */}
-      <section id="lpc" aria-labelledby="lpc-heading" className="py-band">
+      <section id="lpc" aria-labelledby="lpc-heading" className="border-t border-limestone py-band">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <h2 id="lpc-heading" className="text-3xl lg:text-4xl">
-                Working with the Landmarks Preservation Commission.
+                Landmark windows and the Landmarks Preservation Commission.
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
-                Window replacement on a designated New York City landmark or in a historic district requires a permit from the Landmarks
-                Preservation Commission before work begins. Approval is project-specific: the Commission reviews the proposed window against
-                the building&rsquo;s historic windows, not against a manufacturer&rsquo;s product line, so no window is &ldquo;LPC
-                approved&rdquo; in general. Most applications are decided at staff level; work that does not meet the published rules goes to a
-                public hearing.
+                Window work on a designated New York City landmark or in a historic district may need a permit from the Landmarks Preservation
+                Commission before it begins. What is required depends on the building and the work, and each application is decided by the
+                Commission for that project: no window is approved in general, and no supplier can guarantee an approval.
               </p>
               <p className="mt-4 max-w-prose font-sans text-body">
-                Preservation architects and consultants prepare these submissions. We provide the drawings, samples and documentation they
-                need and build to what is approved. We are developing relationships with preservation architects across the city and are glad
-                to introduce owners to them.
+                Preservation architects and consultants usually prepare these applications. We work with them and provide the product information
+                they need.
               </p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <ConceptPlate caption="section through the meeting rails of a double-hung sash" tone="olive" className="aspect-square">
+              <ConceptPlate caption="section through the meeting rails of a double-hung sash" tone="limestone" className="aspect-square">
                 <MeetingRailSection />
               </ConceptPlate>
             </div>
@@ -172,22 +182,25 @@ export default function HistoricReplicasPage() {
       </section>
 
       {/* CTA */}
-      <section id="inquire" aria-labelledby="inquire-heading" className="bg-olive py-band-sm text-ivory">
+      <section id="inquire" aria-labelledby="inquire-heading" className="bg-olive py-band-sm text-ivory" data-section="historic-replicas">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <h2 id="inquire-heading" className="text-3xl text-ivory lg:text-4xl">
-                Discuss a historic replication project.
+                Discuss a historic window replication project.
               </h2>
               <p className="mt-4 max-w-prose font-sans text-on-dark-mute">
-                Tell us the building, its designation if known, roughly how many windows are involved, who the architect is, and the condition
-                of what is there now. Photographs and any drawings help.
+                Tell us about the building, its landmark status if you know it, roughly how many windows are involved and who the architect is. If you
+                have drawings or photographs, mention them and we will arrange how to receive them.
               </p>
             </div>
-            <div className="flex lg:col-span-4 lg:justify-end">
-              <Link href="/request-a-quote/historic-replicas/" className="btn-on-dark-solid">
+            <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
+              <Link href={inquiryHref("historic-replicas")} className="btn-on-dark-solid" data-track="quote_cta" data-track-label="historic-replicas">
                 Request a consultation
               </Link>
+              <a href={business.phone.href} className="link-on-dark font-sans text-sm" data-track-label="historic-replicas">
+                Call {business.phone.display}
+              </a>
             </div>
           </div>
         </Container>

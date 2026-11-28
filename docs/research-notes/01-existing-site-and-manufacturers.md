@@ -1,5 +1,7 @@
 # Research Notes 01: Existing Site and Manufacturer Partners
 
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 **Project:** Warsaw Windows & Preservation website redesign (NYC architectural window distributor + historic window restoration)
 **Date researched:** 2026-11-03
 **Method:** Live page fetches (WebFetch) plus WebSearch to discover subpages. Every page listed below was actually retrieved unless marked **ACCESS FAILED**. Copy is paraphrased; only short phrases are quoted.

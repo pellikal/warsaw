@@ -32,7 +32,7 @@ export const PROJECT_STAGES = [
 
 export const TIMEFRAMES = ["Within 3 months", "3 to 6 months", "6 to 12 months", "More than 12 months", "Not yet known"] as const;
 
-export const MANUFACTURERS = ["No preference yet", "Oknoplast", "Aurora", "Cypress", "Undecided between options"] as const;
+export const MANUFACTURERS = ["No preference yet", "Oknoplast", "Cypress", "Undecided between options"] as const;
 
 export const LANDMARK_DESIGNATIONS = [
   "Individual landmark",

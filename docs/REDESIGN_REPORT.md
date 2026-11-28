@@ -1,5 +1,9 @@
 # Redesign Report — Contemporary Heritage + Editorial Portfolio
 
+> **Superseded for the 27 Nov 2026 stage** by `WARSAW_PROGRESS.md` (checklist) and `docs/REPOSITORY_AUDIT.md`. Kept as the record of the earlier stage.
+
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 Phase 6 report for the premium redesign brief, 3 November 2026. Companion documents: `REQUIREMENTS_MATRIX.md` (Phase 1 audit), `DESIGN_SYSTEM.md` (Phase 2), `QA_REPORT.md` round 3 (Phase 5), `DEPLOYMENT.md` (operations).
 
 ## 1. Changed files

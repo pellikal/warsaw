@@ -1,88 +1,73 @@
 # Warsaw Windows & Preservation — website
 
-Architectural window distribution and historic window preservation, New York City. A static Next.js site for Cloudflare Pages in the approved "Contemporary Heritage + Editorial Portfolio" direction (Playfair Display + Inter; ivory, limestone, deep olive, charcoal, bronze), with quote workflows on Supabase (Postgres, private Storage, Edge Functions), transactional email through Resend, a Formspree contact form and Cloudflare Turnstile bot protection. Pilot/development implementation; see the conditions in `docs/DEPLOYMENT.md`.
+Architectural window distribution and historic window preservation, New York. A static Next.js site for Cloudflare Pages (deployed from GitHub) in the approved "Contemporary Heritage + Editorial Portfolio" design (Playfair Display + Inter; ivory, limestone, deep olive, charcoal, bronze).
+
+Revised on 27 November 2026 to the client's requirements: one Formspree inquiry form, central business information, consented Google Analytics 4, and the showroom, resources and document uploads taken off the public site. Status and launch blockers: **`WARSAW_PROGRESS.md`**.
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| `docs/REDESIGN_REPORT.md` | **Phase 6 report for the premium redesign: changed files, open questions, image provenance, test results, readiness** |
-| `docs/PHOTO_PLAN.md` | **Photography: what was supplied, where it's used, what's held back, what's still needed, prompts** |
-| `docs/REQUIREMENTS_MATRIX.md` | Redesign brief audit: complete / incomplete / missing / awaiting client |
-| `docs/DEPLOYMENT.md` | **Environment variables, service setup, gated launch checklist, operations** |
-| `docs/ARCHITECTURE_PROPOSAL.md` | The approved architecture, data flow, schema, security model and free-tier limits |
-| `docs/QA_REPORT.md` | What was actually tested, what was found, what has not run yet |
-| `docs/CLIENT_REQUIREMENTS.md` | Everything the brief asks for, restated as checkable requirements |
-| `docs/COMPETITOR_RESEARCH.md` | Synthesis plus full per-site notes on the existing site, manufacturers, references and competitors |
-| `docs/research-notes/03-lpc-ll97-seo.md` | Verified LPC permit rules, Local Law 97 / NYCECC facts, and the search landscape |
-| `docs/DESIGN_SYSTEM.md` | Creative directions, tokens, type scale, logo system |
-| `docs/SITEMAP_AND_FLOWS.md` | Site hierarchy, user journeys, conversion flows |
-| `docs/SEO_STRATEGY.md` | Keyword targets, editorial plan, technical SEO status |
-| `docs/CLIENT_QUESTIONS.md` | Blocking questions, approvals needed, unverified claims |
-| `docs/IMPLEMENTATION_PLAN.md` | Stage status and Stage 5–7 scope |
-| `screenshots/` | Desktop and mobile captures |
+| `WARSAW_PROGRESS.md` | **Checklist for this stage: done, tested, blocked, and what is needed from the client** |
+| `docs/STAGE_REPORT_2026-11-27.md` | **Development report for this stage (brief §19)** |
+| `docs/DEPLOYMENT.md` | **Cloudflare Pages settings, environment variables, Formspree, GA4/Search Console, launch checklist** |
+| `SEO_AUDIT.md` | SEO before and after, remaining issues, items needing Google access, growth ideas |
+| `IMAGE_REQUIREMENTS.md` | Every image slot: issue, recommended replacement, size, source, alt text; how to replace |
+| `docs/CLIENT_QUESTIONS.md` | Open questions, approvals and unverified statements |
+| `docs/SUPABASE_ADMIN_REVIEW.md` | Existing Supabase code, proposed admin model, auth/RLS, env vars (nothing applied) |
+| `docs/REPOSITORY_AUDIT.md` | Findings of the 27 Nov audit that drove this stage |
+| `docs/QA_REPORT.md` | What was tested, when, and the results |
+| `docs/DESIGN_SYSTEM.md` | Tokens, typography, components, logo rules |
+| `docs/PHOTO_PLAN.md` | Provenance of the client-supplied illustrative images and a prompt pack |
+| `src/future/README.md` | Parked features (showroom, resources, upload workflow, projects) and how to restore them |
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env.local        # public values only; forms show "not connected" until set
+cp .env.example .env.local        # public values only; empty values switch features off
 npm run dev                       # http://localhost:3000
 ```
 
-Checks (all run locally in CI):
+Checks (all run in CI on every pull request):
 
 ```bash
-npm run typecheck                 # frontend + shared schema modules
-npm run check:functions           # Deno type-check of the four Edge Functions
+npm run typecheck
 npm run lint
-npm run test:unit                 # Vitest: schemas, file rules, tokens, templates
+npm run test:unit                 # Vitest: inquiry validation, config, analytics, image slots, dormant Supabase helpers
 npm run build:test                # static export with placeholder public config → out/
-npm run test:e2e                  # Playwright, Supabase/Turnstile/Formspree mocked
+npm run test:e2e                  # Playwright desktop + mobile; Formspree and Google mocked
 BASE_URL=http://localhost:4173 npm run screenshots
 ```
 
-Against a real local Supabase stack (needs Docker): see `.github/workflows/integration.yml` and `npm run test:integration`.
-
-`npm run build` with real `NEXT_PUBLIC_*` values produces the deployable `out/`; `npm run package:pages` zips it for Cloudflare Pages direct upload.
+`npm run build` with real `NEXT_PUBLIC_*` values produces the deployable `out/`.
 
 ## Project layout
 
 ```
-src/app/                   routes (App Router, static export), metadata, sitemap, robots
-src/components/site/       Logo, Header, ExpertiseMenu, NavLink, MobileNav, Footer, Container
-src/components/art/        ArchImage (photo slot with drawn fallback), ConceptPlate, drawings
-src/components/editorial/  Hero, HomeSections, ProjectShowcase, PageIntro
-src/components/forms/      InquiryForm (3 workflows), ContactForm (Formspree), Turnstile, fields, QuotePage
-src/lib/                   public config, inquiry client (3-step protocol, retries), structured data
-src/content/site.ts        editable content: navigation, services, partners, territories, showroom
-src/content/projects.ts    portfolio content model (empty until verified projects exist)
-public/images/             responsive WebP photographs (generated; see its README)
+src/app/                   the nine public routes, metadata, sitemap, robots, 404
+src/content/site.ts        BUSINESS INFORMATION (phone, hours, email, service areas), navigation, manufacturers
+src/content/image-slots.ts image slot register (replacement photos and their alt text)
+src/content/images.ts      illustrative photo manifest (provenance, alt, focal point)
+src/components/site/       Logo, Header, ExpertiseMenu, NavLink, MobileNav, Footer, ConsentManager
+src/components/forms/      GeneralInquiryForm (Formspree), fields
+src/components/editorial/  Hero, HomeSections, PageIntro
+src/components/art/        ArchImage (slot → manifest photo → drawing), Diptych, drawings
+src/lib/                   config (public env), seo (metadata + JSON-LD), routes, analytics, inquiry helpers
+src/future/                parked features: not routed, still type-checked
+public/_headers            security headers, CSP, noindex for *.pages.dev
+public/_redirects          301s for removed pages
+supabase/migrations/       dormant inquiry schema (not applied)
+supabase/proposed/         proposed admin-content migration (for review; not applied)
+supabase/functions/        dormant Edge Functions for the parked upload workflow
+tests/unit, tests/e2e      active suites; tests/future holds the parked workflow's tests
 assets/client-supplied/    the client's original files, untouched
-src/fonts/                 self-hosted typefaces (OFL)
-public/brand/              the approved logo, OG image, favicon candidates
-public/_headers            Cloudflare Pages security headers and CSP
-supabase/migrations/       schema, RLS, bucket, rate limiting, cron hook
-supabase/functions/        inquiry-create, inquiry-finalize, inquiry-maintenance, health
-supabase/functions/_shared schemas and rules shared with the browser; server helpers; email templates
-tests/unit, tests/e2e, tests/integration
-.github/workflows/         ci, integration, deploy-supabase (gated), backup-export
-scripts/                   static server, env build, Deno check, screenshots, packaging
-docs/                      deliverables and research
 ```
 
 ## Security model in brief
 
-The browser holds only public values (Supabase anon key, Turnstile site key, Formspree id). Every table has RLS enabled with no policies for the public role, so the anon key can read and write nothing; the bucket is private. Only the Edge Functions, running server-side with the service role, write data, issue short-lived signed upload URLs for server-chosen paths, and send email. Secrets live in Supabase function secrets, set with the CLI, never in the repository.
-
-## Photography and indexing
-
-Photographs are listed in `src/content/images.ts` with their provenance; the client-supplied ones are tagged "Illustrative image" on the site. A real photograph saved in `public/images/` under a slot's planned name replaces the illustrative one automatically. See `docs/PHOTO_PLAN.md` for the inventory and the photographs still needed. Previews are never indexed: set `NEXT_PUBLIC_INDEXING=true` only on the production build.
+The browser receives only public values (the Formspree endpoint and the GA4 id); there are no secrets in the repository or the bundle. The CSP allows only the site itself, Formspree and Google Analytics, and Google is contacted only after a visitor accepts analytics. `*.pages.dev` hostnames are never indexed. The dormant Supabase code keeps its RLS-everywhere design. Its GitHub deploy workflow is manual-only, and nothing is applied to any project without approval.
 
 ## Brand asset note
 
-The logo in `public/brand/` is the client-approved mark, used exactly as supplied (noise removed, transparent background, white rendition for dark grounds). Two favicon candidates await approval; candidate A (clock tower) is the working default.
-
-## Status
-
-Stage 4 prototype plus the approved platform are built and tested as far as this environment allows (`docs/QA_REPORT.md`). Stage 5 content waits on `docs/CLIENT_QUESTIONS.md` section A. Do not attach the production domain or enable email delivery until the gates in `docs/DEPLOYMENT.md` are passed.
+The logo in `public/brand/` is the client-approved mark, used exactly as supplied. Favicon candidate A (clock tower) is the working default, pending approval; candidate B is in `assets/brand-candidates/`.

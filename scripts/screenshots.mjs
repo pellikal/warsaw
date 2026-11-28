@@ -13,7 +13,7 @@ const OUT = process.env.OUT_DIR ?? "screenshots";
 const widths = (process.env.WIDTHS ?? "375,390,768,1024,1440,1920").split(",").map(Number);
 const routes = (
   process.env.ROUTES ??
-  "/,/modern-windows/,/historic-replicas/,/window-restoration/,/for-professionals/,/our-approach/,/showroom/,/request-a-quote/,/request-a-quote/modern-windows/,/request-a-quote/historic-replicas/,/request-a-quote/restoration/,/contact/"
+  "/,/modern-windows/,/historic-replicas/,/window-restoration/,/for-professionals/,/our-approach/,/contact/,/privacy/,/terms/"
 ).split(",");
 
 mkdirSync(OUT, { recursive: true });
@@ -27,6 +27,19 @@ const browser = await chromium.launch({
 const issues = [];
 for (const width of widths) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  // Capture pages as a returning visitor (consent already chosen) so the cookie banner,
+  // when analytics is configured, does not cover the page. SHOW_CONSENT=1 shows it.
+  if (!process.env.SHOW_CONSENT) {
+    await context.addInitScript(() => {
+      try {
+        localStorage.setItem("warsaw-analytics-consent-v1", "denied");
+      } catch {
+        /* ignore */
+      }
+    });
+  }
+  // Never contact Google from screenshots.
+  await context.route(/googletagmanager\.com|google-analytics\.com/, (r) => r.fulfill({ status: 204, body: "" }));
   const page = await context.newPage();
   for (const route of routes) {
     const name = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "-");

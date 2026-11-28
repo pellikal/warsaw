@@ -2,38 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchImage } from "@/components/art/ArchImage";
 import { HeroComposition } from "@/components/art/drawings";
-import { Photo } from "@/components/art/ArchImage";
 import { DevelopmentNotice, PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
 import { partners } from "@/content/site";
+import { inquiryHref } from "@/lib/inquiry-services";
+import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Approach",
+export const metadata: Metadata = pageMetadata({
+  path: "/our-approach/",
+  title: "About Us & Our Approach",
   description:
-    "How Warsaw Windows & Preservation works: survey before proposal, specification against the real project, a small network of manufacturers chosen for the work, and a preference for preserving original windows where practical.",
-  alternates: { canonical: "/our-approach/" },
-};
+    "About Warsaw Windows & Preservation: how we approach architectural window projects and historic window preservation, and the manufacturers we work with.",
+});
 
 /** The business process as it actually runs. Numbered because it is a sequence. */
 const steps: { name: string; what: string }[] = [
-  { name: "Understand the building", what: "A schedule and drawings for a new building; a window-by-window survey for an old one. We do not price what we have not understood." },
-  { name: "Recommend, in writing", what: "Which manufacturer and system, or repair versus replica, with the reasons. Where the honest answer is the smaller job, that is the answer we give." },
-  { name: "Specify and document", what: "Operating styles, glazing, finishes and hardware against the thermal, acoustic and code requirements; drawings and samples for the design team or the preservation architect." },
-  { name: "Quote by opening type", what: "A quotation organised the way the schedule is organised, with manufacturer lead times confirmed at the time of quotation." },
-  { name: "Deliver and stay reachable", what: "Order, shop-drawing review and delivery sequencing for new systems; bench and site work for restoration; one point of contact throughout, and for the next project." },
+  { name: "Understand the building", what: "Drawings and a window schedule for a new building; an assessment of the existing windows for a historic one. We do not price what we have not understood." },
+  { name: "Recommend, with reasons", what: "Which manufacturer and system, or restoration versus replication, and why. Where the honest answer is the smaller job, that is the answer we give." },
+  { name: "Work it out with the design team", what: "Window types, operating styles, finishes and hardware, developed with the architect, designer or preservation professional." },
+  { name: "Quote for the project", what: "A quotation prepared for the building in question, not taken from a price list." },
 ];
 
 export default function OurApproachPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Our Approach", path: "/our-approach/" }])} />
       <PageIntro
-        eyebrow="Our approach"
-        title="Survey first. Then recommend. Then build."
-        standfirst="A window company that takes both sides of the question seriously: engineered systems for buildings that are being made, and the preservation of windows in buildings that were made long ago. The process is the same in spirit for both: understand before proposing."
+        eyebrow="About us"
+        title="Our approach to architectural windows and historic preservation."
+        standfirst="A window company that takes both sides of the question seriously: modern window systems for buildings that are being made, and the preservation of windows in buildings that were made long ago. The principle is the same for both: understand before proposing."
         plate={
           <ArchImage
-            name="window-joinery"
-            alt="Detail of wood window joinery"
+            name="our-approach-hero"
             conceptCaption="a historic six-over-six sash and a modern three-light system on one sheet"
             concept={<HeroComposition />}
             tone="olive"
@@ -49,7 +49,7 @@ export default function OurApproachPage() {
 
       <section aria-labelledby="process-heading" className="py-band">
         <Container>
-          <SectionHead id="process-heading" eyebrow="Process" title="How a project runs." />
+          <SectionHead id="process-heading" eyebrow="Process" title="How a window project runs with us." />
           <ol className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.name} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-limestone pt-5">
@@ -72,29 +72,19 @@ export default function OurApproachPage() {
             <div className="lg:col-span-5">
               <p className="eyebrow">Philosophy</p>
               <h2 id="philosophy-heading" className="mt-5 text-3xl lg:text-4xl">
-                Two practices, one standard.
+                Window distribution and preservation: two practices, one standard.
               </h2>
-              <div className="mt-10 grid grid-cols-2 gap-4">
-                <figure>
-                  <Photo id="wood-corner-sample" className="aspect-square" sizes="(min-width: 1024px) 20vw, 50vw" />
-                  <figcaption className="mt-2 font-sans text-xs text-mute">Timber: profile, rebate, hinge.</figcaption>
-                </figure>
-                <figure>
-                  <Photo id="profile-section" className="aspect-square" sizes="(min-width: 1024px) 20vw, 50vw" />
-                  <figcaption className="mt-2 font-sans text-xs text-mute">Modern frame: chambers, seals, insulated glass.</figcaption>
-                </figure>
-              </div>
             </div>
             <div className="font-sans text-body lg:col-span-6 lg:col-start-7">
               <p>
-                On a new building, the standard is precision: tested units, confirmed figures, a schedule met. On an old one, it is restraint:
-                the original window repaired where it can be, replicated to its own profiles only where it cannot, and never replaced
-                casually. On designated buildings we work alongside preservation architects who handle submissions to the Landmarks
-                Preservation Commission; approvals are specific to each project and we describe them that way.
+                On a new building, the standard is precision: the right system for the building, clear information, and a quotation the project
+                can rely on. On an old one, it is restraint: the original window assessed before anything is proposed, restored where that is the
+                right course, and replicated with respect for the original design where it is not. On designated buildings we work alongside the
+                architects and preservation professionals who prepare applications to the Landmarks Preservation Commission; approvals are decided
+                for each project, and we describe them that way.
               </p>
               <p className="mt-5">
-                We make no claim we cannot show on a datasheet, a drawing or a permit. Where a figure has not been verified, it is not on this
-                site.
+                We publish only what we can support. Where a figure or a claim has not been confirmed, it is not on this site.
               </p>
             </div>
           </div>
@@ -105,25 +95,29 @@ export default function OurApproachPage() {
         <Container>
           <SectionHead
             id="partners-heading"
-            title="A small network, chosen for the work."
-            lede="Rather than a catalogue of brands, we work with a few manufacturers whose products we know well enough to specify with confidence."
+            title="The window manufacturers we work with."
+            lede="Rather than a catalog of brands, two manufacturers chosen for the work: premium European window systems from Oknoplast, and historic wood windows from Cypress."
           />
           <ul className="mt-10 divide-y divide-limestone border-y border-limestone">
             {partners.map((p) => (
               <li key={p.name} className="grid gap-2 py-5 sm:grid-cols-[16rem_1fr_auto] sm:items-baseline sm:gap-6">
                 <span className="font-display text-xl text-charcoal">{p.name}</span>
                 <span className="font-sans text-sm text-body">
-                  {p.role}. <span className="text-mute">{p.origin}.</span>
+                  {p.role}
                 </span>
-                <a href={p.url} rel="noopener noreferrer" target="_blank" className="link-rule font-sans text-sm">
-                  Manufacturer site<span className="sr-only"> for {p.name} (opens in a new tab)</span>
-                </a>
+                {p.url ? (
+                  <a href={p.url} rel="noopener noreferrer" target="_blank" className="link-rule font-sans text-sm">
+                    Manufacturer site<span className="sr-only"> for {p.name} (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span aria-hidden="true" />
+                )}
               </li>
             ))}
           </ul>
           <p className="mt-12">
-            <Link href="/contact/" className="btn-primary">
-              Start a conversation
+            <Link href={inquiryHref()} className="btn-primary" data-track="quote_cta" data-track-label="our-approach">
+              Send an inquiry
             </Link>
           </p>
         </Container>

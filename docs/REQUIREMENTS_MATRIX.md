@@ -1,5 +1,9 @@
 # Requirements Matrix — Premium Redesign Brief (3 November 2026)
 
+> **Superseded for the 27 Nov 2026 stage** by `WARSAW_PROGRESS.md` (checklist) and `docs/REPOSITORY_AUDIT.md`. Kept as the record of the earlier stage.
+
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 Phase 1 audit of the repository and the preview deployment against the redesign brief ("Contemporary Heritage + Editorial Portfolio"). Inputs read: the redesign brief text, the two mockup boards (design system, navigation concepts, page layouts, site structure, image direction), the original master brief, the logo instruction, and the approved logo file. **No creative-brief PDF was supplied with this request**; if one exists it should be attached, since the matrix below is built from the text brief and mockups only. The preview URL (`warsaw-5ty.pages.dev`) could not be fetched from this environment; the repository at commit `c8b9eea` is the build that was packaged for it.
 
 Status key: **Complete** (meets the brief) · **Incomplete** (exists, needs change) · **Missing** (to build) · **Awaiting client** (cannot be completed without client input)

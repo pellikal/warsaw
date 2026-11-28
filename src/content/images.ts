@@ -4,13 +4,13 @@
  * Every photograph on the site is listed here with its provenance. Components refer to
  * photographs by id; the files live in public/images/ as `<id>-<width>.webp` and are
  * produced by scripts/process-client-photos.py (client-supplied images) or added by hand
- * (future authorised or project photography).
+ * (future authorized or project photography).
  *
  * Provenance decides how an image may be presented:
  *  - "illustrative": client-supplied concept imagery (the supplied mockups appear to be
  *    AI-generated). Shown with a visible "Illustrative image" tag; never captioned as a
  *    Warsaw project, a Warsaw workshop or employee, or a specific manufacturer's product.
- *  - "manufacturer": supplied or authorised by the named manufacturer for Warsaw's use.
+ *  - "manufacturer": supplied or authorized by the named manufacturer for Warsaw's use.
  *  - "project": Warsaw's own completed work, with the owner's permission and a credit.
  *
  * See docs/PHOTO_PLAN.md for the full inventory, including images held back.
@@ -90,15 +90,6 @@ export const photos = {
     focal: "50% 50%",
     source: "Client-supplied mockup “Modern Systems”, right photograph",
   }),
-  "tilt-turn-handle": illustrative({
-    id: "tilt-turn-handle",
-    widths: [480, 800, 1112],
-    width: 1112,
-    height: 622,
-    alt: "A hand turning the handle of a dark-framed tilt-and-turn window",
-    focal: "62% 50%",
-    source: "Client-supplied mockup “The Oknoplast Specification”, left photograph",
-  }),
   "multipoint-hardware": illustrative({
     id: "multipoint-hardware",
     widths: [480, 800, 1113],
@@ -107,15 +98,6 @@ export const photos = {
     alt: "Close-up of a window handle and the concealed multipoint locking hardware on the sash edge",
     focal: "55% 50%",
     source: "Client-supplied mockup “The Oknoplast Specification”, right photograph",
-  }),
-  "workshop-chisel": illustrative({
-    id: "workshop-chisel",
-    widths: [480, 800, 1139],
-    width: 1139,
-    height: 668,
-    alt: "A craftsman paring a wood sash with a chisel at a workbench covered in shavings",
-    focal: "40% 50%",
-    source: "Client-supplied mockup “The Craftsman Workshop”, left photograph",
   }),
   "joinery-clamp": illustrative({
     id: "joinery-clamp",
@@ -134,24 +116,6 @@ export const photos = {
     alt: "Hands holding a window corner sample over specification sheets, finish swatches and hardware",
     focal: "55% 50%",
     source: "Client-supplied mockup “Design & Consultative Services”, right photograph",
-  }),
-  "wood-corner-sample": illustrative({
-    id: "wood-corner-sample",
-    widths: [480, 514],
-    width: 514,
-    height: 600,
-    alt: "Corner sample of a wood window showing the frame profile, glazing and hinge",
-    focal: "50% 50%",
-    source: "Client-supplied brand-book flat lay, wood sample only (manufacturer brochures excluded)",
-  }),
-  "profile-section": illustrative({
-    id: "profile-section",
-    widths: [440],
-    width: 440,
-    height: 360,
-    alt: "Cut section of a modern window frame profile with insulated glass",
-    focal: "50% 50%",
-    source: "Client-supplied brand-book flat lay, profile sample only (manufacturer brochures excluded)",
   }),
 } satisfies Record<string, Photo>;
 

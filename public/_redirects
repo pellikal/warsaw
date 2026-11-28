@@ -1,0 +1,14 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+# Pages removed from the public site in the 27 Nov 2026 revision. 301 so search engines and
+# anyone holding an old preview link land on the right page. Remove a line to restore a page.
+/request-a-quote/modern-windows/*      /contact/?service=modern-windows       301
+/request-a-quote/historic-replicas/*   /contact/?service=historic-replicas    301
+/request-a-quote/restoration/*         /contact/?service=window-restoration   301
+/request-a-quote/*                     /contact/                              301
+/request-a-quote                       /contact/                              301
+/showroom/*                            /                                      301
+/showroom                              /                                      301
+/resources/*                           /for-professionals/                    301
+/resources                             /for-professionals/                    301
+/projects/*                            /                                      301
+/projects                              /                                      301

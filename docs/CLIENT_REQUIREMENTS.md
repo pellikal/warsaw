@@ -1,5 +1,7 @@
 # Client Requirements — Warsaw Windows & Preservation
 
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 Status: Stage 1 (Discovery) inventory, compiled 3 November 2026 from the client's master brief, the logo instruction, the ten supplied reference images, and the research in `docs/research-notes/`. Nothing here is softened or summarised away; where the brief sets a rule, the rule is restated so it can be checked against the build.
 
 ## 1. The business
@@ -24,7 +26,7 @@ A showroom in Ridgewood, Queens is planned (client expects roughly six months; n
 - The site must make it extremely easy to submit window schedules, drawings, specifications and quote requests.
 - Research found (see `research-notes/01`): Oknoplast USA product lines are PAVA and PIXEL (uPVC tilt-turn), MIRU EVO (aluminium), COMPACT (sliding) and HORIZON (lift-slide) patio systems, plus doors; its public dealer locator **does not list Warsaw**; its site says factories are in Poland *and Spain*; published U-factors conflict between pages. All of this must be reconciled with the client before the Oknoplast section is written in full.
 
-### B. Domestic architectural windows — Aurora
+### B. Domestic architectural windows — Aurora (superseded 27 Nov 2026: no longer a partner)
 - A complementary American manufacturing option for projects where domestic production, potentially shorter lead times, familiar configurations or local servicing matter.
 - Must be positioned positively, never as inferior.
 - Comparison of product fit, timing, configurations and procurement **without inventing specifications**.

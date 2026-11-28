@@ -28,7 +28,7 @@ export type Project = {
   summary: string;
   /** What was done, in plain terms. No performance claims without a datasheet reference. */
   scope: string[];
-  manufacturer?: "Oknoplast" | "Aurora" | "Cypress";
+  manufacturer?: "Oknoplast" | "Cypress";
   /** Architect / preservation consultant, named only with their consent. */
   collaborators?: string[];
   images: ProjectImage[];

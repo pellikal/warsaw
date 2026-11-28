@@ -1,5 +1,9 @@
 # Implementation Plan
 
+> **Superseded for the 27 Nov 2026 stage** by `WARSAW_PROGRESS.md` (checklist) and `docs/REPOSITORY_AUDIT.md`. Kept as the record of the earlier stage.
+
+> **Manufacturer update, 27 Nov 2026:** Warsaw no longer works with Aurora. Oknoplast (architectural window distribution) and Cypress (historic window preservation) are the only manufacturers. Mentions of Aurora below are kept as the historical record and no longer describe the site; the current state is in `WARSAW_PROGRESS.md` §12.
+
 ## 1. Where we are
 
 | Stage | Status | Output |
@@ -26,7 +30,7 @@ The prototype went one step past the brief's "do not generate the entire website
 
 ## 3. Stage 5 scope (after approvals)
 
-1. Oknoplast and Aurora sub-pages with authorised product data, finishes, glazing, downloads, and the fit/timing/configuration/procurement comparison.
+1. Oknoplast sub-page with authorised product data, finishes, glazing and downloads. (The Aurora sub-page and the two-manufacturer comparison were withdrawn on 27 Nov 2026.)
 2. Historic replicas: Cypress capabilities, species/glazing/hardware, process page, LPC explainer, historic inquiry form.
 3. Window restoration: technique guide with photographs, assessment form with photo upload and shooting guidance.
 4. For professionals: technical documents library, request-a-document flow, procurement relationship page.

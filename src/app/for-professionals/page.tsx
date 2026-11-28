@@ -3,58 +3,52 @@ import Link from "next/link";
 import { ArchImage, ConceptPlate } from "@/components/art/ArchImage";
 import { Diptych } from "@/components/art/Diptych";
 import { TiltTurnElevation } from "@/components/art/drawings";
-import { InquiryForm } from "@/components/forms/InquiryForm";
+import { GeneralInquiryForm } from "@/components/forms/GeneralInquiryForm";
 import { PageIntro, SectionHead } from "@/components/editorial/PageIntro";
 import { Container } from "@/components/site/Container";
+import { business } from "@/content/site";
+import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "For Architects, Developers and Builders",
+export const metadata: Metadata = pageMetadata({
+  path: "/for-professionals/",
+  title: "For Architects, Builders & Developers",
   description:
-    "Submit window schedules and drawings, request technical documents and specification support, understand lead-time planning by project stage, and set up an ongoing procurement relationship with Warsaw Windows & Preservation.",
-  alternates: { canonical: "/for-professionals/" },
-};
+    "Window product selection, commercial quotations, manufacturer information and historic window projects for architects, developers, builders and contractors.",
+});
 
-const offers: { name: string; what: string }[] = [
-  {
-    name: "Pricing from your schedule",
-    what: "Send the window schedule and elevations; we return a quotation organised by opening type with manufacturer lead times confirmed at the time of quotation.",
-  },
-  {
-    name: "Specification support",
-    what: "Operating styles, glazing build-ups, frame finishes and hardware chosen against the project's thermal, acoustic and code requirements, with manufacturer data to back the specification.",
-  },
-  {
-    name: "Technical documents",
-    what: "Section drawings, performance data and installation details from each manufacturer on request, so the design team is working from the same information we quote against.",
-  },
-  {
-    name: "Samples and the showroom",
-    what: "Corner samples and finish samples now; full-size units to operate once the Ridgewood showroom opens.",
-  },
-  {
-    name: "Ongoing procurement",
-    what: "Developers with several projects underway work with one point of contact who holds the history of each, so the second and third schedules move faster than the first.",
-  },
+/** Audiences from brief §8. */
+const audiences = ["Architects", "Developers", "Builders", "General contractors", "Interior designers", "Preservation professionals"];
+
+/** How Warsaw helps, from brief §8. No uploads, portals, automated quotes or published lead times. */
+const help: { name: string; what: string }[] = [
+  { name: "Window product selection", what: "Window types, operating styles and manufacturers matched to the building, the design intent and the project’s requirements." },
+  { name: "Commercial window quotations", what: "Quotations prepared for the project from its window schedule and drawings, reviewed by a person rather than generated automatically." },
+  { name: "Manufacturer information", what: "Information from Oknoplast and Cypress for the design team, the energy consultant and the specification." },
+  { name: "Historic replication projects", what: "Historic wood window replicas with Cypress, detailed with the project architect to respect the original windows." },
+  { name: "Historic restoration projects", what: "Assessment and restoration of original wood windows on historic and landmark buildings." },
+  { name: "Architectural coordination", what: "Working alongside the architect and the wider project team as window decisions develop." },
+  { name: "Project-specific window requirements", what: "Answers to the questions particular to your building, from operation and sightlines to performance targets." },
 ];
 
-/** When to involve us, by stage. Lead times are deliberately not quoted here; they are confirmed per quotation. */
+/** When to involve us. Lead times and prices are not published (brief §6). */
 const stages: { stage: string; what: string }[] = [
-  { stage: "Concept and schematic design", what: "Operating styles, sightlines, glazing strategy and manufacturer fit. Budget ranges by opening type from a preliminary schedule." },
-  { stage: "Design development", what: "Section details, performance data for the energy consultant, finish samples, a priced schedule to carry into coordination." },
-  { stage: "Construction documents and bidding", what: "A bid against the final schedule with lead times confirmed in writing, installation details and submittal support." },
-  { stage: "Procurement and construction", what: "Order placement, shop-drawing review, delivery sequencing to the construction schedule, and the questions that arise on site." },
+  { stage: "Concept and schematic design", what: "Window types, operating styles, sightlines and which manufacturer suits the project." },
+  { stage: "Design development", what: "Manufacturer information for the design team and energy consultant as the details develop." },
+  { stage: "Construction documents and bidding", what: "A quotation against the window schedule and drawings." },
+  { stage: "Procurement and construction", what: "Coordination with the project team as the order proceeds." },
 ];
 
 export default function ForProfessionalsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "For Professionals", path: "/for-professionals/" }])} />
       <PageIntro
         eyebrow="For professionals"
-        title="For architects, developers and builders."
-        standfirst="One place to send a window schedule, request technical documents and talk through a specification. Submissions are reviewed personally and answered with questions or a quotation, not an automated price."
+        title="Windows for architects, developers and builders."
+        standfirst="We work with design and construction professionals on modern window systems, historic wood window replicas and the restoration of original windows — from first window choices to quotation and coordination."
         plate={
           <Diptych>
-            <ArchImage name="professional-drawings" photo="specification-samples" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
+            <ArchImage name="professionals-hero" photo="specification-samples" className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" priority />
             <ConceptPlate caption="three-light European window with tilt-and-turn sashes, elevation" tone="limestone" className="aspect-[4/3]">
               <TiltTurnElevation />
             </ConceptPlate>
@@ -62,17 +56,49 @@ export default function ForProfessionalsPage() {
         }
       />
 
-      <section aria-labelledby="offers-heading" className="py-band">
+      <section aria-labelledby="audience-heading" className="pt-band">
         <Container>
-          <SectionHead id="offers-heading" title="What we offer." />
+          <div className="grid gap-8 lg:grid-cols-12">
+            <h2 id="audience-heading" className="text-3xl lg:col-span-5 lg:text-4xl">
+              Who we work with.
+            </h2>
+            <ul className="grid gap-x-8 border-t border-limestone sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+              {audiences.map((a) => (
+                <li key={a} className="border-b border-limestone py-3 font-display text-xl text-charcoal">
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="help-heading" className="py-band">
+        <Container>
+          <SectionHead id="help-heading" title="How we can help on your project." lede="Across commercial window distribution and historic window preservation, from first window choices to quotation." />
           <dl className="mt-10 grid gap-x-8 gap-y-8 border-t border-limestone sm:grid-cols-2 lg:grid-cols-3">
-            {offers.map((o) => (
+            {help.map((o) => (
               <div key={o.name} className="pt-6">
                 <dt className="font-display text-xl text-charcoal">{o.name}</dt>
                 <dd className="mt-3 font-sans text-sm text-body">{o.what}</dd>
               </div>
             ))}
           </dl>
+          <p className="mt-10 font-sans text-sm text-mute">
+            Product pages:{" "}
+            <Link href="/modern-windows/" className="link-rule">
+              modern windows
+            </Link>
+            ,{" "}
+            <Link href="/historic-replicas/" className="link-rule">
+              historic window replicas
+            </Link>
+            ,{" "}
+            <Link href="/window-restoration/" className="link-rule">
+              historic window restoration
+            </Link>
+            .
+          </p>
         </Container>
       </section>
 
@@ -82,7 +108,7 @@ export default function ForProfessionalsPage() {
             id="stages-heading"
             eyebrow="Timing"
             title="When to involve us, by project stage."
-            lede="Earlier is cheaper. Window decisions taken at schematic design shape the façade, the energy model and the construction schedule; taken at bidding, they are constrained by all three. Lead times are confirmed in writing with each quotation rather than published here."
+            lede="Window decisions taken early shape the façade, the energy model and the construction schedule. Taken late, they are constrained by all three."
           />
           <ol className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
             {stages.map((s, i) => (
@@ -97,40 +123,30 @@ export default function ForProfessionalsPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-10">
-            <Link href="/resources/" className="link-rule font-sans text-sm">
-              Technical resources and document requests
-            </Link>
-          </p>
         </Container>
       </section>
 
-      <section id="window-schedule" aria-labelledby="schedule-heading" className="py-band">
+      <section id="inquiry" aria-labelledby="inquiry-heading" className="scroll-mt-28 py-band" data-section="for-professionals">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <p className="eyebrow">Upload</p>
-              <h2 id="schedule-heading" className="mt-5 text-3xl lg:text-4xl">
-                Submit your window schedule.
+              <p className="eyebrow">Get in touch</p>
+              <h2 id="inquiry-heading" className="mt-5 text-3xl lg:text-4xl">
+                Start a professional inquiry.
               </h2>
               <p className="mt-6 max-w-prose font-sans text-body">
-                A schedule, elevations and a few project facts are enough to start. If drawings are not ready, opening sizes and counts will
-                do, and we will ask for the rest.
+                Contact us directly about architectural drawings, window schedules and technical documents. Describe the project here, or call, and we
+                will arrange how to exchange them.
               </p>
-              <p className="mt-4 font-sans text-sm text-mute">
-                Historic replication and restoration projects have their own forms:{" "}
-                <Link href="/request-a-quote/historic-replicas/" className="link-rule">
-                  historic replicas
-                </Link>{" "}
-                and{" "}
-                <Link href="/request-a-quote/restoration/" className="link-rule">
-                  restoration
-                </Link>
-                .
+              <p className="mt-6 font-sans">
+                <a href={business.phone.href} className="text-xl text-charcoal underline decoration-limestone-deep underline-offset-4 hover:decoration-olive" data-track-label="for-professionals">
+                  {business.phone.display}
+                </a>
+                <span className="mt-1 block text-sm text-mute">Hours: {business.hours}</span>
               </p>
             </div>
             <div className="border border-limestone p-6 sm:p-10 lg:col-span-8">
-              <InquiryForm type="modern_windows" />
+              <GeneralInquiryForm initialService="professional" />
             </div>
           </div>
         </Container>

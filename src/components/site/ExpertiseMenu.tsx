@@ -9,14 +9,16 @@ import { isCurrent } from "./NavLink";
 /**
  * "Expertise" disclosure in the desktop navigation. Opens on click (and on hover for
  * pointer devices), closes on Escape, on focus leaving the menu, and on outside click.
- * The three divisions are listed with one-line descriptors; a quieter second row holds
- * the comparison guide, Resources and the Showroom.
+ * The three services are listed with one-line descriptors; a quieter second row links to
+ * the restoration-or-replication explanation.
  */
 export function ExpertiseMenu() {
   const [open, setOpen] = useState(false);
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
+  /** When hover opened the menu; a click straight after a hover-open must not close it again. */
+  const hoverOpenedAt = useRef(0);
   const pathname = usePathname();
   const sectionCurrent = expertiseNav.some((i) => isCurrent(pathname, i.href));
 
@@ -42,7 +44,7 @@ export function ExpertiseMenu() {
   }, [open]);
 
   const scheduleClose = () => {
-    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 250);
   };
   const cancelClose = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -54,7 +56,10 @@ export function ExpertiseMenu() {
       className="relative"
       onMouseEnter={() => {
         cancelClose();
-        if (window.matchMedia("(hover: hover)").matches) setOpen(true);
+        if (window.matchMedia("(hover: hover)").matches) {
+          hoverOpenedAt.current = Date.now();
+          setOpen(true);
+        }
       }}
       onMouseLeave={scheduleClose}
       onBlur={(e) => {
@@ -69,7 +74,15 @@ export function ExpertiseMenu() {
         aria-expanded={open}
         aria-controls={id}
         aria-haspopup="true"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          // Hover and click arrive together for a mouse user; the click must not undo the
+          // hover's open (React may not have re-rendered between the two events).
+          if (Date.now() - hoverOpenedAt.current < 800) {
+            setOpen(true);
+            return;
+          }
+          setOpen((v) => !v);
+        }}
       >
         Expertise
         <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -80,7 +93,7 @@ export function ExpertiseMenu() {
       <div
         id={id}
         hidden={!open}
-        className="absolute left-1/2 top-full z-50 mt-3 w-[42rem] -translate-x-1/2 border border-limestone bg-ivory shadow-[0_18px_40px_-24px_rgba(36,35,31,0.35)]"
+        className="absolute left-1/2 top-full z-50 mt-6 w-[36rem] -translate-x-1/2 xl:w-[42rem] border border-limestone bg-ivory shadow-[0_18px_40px_-24px_rgba(36,35,31,0.35)]"
       >
         <ul className="grid grid-cols-3 divide-x divide-limestone">
           {expertiseNav.map((item) => (

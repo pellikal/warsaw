@@ -20,6 +20,9 @@ SRC = ROOT / "assets" / "client-supplied"
 OUT = ROOT / "public" / "images"
 
 # id -> (source file, crop box x0, y0, x1, y1 in source pixels)
+# Retired 27 Nov 2026 (see IMAGE_REQUIREMENTS.md): tilt-turn-handle (crop of an Oknoplast-branded
+# mockup), workshop-chisel (identifiable person), wood-corner-sample and profile-section (too small,
+# and captioned in ways that could mislead).
 CROPS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
     "brownstone-facade": ("mockup-historic-replicas.jpg", (93, 613, 1368, 1190)),
     "wood-sash-detail": ("mockup-historic-replicas.jpg", (1386, 613, 2660, 1190)),
@@ -27,13 +30,9 @@ CROPS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
     "loft-windows": ("mockup-modern-portfolio.jpg", (1420, 563, 2506, 1177)),
     "corner-glazing-terrace": ("mockup-modern-systems-oknoplast.jpg", (93, 613, 1368, 1190)),
     "tilt-turn-open": ("mockup-modern-systems-oknoplast.jpg", (1386, 613, 2660, 1190)),
-    "tilt-turn-handle": ("mockup-oknoplast-specification.jpg", (208, 580, 1320, 1202)),
     "multipoint-hardware": ("mockup-oknoplast-specification.jpg", (1432, 580, 2545, 1202)),
-    "workshop-chisel": ("mockup-craftsman-workshop.jpg", (191, 567, 1330, 1235)),
     "joinery-clamp": ("mockup-craftsman-workshop.jpg", (1422, 567, 2561, 1235)),
     "specification-samples": ("mockup-consultative-services.jpg", (1424, 572, 2540, 1202)),
-    "wood-corner-sample": ("mockup-brand-book-flatlay.jpg", (96, 0, 610, 600)),
-    "profile-section": ("mockup-brand-book-flatlay.jpg", (1500, 0, 1940, 360)),
 }
 
 WIDTHS = (480, 800)  # plus the native width of each crop

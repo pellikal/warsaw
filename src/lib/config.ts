@@ -1,16 +1,31 @@
 /**
  * Public runtime configuration, baked in at build time from NEXT_PUBLIC_* variables.
- * Everything here is safe to ship to the browser: the Supabase anon key can do nothing
- * against tables protected by RLS with no policies, and the Turnstile site key and
- * Formspree form id are designed to be public. Secrets never appear in this file.
+ * Everything here is safe to ship to the browser. Secrets never appear in this file,
+ * and no credential is invented: an unset value switches the feature off.
+ *
+ * Production domain: warsawwp.com (the client's domain, already serving the coming-soon
+ * page). Override with NEXT_PUBLIC_SITE_URL for any other origin.
  */
+const FORMSPREE_ENDPOINT_PATTERN = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/;
+
+function formspreeEndpoint() {
+  const endpoint = (process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "").trim().replace(/\/+$/, "");
+  if (endpoint) return FORMSPREE_ENDPOINT_PATTERN.test(endpoint) ? endpoint : "";
+  // Backward compatibility with the earlier variable, which held only the form id.
+  const id = (process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "").trim();
+  return /^[A-Za-z0-9]+$/.test(id) ? `https://formspree.io/f/${id}` : "";
+}
+
 export const publicConfig = {
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.warsawwindows.com").replace(/\/+$/, ""),
-  supabaseUrl: (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, ""),
-  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
-  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
-  formspreeFormId: process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://warsawwp.com").trim().replace(/\/+$/, ""),
+  /** Search Console HTML-tag verification token (the content="" value only). */
+  googleSiteVerification: (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim(),
 };
 
-export const inquiryConfigured = Boolean(publicConfig.supabaseUrl && publicConfig.supabaseAnonKey && publicConfig.turnstileSiteKey);
-export const contactConfigured = Boolean(publicConfig.formspreeFormId);
+/** The general inquiry form (brief §9). Unconfigured → the form shows a "not connected" state. */
+export const formConfig = {
+  endpoint: formspreeEndpoint(),
+  get configured() {
+    return this.endpoint !== "";
+  },
+};

@@ -26,7 +26,7 @@ export default defineConfig({
   projects: [
     { name: "desktop", testDir: "./tests/e2e", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "mobile", testDir: "./tests/e2e", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
-    { name: "integration", testDir: "./tests/integration", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "integration", testDir: "./tests/future/integration", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: process.env.BASE_URL
     ? undefined
